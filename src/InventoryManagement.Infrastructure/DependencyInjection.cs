@@ -22,6 +22,10 @@ public static class DependencyInjection
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<ISupplierService, SupplierService>();
         services.AddScoped<IReportService, ReportService>();
+        services.AddScoped<ISettingsService, SettingsService>();
+
+        // SettingsService keeps the default language in memory.
+        services.AddMemoryCache();
 
         return services;
     }

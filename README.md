@@ -8,6 +8,7 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
 
 ## Features
 
+- **Dashboard** (the home page): totals, stock status split, the most urgent products to reorder, products per category and quick links to add a product, category or supplier.
 - **Categories**: add, edit and delete categories; products pick theirs from a dropdown. A category that still has products can't be deleted.
 - **Suppliers**: add, edit and delete suppliers with optional contact person, email and phone; products pick theirs from a dropdown. A supplier that still has products can't be deleted.
 - **Reports**: total stock value, stock value per category, and a reorder list (Low Stock and Out of Stock products, a suggested order quantity and the supplier's contact details).
@@ -21,6 +22,7 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
   - delete through a confirmation popup, with a toast message for the result.
 - **JSON API** for the table: `GET api/product`, `DELETE api/product/{id}`.
 - **English and Arabic**: a language button in the top bar switches every page, message and validation error. Arabic uses a right-to-left layout. The choice is kept in a cookie, and prices and numbers stay in the same format in both languages.
+- **Settings**: choose the default language, used by anyone who hasn't picked one with the language button. Stored in the database.
 
 ### Adding or changing a translation
 
@@ -109,6 +111,7 @@ The database starts empty: add products from the **+ Add Product** button.
 | `AddSkuToProduct` | Adds the optional `Sku` column with a unique index |
 | `AddCategories` | Moves each product's category text into a `Categories` table and links products to it by `CategoryId` (keeps existing data) |
 | `AddSuppliers` | Same for suppliers: a `Suppliers` table with contact details, linked by `SupplierId` |
+| `AddAppSettings` | Creates the one-row `AppSettings` table (default language, starting as English) |
 
 After changing an entity or its configuration, add a migration:
 
@@ -123,4 +126,5 @@ CI fails if the model changed and no migration was added.
 - [x] Categories page
 - [x] Suppliers page
 - [x] Reports page
+- [x] Dashboard and Settings pages
 - [ ] Export the product list

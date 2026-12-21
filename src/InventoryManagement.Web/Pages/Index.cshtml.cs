@@ -5,6 +5,6 @@ namespace InventoryManagement.Web.Pages;
 
 public class IndexModel : PageModel
 {
-    // The app has no home page of its own yet: "/" opens the product list.
-    public IActionResult OnGet() => RedirectToPage("/Products/Index");
+    // "/" opens the dashboard.
+    public IActionResult OnGet() => RedirectToPage("/Dashboard/Index");
 }

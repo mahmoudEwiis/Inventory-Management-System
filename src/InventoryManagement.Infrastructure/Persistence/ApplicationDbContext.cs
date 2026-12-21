@@ -15,6 +15,8 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<Supplier> Suppliers => Set<Supplier>();
 
+    public DbSet<AppSettings> AppSettings => Set<AppSettings>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Picks up every IEntityTypeConfiguration in this assembly (e.g. ProductConfiguration).

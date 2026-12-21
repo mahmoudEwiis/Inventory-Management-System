@@ -1,0 +1,44 @@
+@page
+@model InventoryManagement.Web.Pages.Settings.IndexModel
+@using InventoryManagement.Web.Localization
+@{
+    ViewData["Title"] = L["Settings"].Value;
+    ViewData["Subtitle"] = L["Choose how the app works for everyone who uses it."].Value;
+
+    // Each language shows its name in that language, so anyone can find theirs.
+    var languages = new (string Code, string Name, string Note)[]
+    {
+        (AppLanguages.English, "English", L["Left to right"].Value),
+        (AppLanguages.Arabic, "العربية", L["Right to left"].Value)
+    };
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2 class="panel-title" id="language-title">@L["Default language"]</h2>
+            <p class="panel-note">@L["The language the app opens in for anyone who hasn't picked one with the language button."]</p>
+        </div>
+    </div>
+
+    <form method="post" class="settings-form">
+        <fieldset class="choice-group" aria-labelledby="language-title">
+            @foreach (var language in languages)
+            {
+                <label class="choice-card">
+                    <input type="radio" name="DefaultLanguage" value="@language.Code" checked="@(Model.DefaultLanguage == language.Code)" />
+                    <span class="choice-body">
+                        <span class="choice-title" lang="@language.Code">@language.Name</span>
+                        <span class="choice-note">@language.Note</span>
+                    </span>
+                </label>
+            }
+        </fieldset>
+        <span asp-validation-for="DefaultLanguage"></span>
+        <p class="field-hint settings-hint">@L["Saving also switches this browser to the default language. Anyone can still change it for themselves with the language button."]</p>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">@L["Save Changes"]</button>
+        </div>
+    </form>
+</section>

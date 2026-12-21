@@ -31,11 +31,11 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.SupportedUICultures = AppLanguages.All.Select(l => new System.Globalization.CultureInfo(l)).ToList();
     options.DefaultRequestCulture = new RequestCulture(AppLanguages.FormatCulture, AppLanguages.English);
 
-    // The language button's cookie wins; without it, the browser's language decides.
+    // The language button's cookie wins; without it, the default from the Settings page.
     options.RequestCultureProviders =
     [
         new CookieRequestCultureProvider(),
-        new AcceptLanguageHeaderRequestCultureProvider()
+        new DefaultLanguageRequestCultureProvider()
     ];
 });
 

@@ -1,0 +1,186 @@
+@page
+@model InventoryManagement.Web.Pages.Dashboard.IndexModel
+@using System.Globalization
+@using InventoryManagement.Domain.Enums
+@{
+    ViewData["Title"] = L["Dashboard"].Value;
+    ViewData["Subtitle"] = L["An overview of your inventory today."].Value;
+
+    var report = Model.Report;
+
+    // Stock status, in the order and colors used everywhere else in the app.
+    var statuses = new (StockStatus Status, int Count)[]
+    {
+        (StockStatus.InStock, Model.InStockCount),
+        (StockStatus.LowStock, Model.LowStockCount),
+        (StockStatus.OutOfStock, Model.OutOfStockCount)
+    };
+
+    var attention = report.Reorder.Take(IndexModel.AttentionListSize).ToList();
+
+    // Categories by number of products; the biggest fills the whole bar.
+    var byCount = report.ByCategory.OrderByDescending(c => c.ProductCount).ThenBy(c => c.Category).ToList();
+    var largestCount = byCount.Count == 0 ? 0 : byCount.Max(c => c.ProductCount);
+
+    string Width(int part, int whole) =>
+        (whole == 0 ? 0 : (int)Math.Round(part * 100.0 / whole)).ToString(CultureInfo.InvariantCulture);
+}
+
+<section class="stats" aria-label="@L["Inventory summary"]">
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">@L["Total Products"]</div>
+            <div class="stat-value">@report.ProductCount</div>
+        </div>
+        <span class="stat-mark blue" aria-hidden="true">#</span>
+    </div>
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">@L["Total Stock Value"]</div>
+            <div class="stat-value">@report.TotalStockValue.Money()</div>
+        </div>
+        <span class="stat-mark green" aria-hidden="true">$</span>
+    </div>
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">@L["Categories"]</div>
+            <div class="stat-value">@report.ByCategory.Count</div>
+        </div>
+        <span class="stat-mark gray" aria-hidden="true">&#9670;</span>
+    </div>
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">@L["Suppliers"]</div>
+            <div class="stat-value">@report.SupplierCount</div>
+        </div>
+        <span class="stat-mark gray" aria-hidden="true">&#9654;</span>
+    </div>
+</section>
+
+<div class="dashboard-grid">
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="panel-title">@L["Stock status"]</h2>
+            <a class="btn-ghost btn-small" asp-page="/Products/Index">@L["View products"]</a>
+        </div>
+
+        @if (report.ProductCount == 0)
+        {
+            <p class="empty-state">@L["No products yet."]</p>
+        }
+        else
+        {
+            @* The legend below spells out every number, so the bar is only a visual aid. *@
+            <div class="status-bar" aria-hidden="true">
+                @foreach (var (status, count) in statuses.Where(s => s.Count > 0))
+                {
+                    <span class="status-seg @status.StatusCss()" style="flex-grow: @count" title="@status.StatusLabel(L): @count"></span>
+                }
+            </div>
+            <ul class="status-legend">
+                @foreach (var (status, count) in statuses)
+                {
+                    <li class="@status.StatusCss()">
+                        <span class="legend-dot" aria-hidden="true"></span>
+                        <span class="legend-label">@status.StatusLabel(L)</span>
+                        <span class="legend-count">@count</span>
+                        <span class="legend-share">@Model.PercentOfProducts(count)%</span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <h2 class="panel-title">@L["Needs attention"]</h2>
+                @if (report.Reorder.Count > attention.Count)
+                {
+                    <p class="panel-note">@L["The {0} most urgent of {1}.", attention.Count, report.Reorder.Count]</p>
+                }
+            </div>
+            <a class="btn-ghost btn-small" asp-page="/Reports/Index">@L["Reorder list"]</a>
+        </div>
+
+        @if (attention.Count == 0)
+        {
+            <p class="empty-state">@L["Everything is in stock. Nothing to order right now."]</p>
+        }
+        else
+        {
+            <ul class="attention-list">
+                @foreach (var item in attention)
+                {
+                    <li class="@item.Status.StatusCss()">
+                        <div>
+                            <a class="product-name" asp-page="/Products/Upsert" asp-route-id="@item.ProductId" aria-label="@L["Update stock for {0}", item.Name]">@item.Name</a>
+                            <div class="product-sku">@item.Category · @item.Supplier</div>
+                        </div>
+                        <div class="attention-stock">
+                            <span class="stock-qty">@item.Quantity</span>
+                            <span class="stock-min">@L["/ min {0}", item.MinStock]</span>
+                        </div>
+                        <span class="chip">@item.Status.StatusLabel(L)</span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="panel-title">@L["Products by category"]</h2>
+            <a class="btn-ghost btn-small" asp-page="/Categories/Index">@L["Categories"]</a>
+        </div>
+
+        @if (byCount.Count == 0)
+        {
+            <p class="empty-state">@L["No categories yet."]</p>
+        }
+        else
+        {
+            <ul class="bar-list">
+                @foreach (var row in byCount)
+                {
+                    <li>
+                        <span class="bar-label">@row.Category</span>
+                        <span class="value-bar" aria-hidden="true">
+                            <span class="value-bar-fill" style="width: @Width(row.ProductCount, largestCount)%"></span>
+                        </span>
+                        <span class="bar-count">@row.ProductCount</span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2 class="panel-title">@L["Quick actions"]</h2>
+        </div>
+        <div class="quick-actions">
+            <a class="quick-action" asp-page="/Products/Upsert">
+                <span class="stat-mark green" aria-hidden="true">+</span>
+                <span>
+                    <span class="quick-title">@L["Add Product"]</span>
+                    <span class="quick-note">@L["Add a new product to the inventory."]</span>
+                </span>
+            </a>
+            <a class="quick-action" asp-page="/Categories/Upsert">
+                <span class="stat-mark blue" aria-hidden="true">+</span>
+                <span>
+                    <span class="quick-title">@L["Add Category"]</span>
+                    <span class="quick-note">@L["Create a category to group your products."]</span>
+                </span>
+            </a>
+            <a class="quick-action" asp-page="/Suppliers/Upsert">
+                <span class="stat-mark gray" aria-hidden="true">+</span>
+                <span>
+                    <span class="quick-title">@L["Add Supplier"]</span>
+                    <span class="quick-note">@L["Add a company you buy products from."]</span>
+                </span>
+            </a>
+        </div>
+    </section>
+</div>

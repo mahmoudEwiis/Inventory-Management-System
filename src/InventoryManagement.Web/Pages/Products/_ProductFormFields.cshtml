@@ -35,7 +35,7 @@
 
     <div class="field">
         <label asp-for="CategoryId"></label>
-        <select asp-for="CategoryId" asp-items="categoryOptions">
+        <select asp-for="CategoryId" asp-items="categoryOptions" class="form-select">
             <option value="">@L["Choose a category…"]</option>
         </select>
         @if (categoryOptions.Count == 0)
@@ -47,7 +47,7 @@
 
     <div class="field">
         <label asp-for="SupplierId"></label>
-        <select asp-for="SupplierId" asp-items="supplierOptions">
+        <select asp-for="SupplierId" asp-items="supplierOptions" class="form-select">
             <option value="">@L["Choose a supplier…"]</option>
         </select>
         @if (supplierOptions.Count == 0)
@@ -78,7 +78,7 @@
 
     <div class="field">
         <label asp-for="Unit"></label>
-        <select asp-for="Unit" asp-items="unitOptions"></select>
+        <select asp-for="Unit" asp-items="unitOptions" class="form-select"></select>
         <span asp-validation-for="Unit"></span>
     </div>
 

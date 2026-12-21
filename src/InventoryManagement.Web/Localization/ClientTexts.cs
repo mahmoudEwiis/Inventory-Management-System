@@ -36,6 +36,12 @@ public static class ClientTexts
         // products.js: delete
         "Delete product?",
         "\"{0}\" will be removed from the inventory. This can't be undone.",
-        "Could not delete the product. Please try again."
+        "Could not delete the product. Please try again.",
+
+        // validation-messages.js: jQuery Validation's own messages (from min, max and step on number inputs)
+        "Please enter a valid number.",
+        "Please enter a value greater than or equal to {0}.",
+        "Please enter a value less than or equal to {0}.",
+        "Please enter a multiple of {0}."
     ];
 }
