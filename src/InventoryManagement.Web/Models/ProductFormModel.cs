@@ -18,6 +18,11 @@ public class ProductFormModel
     [Display(Name = "Product name")]
     public string Name { get; set; } = string.Empty;
 
+    [StringLength(50)]
+    [RegularExpression("^[A-Za-z0-9-]+$", ErrorMessage = "SKU can only contain letters, numbers and dashes.")]
+    [Display(Name = "SKU")]
+    public string? Sku { get; set; }
+
     [Required]
     [StringLength(100)]
     public string Category { get; set; } = string.Empty;
@@ -45,10 +50,18 @@ public class ProductFormModel
     [Display(Name = "Image URL")]
     public string? ImageUrl { get; set; }
 
+    /// <summary>
+    /// SKU as stored: trimmed and upper-case, so "frt-ban-001" and "FRT-BAN-001"
+    /// count as the same code. Empty means no SKU.
+    /// </summary>
+    public string? NormalizedSku =>
+        string.IsNullOrWhiteSpace(Sku) ? null : Sku.Trim().ToUpperInvariant();
+
     public Product ToEntity() => new()
     {
         Id = Id,
         Name = Name.Trim(),
+        Sku = NormalizedSku,
         Category = Category.Trim(),
         Supplier = Supplier.Trim(),
         Quantity = Quantity,
@@ -62,6 +75,7 @@ public class ProductFormModel
     {
         Id = product.Id,
         Name = product.Name,
+        Sku = product.Sku,
         Category = product.Category,
         Supplier = product.Supplier,
         Quantity = product.Quantity,

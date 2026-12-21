@@ -20,6 +20,14 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .IsRequired()
             .HasMaxLength(200);
 
+        builder.Property(p => p.Sku)
+            .HasMaxLength(50);
+
+        // Two products can't share a SKU. The filter lets many products have no SKU (NULL).
+        builder.HasIndex(p => p.Sku)
+            .IsUnique()
+            .HasFilter("[Sku] IS NOT NULL");
+
         builder.Property(p => p.Category)
             .IsRequired()
             .HasMaxLength(100);

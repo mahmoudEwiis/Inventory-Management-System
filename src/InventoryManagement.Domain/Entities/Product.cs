@@ -8,6 +8,12 @@ public class Product
 
     public string Name { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Stock Keeping Unit: the product's own code, e.g. "FRT-BAN-001".
+    /// Optional (products added before it existed have none) but unique when set.
+    /// </summary>
+    public string? Sku { get; set; }
+
     public string Category { get; set; } = string.Empty;
 
     /// <summary>Units currently in the warehouse.</summary>

@@ -18,6 +18,12 @@ public interface IProductService
     /// <returns>False if no product has this id.</returns>
     Task<bool> UpdateAsync(Product product, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// True if another product already uses this SKU.
+    /// Pass the product's own id when editing, so it doesn't count itself.
+    /// </summary>
+    Task<bool> IsSkuTakenAsync(string sku, int? exceptProductId = null, CancellationToken cancellationToken = default);
+
     /// <returns>False if no product has this id.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
 }

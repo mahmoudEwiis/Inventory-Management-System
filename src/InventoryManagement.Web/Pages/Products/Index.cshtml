@@ -96,7 +96,13 @@
                                             @product.Initials()
                                         }
                                     </div>
-                                    <span class="product-name">@product.Name</span>
+                                    <div>
+                                        <div class="product-name">@product.Name</div>
+                                        @if (!string.IsNullOrEmpty(product.Sku))
+                                        {
+                                            <div class="product-sku">SKU: @product.Sku</div>
+                                        }
+                                    </div>
                                 </div>
                             </td>
                             <td class="muted-cell">@product.Category</td>

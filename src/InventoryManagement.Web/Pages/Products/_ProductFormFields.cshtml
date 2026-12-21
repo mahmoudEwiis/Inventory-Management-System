@@ -15,10 +15,16 @@
 <input type="hidden" asp-for="Id" />
 
 <div class="form-grid">
-    <div class="field field-wide">
+    <div class="field">
         <label asp-for="Name"></label>
         <input asp-for="Name" placeholder="e.g. Organic Bananas" />
         <span asp-validation-for="Name"></span>
+    </div>
+
+    <div class="field">
+        <label asp-for="Sku"></label>
+        <input asp-for="Sku" placeholder="e.g. FRT-BAN-001 (optional)" autocapitalize="characters" />
+        <span asp-validation-for="Sku"></span>
     </div>
 
     <div class="field">

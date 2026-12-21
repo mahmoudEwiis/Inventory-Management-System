@@ -34,6 +34,12 @@ public class EditModel : PageModel
         // The id in the URL is the one being edited; ignore any other id in the form.
         Product.Id = id;
 
+        if (Product.NormalizedSku is { } sku
+            && await _productService.IsSkuTakenAsync(sku, exceptProductId: id, cancellationToken))
+        {
+            ModelState.AddModelError("Product.Sku", $"SKU \"{sku}\" is already used by another product.");
+        }
+
         if (!ModelState.IsValid)
         {
             // Unlike BookListRazor's Edit (which redirected and lost the input),

@@ -23,6 +23,12 @@ public class CreateModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
+        if (Product.NormalizedSku is { } sku
+            && await _productService.IsSkuTakenAsync(sku, cancellationToken: cancellationToken))
+        {
+            ModelState.AddModelError("Product.Sku", $"SKU \"{sku}\" is already used by another product.");
+        }
+
         if (!ModelState.IsValid)
         {
             // Show the form again with the error messages.

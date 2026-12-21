@@ -47,6 +47,7 @@ public class ProductService : IProductService
         // Copy field by field (like the Edit page in BookListRazor),
         // so only the fields the form edits are changed.
         productFromDb.Name = product.Name;
+        productFromDb.Sku = product.Sku;
         productFromDb.Category = product.Category;
         productFromDb.Quantity = product.Quantity;
         productFromDb.MinStock = product.MinStock;
@@ -57,6 +58,13 @@ public class ProductService : IProductService
 
         await _db.SaveChangesAsync(cancellationToken);
         return true;
+    }
+
+    public async Task<bool> IsSkuTakenAsync(string sku, int? exceptProductId = null, CancellationToken cancellationToken = default)
+    {
+        return await _db.Products.AnyAsync(
+            p => p.Sku == sku && p.Id != exceptProductId,
+            cancellationToken);
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
