@@ -1,0 +1,126 @@
+@page
+@model InventoryManagement.Web.Pages.Products.IndexModel
+@using InventoryManagement.Domain.Enums
+@using InventoryManagement.Web.Extensions
+@{
+    ViewData["Title"] = "Inventory Management";
+    ViewData["Subtitle"] = "Monitor stock levels and manage product inventory.";
+
+    // One entry per tab: (status filter, label, count). Null status = "All Products".
+    var tabs = new (StockStatus? Status, string Label, int Count)[]
+    {
+        (null, "All Products", Model.TotalCount),
+        (StockStatus.InStock, "In Stock", Model.InStockCount),
+        (StockStatus.LowStock, "Low Stock", Model.LowStockCount),
+        (StockStatus.OutOfStock, "Out of Stock", Model.OutOfStockCount)
+    };
+}
+
+<section class="stats" aria-label="Stock summary">
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">Total Products</div>
+            <div class="stat-value">@Model.TotalCount</div>
+        </div>
+        <span class="stat-mark blue" aria-hidden="true">#</span>
+    </div>
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">Low Stock</div>
+            <div class="stat-value">@Model.LowStockCount</div>
+        </div>
+        <span class="stat-mark amber" aria-hidden="true">!</span>
+    </div>
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">Out of Stock</div>
+            <div class="stat-value">@Model.OutOfStockCount</div>
+        </div>
+        <span class="stat-mark red" aria-hidden="true">0</span>
+    </div>
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">Categories</div>
+            <div class="stat-value">@Model.CategoryCount</div>
+        </div>
+        <span class="stat-mark green" aria-hidden="true">&#9670;</span>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2 class="panel-title">Product Inventory</h2>
+    </div>
+
+    <nav class="tabs" aria-label="Filter by status">
+        @foreach (var tab in tabs)
+        {
+            var isActive = Model.Status == tab.Status;
+            <a class="tab-link @(isActive ? "active" : "")"
+               asp-page="/Products/Index"
+               asp-route-status="@tab.Status"
+               aria-current="@(isActive ? "page" : null)">@tab.Label (@tab.Count)</a>
+        }
+    </nav>
+
+    @if (Model.Products.Any())
+    {
+        <div class="table-box">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 24%">Product Name</th>
+                        <th scope="col" style="width: 12%">Category</th>
+                        <th scope="col" style="width: 22%">Stock Level</th>
+                        <th scope="col" style="width: 12%">Price</th>
+                        <th scope="col" style="width: 16%">Supplier</th>
+                        <th scope="col" style="width: 14%">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model.Products)
+                    {
+                        var statusCss = product.Status.StatusCss();
+                        <tr class="@statusCss">
+                            <td>
+                                <div class="product-cell">
+                                    <div class="product-tile @statusCss">
+                                        @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                                        {
+                                            <img src="@product.ImageUrl" alt="" />
+                                        }
+                                        else
+                                        {
+                                            @product.Initials()
+                                        }
+                                    </div>
+                                    <span class="product-name">@product.Name</span>
+                                </div>
+                            </td>
+                            <td class="muted-cell">@product.Category</td>
+                            <td>
+                                <div class="stock-line">
+                                    <span class="stock-qty">@product.Quantity units</span>
+                                    <span class="stock-min">Min: @product.MinStock</span>
+                                </div>
+                                <div class="stock-bar">
+                                    <div class="stock-bar-fill" style="width: @(product.StockBarPercent())%"></div>
+                                </div>
+                            </td>
+                            <td class="price">@product.FormattedPrice()</td>
+                            <td class="muted-cell">@product.Supplier</td>
+                            <td><span class="chip">@product.Status.StatusLabel()</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="table-footer">Showing @Model.Products.Count of @Model.TotalCount products</div>
+    }
+    else
+    {
+        <p class="empty-state">
+            @(Model.TotalCount == 0 ? "No products yet." : "No products match this filter.")
+        </p>
+    }
+</section>
