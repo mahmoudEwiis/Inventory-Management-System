@@ -28,6 +28,16 @@ public static class ProductDisplayExtensions
         _ => "status-out"
     };
 
+    /// <summary>Label for the unit dropdown in the product form.</summary>
+    public static string UnitLabel(this ProductUnit unit) => unit switch
+    {
+        ProductUnit.Piece => "Piece",
+        ProductUnit.Kg => "Kilogram (kg)",
+        ProductUnit.Liter => "Liter (L)",
+        ProductUnit.Dozen => "Dozen",
+        _ => unit.ToString()
+    };
+
     /// <summary>"$2.99/kg", "$3.99/L", "$2.49" for a single piece.</summary>
     public static string FormattedPrice(this Product product)
     {

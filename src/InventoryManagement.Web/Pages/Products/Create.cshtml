@@ -1,0 +1,83 @@
+@page
+@model InventoryManagement.Web.Pages.Products.CreateModel
+@using InventoryManagement.Domain.Enums
+@using InventoryManagement.Web.Extensions
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Add Product";
+    ViewData["Subtitle"] = "Add a new product to the inventory.";
+
+    var unitOptions = Enum.GetValues<ProductUnit>()
+        .Select(u => new SelectListItem(u.UnitLabel(), u.ToString()));
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2 class="panel-title">Product details</h2>
+        <a class="btn-ghost" asp-page="Index">Back to list</a>
+    </div>
+
+    <form method="post" class="product-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="form-errors"></div>
+
+        <div class="form-grid">
+            <div class="field field-wide">
+                <label asp-for="Product.Name"></label>
+                <input asp-for="Product.Name" placeholder="e.g. Organic Bananas" />
+                <span asp-validation-for="Product.Name"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Product.Category"></label>
+                <input asp-for="Product.Category" placeholder="e.g. Fruits" />
+                <span asp-validation-for="Product.Category"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Product.Supplier"></label>
+                <input asp-for="Product.Supplier" placeholder="e.g. Fresh Farms Co." />
+                <span asp-validation-for="Product.Supplier"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Product.Quantity"></label>
+                <input asp-for="Product.Quantity" min="0" />
+                <span asp-validation-for="Product.Quantity"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Product.MinStock"></label>
+                <input asp-for="Product.MinStock" min="0" />
+                <span class="field-hint">Below this the product shows as Low Stock.</span>
+                <span asp-validation-for="Product.MinStock"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Product.Price"></label>
+                <input asp-for="Product.Price" type="number" step="0.01" min="0.01" />
+                <span asp-validation-for="Product.Price"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Product.Unit"></label>
+                <select asp-for="Product.Unit" asp-items="unitOptions"></select>
+                <span asp-validation-for="Product.Unit"></span>
+            </div>
+
+            <div class="field field-wide">
+                <label asp-for="Product.ImageUrl"></label>
+                <input asp-for="Product.ImageUrl" placeholder="https://… (optional)" />
+                <span asp-validation-for="Product.ImageUrl"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn-ghost" asp-page="Index">Cancel</a>
+            <button type="submit" class="btn-primary">Add Product</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

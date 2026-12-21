@@ -267,3 +267,69 @@ a:hover { color: var(--green-800); }
 .empty-state { text-align: center; color: var(--gray-500); padding: 32px 0; margin: 0; }
 
 .table-footer { font-size: 13px; color: var(--gray-500); }
+
+/* ===== Buttons ===== */
+.btn-primary,
+.btn-ghost {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font: 600 13px Inter, system-ui, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary { background: var(--green-700); color: #fff; border: 0; }
+.btn-primary:hover { background: var(--green-800); color: #fff; }
+.btn-ghost { background: #fff; color: var(--gray-700); border: 1px solid #d1d5db; }
+.btn-ghost:hover { background: var(--gray-50); color: var(--gray-900); }
+
+/* ===== Product form ===== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+.field-wide { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--gray-700); }
+.field input,
+.field select {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  font: 14px Inter, system-ui, sans-serif;
+  color: var(--gray-900);
+}
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--green-700);
+  outline-offset: 1px;
+  border-color: var(--green-700);
+}
+.field-hint { font-size: 12px; color: var(--gray-500); }
+
+/* Validation: classes added by ASP.NET Core and jQuery Validation. */
+.field input.input-validation-error,
+.field select.input-validation-error { border-color: #dc2626; }
+.field-validation-error { font-size: 12px; color: #b91c1c; }
+.form-errors.validation-summary-errors { color: #b91c1c; font-size: 13px; }
+.form-errors ul { margin: 0; padding-left: 18px; }
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--gray-200);
+}
