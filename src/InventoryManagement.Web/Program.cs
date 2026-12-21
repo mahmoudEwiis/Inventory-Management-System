@@ -8,6 +8,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 // Add services to the container.
 builder.Services.AddInfrastructure(connectionString);
 builder.Services.AddRazorPages();
+builder.Services.AddControllers(); // for the JSON API in Controllers/
 
 var app = builder.Build();
 
@@ -28,5 +29,6 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
+app.MapControllers();
 
 app.Run();

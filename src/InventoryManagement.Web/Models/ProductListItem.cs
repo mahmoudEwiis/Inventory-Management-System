@@ -1,0 +1,47 @@
+using InventoryManagement.Domain.Entities;
+using InventoryManagement.Web.Extensions;
+
+namespace InventoryManagement.Web.Models;
+
+/// <summary>
+/// One product as the API returns it (GET api/product).
+/// Raw values for sorting and filtering, plus ready-made display text so the
+/// DataTables table looks exactly like the Razor table without repeating the
+/// formatting rules in JavaScript. The entity itself is never sent as-is.
+/// </summary>
+public record ProductListItem(
+    int Id,
+    string Name,
+    string? Sku,
+    string Category,
+    int Quantity,
+    int MinStock,
+    decimal Price,
+    string Unit,
+    string Supplier,
+    string? ImageUrl,
+    string Status,
+    string StatusLabel,
+    string StatusCss,
+    string PriceText,
+    int StockBarPercent,
+    string Initials)
+{
+    public static ProductListItem FromEntity(Product p) => new(
+        p.Id,
+        p.Name,
+        p.Sku,
+        p.Category,
+        p.Quantity,
+        p.MinStock,
+        p.Price,
+        p.Unit.ToString(),
+        p.Supplier,
+        p.ImageUrl,
+        p.Status.ToString(),
+        p.Status.StatusLabel(),
+        p.Status.StatusCss(),
+        p.FormattedPrice(),
+        p.StockBarPercent(),
+        p.Initials());
+}
