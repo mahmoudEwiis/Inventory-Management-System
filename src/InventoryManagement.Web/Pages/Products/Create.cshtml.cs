@@ -10,11 +10,13 @@ public class CreateModel : PageModel
 {
     private readonly IProductService _productService;
     private readonly ICategoryService _categoryService;
+    private readonly ISupplierService _supplierService;
 
-    public CreateModel(IProductService productService, ICategoryService categoryService)
+    public CreateModel(IProductService productService, ICategoryService categoryService, ISupplierService supplierService)
     {
         _productService = productService;
         _categoryService = categoryService;
+        _supplierService = supplierService;
     }
 
     [BindProperty]
@@ -22,7 +24,7 @@ public class CreateModel : PageModel
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
-        await ViewData.LoadCategoryOptionsAsync(_categoryService, cancellationToken);
+        await ViewData.LoadProductFormOptionsAsync(_categoryService, _supplierService, cancellationToken);
     }
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
@@ -33,16 +35,13 @@ public class CreateModel : PageModel
             ModelState.AddModelError("Product.Sku", $"SKU \"{sku}\" is already used by another product.");
         }
 
-        if (Product.CategoryId is { } categoryId
-            && !await _categoryService.ExistsAsync(categoryId, cancellationToken))
-        {
-            ModelState.AddModelError("Product.CategoryId", "That category no longer exists. Choose another one.");
-        }
+        // The category or supplier may have been deleted while the form was open.
+        await ModelState.CheckProductReferencesAsync(Product, _categoryService, _supplierService, cancellationToken);
 
         if (!ModelState.IsValid)
         {
             // Show the form again with the error messages.
-            await ViewData.LoadCategoryOptionsAsync(_categoryService, cancellationToken);
+            await ViewData.LoadProductFormOptionsAsync(_categoryService, _supplierService, cancellationToken);
             return Page();
         }
 

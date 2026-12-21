@@ -29,7 +29,10 @@ public class Product
 
     public ProductUnit Unit { get; set; } = ProductUnit.Piece;
 
-    public string Supplier { get; set; } = string.Empty;
+    public int SupplierId { get; set; }
+
+    /// <summary>Loaded by the service when it reads products; not set when saving (SupplierId is enough).</summary>
+    public Supplier Supplier { get; set; } = null!;
 
     public string? ImageUrl { get; set; }
 

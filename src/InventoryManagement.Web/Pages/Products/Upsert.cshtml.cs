@@ -15,11 +15,13 @@ public class UpsertModel : PageModel
 {
     private readonly IProductService _productService;
     private readonly ICategoryService _categoryService;
+    private readonly ISupplierService _supplierService;
 
-    public UpsertModel(IProductService productService, ICategoryService categoryService)
+    public UpsertModel(IProductService productService, ICategoryService categoryService, ISupplierService supplierService)
     {
         _productService = productService;
         _categoryService = categoryService;
+        _supplierService = supplierService;
     }
 
     [BindProperty]
@@ -41,7 +43,7 @@ public class UpsertModel : PageModel
             Product = ProductFormModel.FromEntity(product);
         }
 
-        await ViewData.LoadCategoryOptionsAsync(_categoryService, cancellationToken);
+        await ViewData.LoadProductFormOptionsAsync(_categoryService, _supplierService, cancellationToken);
         return Page();
     }
 
@@ -56,16 +58,12 @@ public class UpsertModel : PageModel
             ModelState.AddModelError("Product.Sku", $"SKU \"{sku}\" is already used by another product.");
         }
 
-        // The category may have been deleted while the form was open.
-        if (Product.CategoryId is { } categoryId
-            && !await _categoryService.ExistsAsync(categoryId, cancellationToken))
-        {
-            ModelState.AddModelError("Product.CategoryId", "That category no longer exists. Choose another one.");
-        }
+        // The category or supplier may have been deleted while the form was open.
+        await ModelState.CheckProductReferencesAsync(Product, _categoryService, _supplierService, cancellationToken);
 
         if (!ModelState.IsValid)
         {
-            await ViewData.LoadCategoryOptionsAsync(_categoryService, cancellationToken);
+            await ViewData.LoadProductFormOptionsAsync(_categoryService, _supplierService, cancellationToken);
             return Page();
         }
 

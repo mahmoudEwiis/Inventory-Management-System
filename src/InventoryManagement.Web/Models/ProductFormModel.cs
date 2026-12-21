@@ -29,9 +29,10 @@ public class ProductFormModel
     [Display(Name = "Category")]
     public int? CategoryId { get; set; }
 
-    [Required]
-    [StringLength(200)]
-    public string Supplier { get; set; } = string.Empty;
+    // Nullable for the same reason as CategoryId.
+    [Required(ErrorMessage = "Choose a supplier.")]
+    [Display(Name = "Supplier")]
+    public int? SupplierId { get; set; }
 
     [Range(0, 1_000_000)]
     [Display(Name = "Quantity in stock")]
@@ -66,7 +67,7 @@ public class ProductFormModel
         Sku = NormalizedSku,
         // Only called after validation passed, so it has a value.
         CategoryId = CategoryId!.Value,
-        Supplier = Supplier.Trim(),
+        SupplierId = SupplierId!.Value,
         Quantity = Quantity,
         MinStock = MinStock,
         Price = Price,
@@ -80,7 +81,7 @@ public class ProductFormModel
         Name = product.Name,
         Sku = product.Sku,
         CategoryId = product.CategoryId,
-        Supplier = product.Supplier,
+        SupplierId = product.SupplierId,
         Quantity = product.Quantity,
         MinStock = product.MinStock,
         Price = product.Price,

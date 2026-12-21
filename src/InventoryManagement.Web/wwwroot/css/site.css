@@ -509,3 +509,8 @@ a:hover { color: var(--green-800); }
 .count-chip.empty { background: var(--gray-100); color: var(--gray-600); }
 .icon-btn:disabled { color: #c4c8ce; cursor: not-allowed; background: transparent; }
 .field textarea { resize: vertical; min-height: 88px; font-family: inherit; }
+
+/* ---------- Suppliers page ---------- */
+.contact-lines { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.contact-lines a { color: var(--green-800); text-decoration: none; }
+.contact-lines a:hover { text-decoration: underline; }

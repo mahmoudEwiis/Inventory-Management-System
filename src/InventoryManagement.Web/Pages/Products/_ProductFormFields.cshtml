@@ -11,8 +11,10 @@
     var unitOptions = Enum.GetValues<ProductUnit>()
         .Select(u => new SelectListItem(u.UnitLabel(), u.ToString()));
 
-    // Filled by the page with ViewData.LoadCategoryOptionsAsync(...).
-    var categoryOptions = ViewData[CategoryOptionsExtensions.ViewDataKey] as IReadOnlyList<SelectListItem>
+    // Filled by the page with ViewData.LoadProductFormOptionsAsync(...).
+    var categoryOptions = ViewData[ProductFormExtensions.CategoryOptionsKey] as IReadOnlyList<SelectListItem>
+        ?? Array.Empty<SelectListItem>();
+    var supplierOptions = ViewData[ProductFormExtensions.SupplierOptionsKey] as IReadOnlyList<SelectListItem>
         ?? Array.Empty<SelectListItem>();
 }
 
@@ -44,9 +46,15 @@
     </div>
 
     <div class="field">
-        <label asp-for="Supplier"></label>
-        <input asp-for="Supplier" placeholder="e.g. Fresh Farms Co." />
-        <span asp-validation-for="Supplier"></span>
+        <label asp-for="SupplierId"></label>
+        <select asp-for="SupplierId" asp-items="supplierOptions">
+            <option value="">Choose a supplier…</option>
+        </select>
+        @if (supplierOptions.Count == 0)
+        {
+            <span class="field-hint">No suppliers yet. <a asp-page="/Suppliers/Upsert">Add one first</a>.</span>
+        }
+        <span asp-validation-for="SupplierId"></span>
     </div>
 
     <div class="field">

@@ -20,6 +20,7 @@ public class ProductService : IProductService
         return await _db.Products
             .AsNoTracking()
             .Include(p => p.Category)
+            .Include(p => p.Supplier)
             .OrderBy(p => p.Name)
             .ToListAsync(cancellationToken);
     }
@@ -29,6 +30,7 @@ public class ProductService : IProductService
         return await _db.Products
             .AsNoTracking()
             .Include(p => p.Category)
+            .Include(p => p.Supplier)
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
     }
 
@@ -55,7 +57,7 @@ public class ProductService : IProductService
         productFromDb.MinStock = product.MinStock;
         productFromDb.Price = product.Price;
         productFromDb.Unit = product.Unit;
-        productFromDb.Supplier = product.Supplier;
+        productFromDb.SupplierId = product.SupplierId;
         productFromDb.ImageUrl = product.ImageUrl;
 
         await _db.SaveChangesAsync(cancellationToken);

@@ -9,6 +9,7 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
 ## Features
 
 - **Categories**: add, edit and delete categories; products pick theirs from a dropdown. A category that still has products can't be deleted.
+- **Suppliers**: add, edit and delete suppliers with optional contact person, email and phone; products pick theirs from a dropdown. A supplier that still has products can't be deleted.
 - **Product list** with stock summary cards (total, low stock, out of stock, categories).
 - **Stock status** worked out from each product's quantity and minimum stock: *In Stock*, *Low Stock* or *Out of Stock*, with a coloured stock bar.
 - **DataTables** table loaded over AJAX: search (name, SKU, category, supplier), status tabs, sorting and paging.
@@ -33,9 +34,9 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
 ```
 src/
 ├── InventoryManagement.Domain          Entities and enums. No dependencies.
-├── InventoryManagement.Application     Interfaces (IProductService, ICategoryService). Depends on Domain.
+├── InventoryManagement.Application     Interfaces (IProductService, ICategoryService, ISupplierService). Depends on Domain.
 ├── InventoryManagement.Infrastructure  EF Core: DbContext, configurations, migrations,
-│                                       ProductService, CategoryService. Depends on Application.
+│                                       Product/Category/SupplierService. Depends on Application.
 └── InventoryManagement.Web             Razor Pages, API controller, form models, CSS/JS.
                                         Depends on Application and Infrastructure.
 ```
@@ -100,6 +101,7 @@ The database starts empty: add products from the **+ Add Product** button.
 | `AddProductToDb` | Creates the `Products` table |
 | `AddSkuToProduct` | Adds the optional `Sku` column with a unique index |
 | `AddCategories` | Moves each product's category text into a `Categories` table and links products to it by `CategoryId` (keeps existing data) |
+| `AddSuppliers` | Same for suppliers: a `Suppliers` table with contact details, linked by `SupplierId` |
 
 After changing an entity or its configuration, add a migration:
 
@@ -112,5 +114,5 @@ CI fails if the model changed and no migration was added.
 ## Roadmap
 
 - [x] Categories page
-- [ ] Suppliers page
+- [x] Suppliers page
 - [ ] Export the product list

@@ -35,9 +35,11 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .HasForeignKey(p => p.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.Property(p => p.Supplier)
-            .IsRequired()
-            .HasMaxLength(200);
+        // Same rule for suppliers: one with products can't be deleted.
+        builder.HasOne(p => p.Supplier)
+            .WithMany(s => s.Products)
+            .HasForeignKey(p => p.SupplierId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.Property(p => p.Price)
             .HasPrecision(18, 2);

@@ -1,0 +1,56 @@
+@page "{id:int?}"
+@model InventoryManagement.Web.Pages.Suppliers.UpsertModel
+@{
+    ViewData["Title"] = Model.IsNew ? "Add Supplier" : "Edit Supplier";
+    ViewData["Subtitle"] = Model.IsNew
+        ? "Add a company you buy products from."
+        : "Update the supplier's name or contact details. Its products move with it.";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2 class="panel-title">Supplier details</h2>
+        <a class="btn-ghost" asp-page="Index">Back to suppliers</a>
+    </div>
+
+    <form method="post" class="product-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="form-errors"></div>
+
+        <input type="hidden" asp-for="Supplier.Id" />
+
+        <div class="form-grid">
+            <div class="field field-wide">
+                <label asp-for="Supplier.Name"></label>
+                <input asp-for="Supplier.Name" placeholder="e.g. Fresh Farms Co." autocomplete="organization" />
+                <span asp-validation-for="Supplier.Name"></span>
+            </div>
+
+            <div class="field field-wide">
+                <label asp-for="Supplier.ContactName"></label>
+                <input asp-for="Supplier.ContactName" placeholder="Optional, e.g. Sara Ahmed" autocomplete="off" />
+                <span asp-validation-for="Supplier.ContactName"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Supplier.Email"></label>
+                <input asp-for="Supplier.Email" placeholder="Optional, e.g. orders@freshfarms.com" autocomplete="off" />
+                <span asp-validation-for="Supplier.Email"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Supplier.Phone"></label>
+                <input asp-for="Supplier.Phone" placeholder="Optional, e.g. +20 100 123 4567" autocomplete="off" />
+                <span asp-validation-for="Supplier.Phone"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn-ghost" asp-page="Index">Cancel</a>
+            <button type="submit" class="btn-primary">@(Model.IsNew ? "Add Supplier" : "Save Changes")</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

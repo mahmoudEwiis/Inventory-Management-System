@@ -20,6 +20,7 @@ public static class DependencyInjection
         // Scoped: one instance per HTTP request, same lifetime as the DbContext it uses.
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<ICategoryService, CategoryService>();
+        services.AddScoped<ISupplierService, SupplierService>();
 
         return services;
     }
