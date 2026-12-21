@@ -301,6 +301,59 @@ a:hover { color: var(--green-800); }
   cursor: pointer;
 }
 .icon-btn:hover { background: var(--gray-50); color: var(--gray-900); }
+.icon-btn-danger { color: #b91c1c; }
+.icon-btn-danger:hover { background: var(--red-100); color: var(--red-800); }
+.inline-form { display: inline; margin: 0; }
+
+.btn-danger {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 0;
+  background: #b91c1c;
+  color: #fff;
+  font: 600 13px Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.btn-danger:hover { background: var(--red-800); }
+
+/* ===== Confirm popup (native <dialog>) ===== */
+.confirm-dialog {
+  width: min(400px, calc(100vw - 32px));
+  border: 0;
+  border-radius: 18px;
+  padding: 28px 24px 22px;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.25);
+  text-align: center;
+  color: var(--gray-900);
+  font-family: Inter, system-ui, sans-serif;
+}
+.confirm-dialog::backdrop { background: rgba(17, 24, 39, 0.45); }
+.confirm-dialog[open] { animation: confirm-in 160ms ease-out; }
+
+@keyframes confirm-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm-dialog[open] { animation: none; }
+}
+
+.confirm-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  background: var(--red-100);
+  color: #b91c1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.confirm-title { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+.confirm-message { margin: 0 0 22px; font-size: 14px; line-height: 1.5; color: var(--gray-600); }
+.confirm-actions { display: flex; gap: 10px; }
+.confirm-actions button { flex: 1; justify-content: center; }
 
 /* ===== Product form ===== */
 .form-grid {

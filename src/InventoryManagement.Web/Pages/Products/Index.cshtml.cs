@@ -46,4 +46,18 @@ public class IndexModel : PageModel
             ? allProducts
             : allProducts.Where(p => p.Status == Status).ToList();
     }
+
+    // Called by a form with asp-page-handler="Delete": Razor Pages maps it to OnPost + "Delete".
+    public async Task<IActionResult> OnPostDeleteAsync(int id, CancellationToken cancellationToken)
+    {
+        var deleted = await _productService.DeleteAsync(id, cancellationToken);
+        if (!deleted)
+        {
+            return NotFound();
+        }
+
+        // Post/Redirect/Get: reload the list (on the same tab) instead of rendering
+        // from a POST, so refreshing the page doesn't resend the delete.
+        return RedirectToPage("Index", new { status = Status });
+    }
 }

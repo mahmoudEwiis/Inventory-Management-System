@@ -71,6 +71,22 @@
         </div>
     </div>
 
+    @* One confirm popup for the whole app. site.js opens it for any form with data-confirm. *@
+    <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <form method="dialog">
+            <div class="confirm-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></svg>
+            </div>
+            <h2 id="confirm-title" class="confirm-title">Are you sure?</h2>
+            <p id="confirm-message" class="confirm-message"></p>
+            <div class="confirm-actions">
+                @* Cancel gets focus first, so pressing Enter by mistake never deletes. *@
+                <button type="submit" value="cancel" class="btn-ghost" autofocus>Cancel</button>
+                <button type="submit" value="confirm" class="btn-danger" id="confirm-ok">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
