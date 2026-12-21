@@ -1,4 +1,6 @@
+using InventoryManagement.Application.Interfaces;
 using InventoryManagement.Infrastructure.Persistence;
+using InventoryManagement.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,6 +16,9 @@ public static class DependencyInjection
     {
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(connectionString));
+
+        // Scoped: one instance per HTTP request, same lifetime as the DbContext it uses.
+        services.AddScoped<IProductService, ProductService>();
 
         return services;
     }
