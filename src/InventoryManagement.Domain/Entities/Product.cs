@@ -14,7 +14,10 @@ public class Product
     /// </summary>
     public string? Sku { get; set; }
 
-    public string Category { get; set; } = string.Empty;
+    public int CategoryId { get; set; }
+
+    /// <summary>Loaded by the service when it reads products; not set when saving (CategoryId is enough).</summary>
+    public Category Category { get; set; } = null!;
 
     /// <summary>Units currently in the warehouse.</summary>
     public int Quantity { get; set; }

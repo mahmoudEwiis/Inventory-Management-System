@@ -23,9 +23,11 @@ public class ProductFormModel
     [Display(Name = "SKU")]
     public string? Sku { get; set; }
 
-    [Required]
-    [StringLength(100)]
-    public string Category { get; set; } = string.Empty;
+    // Nullable so "Choose a category…" (an empty value) gives this message instead of
+    // "The value '' is invalid". The page also checks that the category exists.
+    [Required(ErrorMessage = "Choose a category.")]
+    [Display(Name = "Category")]
+    public int? CategoryId { get; set; }
 
     [Required]
     [StringLength(200)]
@@ -62,7 +64,8 @@ public class ProductFormModel
         Id = Id,
         Name = Name.Trim(),
         Sku = NormalizedSku,
-        Category = Category.Trim(),
+        // Only called after validation passed, so it has a value.
+        CategoryId = CategoryId!.Value,
         Supplier = Supplier.Trim(),
         Quantity = Quantity,
         MinStock = MinStock,
@@ -76,7 +79,7 @@ public class ProductFormModel
         Id = product.Id,
         Name = product.Name,
         Sku = product.Sku,
-        Category = product.Category,
+        CategoryId = product.CategoryId,
         Supplier = product.Supplier,
         Quantity = product.Quantity,
         MinStock = product.MinStock,

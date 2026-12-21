@@ -1,0 +1,44 @@
+@page "{id:int?}"
+@model InventoryManagement.Web.Pages.Categories.UpsertModel
+@{
+    ViewData["Title"] = Model.IsNew ? "Add Category" : "Edit Category";
+    ViewData["Subtitle"] = Model.IsNew
+        ? "Create a category to group your products."
+        : "Rename the category or change its description. Its products move with it.";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2 class="panel-title">Category details</h2>
+        <a class="btn-ghost" asp-page="Index">Back to categories</a>
+    </div>
+
+    <form method="post" class="product-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="form-errors"></div>
+
+        <input type="hidden" asp-for="Category.Id" />
+
+        <div class="form-grid">
+            <div class="field field-wide">
+                <label asp-for="Category.Name"></label>
+                <input asp-for="Category.Name" placeholder="e.g. Dairy" />
+                <span asp-validation-for="Category.Name"></span>
+            </div>
+
+            <div class="field field-wide">
+                <label asp-for="Category.Description"></label>
+                <textarea asp-for="Category.Description" rows="3" placeholder="Optional, e.g. Milk, cheese, eggs and yogurt"></textarea>
+                <span asp-validation-for="Category.Description"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn-ghost" asp-page="Index">Cancel</a>
+            <button type="submit" class="btn-primary">@(Model.IsNew ? "Add Category" : "Save Changes")</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

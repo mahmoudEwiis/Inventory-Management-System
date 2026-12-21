@@ -28,9 +28,12 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .IsUnique()
             .HasFilter("[Sku] IS NOT NULL");
 
-        builder.Property(p => p.Category)
-            .IsRequired()
-            .HasMaxLength(100);
+        // Every product belongs to one category. Restrict: a category that still
+        // has products can't be deleted (the service checks first and says why).
+        builder.HasOne(p => p.Category)
+            .WithMany(c => c.Products)
+            .HasForeignKey(p => p.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.Property(p => p.Supplier)
             .IsRequired()

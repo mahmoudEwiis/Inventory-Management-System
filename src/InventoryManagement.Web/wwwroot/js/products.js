@@ -89,13 +89,16 @@
             total: products.length,
             InStock: 0,
             LowStock: 0,
-            OutOfStock: 0,
-            categories: new Set(products.map(function (p) { return p.category.trim().toLowerCase(); })).size
+            OutOfStock: 0
+            // The Categories card comes from the Categories table (rendered by the page),
+            // and deleting a product never changes it.
         };
         products.forEach(function (p) { counts[p.status]++; });
 
         document.querySelectorAll('[data-count]').forEach(function (element) {
-            element.textContent = counts[element.dataset.count];
+            if (element.dataset.count in counts) {
+                element.textContent = counts[element.dataset.count];
+            }
         });
     }
 
@@ -161,12 +164,6 @@
     });
 
     // ----- Delete -----
-    toastr.options = {
-        positionClass: 'toast-bottom-right',
-        closeButton: true,
-        timeOut: 3000
-    };
-
     document.getElementById('product-table').addEventListener('click', function (event) {
         var button = event.target.closest('.js-delete');
         if (!button) {

@@ -12,10 +12,12 @@ namespace InventoryManagement.Web.Pages.Products;
 public class IndexModel : PageModel
 {
     private readonly IProductService _productService;
+    private readonly ICategoryService _categoryService;
 
-    public IndexModel(IProductService productService)
+    public IndexModel(IProductService productService, ICategoryService categoryService)
     {
         _productService = productService;
+        _categoryService = categoryService;
     }
 
     public int TotalCount { get; private set; }
@@ -32,9 +34,6 @@ public class IndexModel : PageModel
         InStockCount = products.Count(p => p.Status == StockStatus.InStock);
         LowStockCount = products.Count(p => p.Status == StockStatus.LowStock);
         OutOfStockCount = products.Count(p => p.Status == StockStatus.OutOfStock);
-        CategoryCount = products
-            .Select(p => p.Category.Trim())
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .Count();
+        CategoryCount = (await _categoryService.GetAllAsync(cancellationToken)).Count;
     }
 }

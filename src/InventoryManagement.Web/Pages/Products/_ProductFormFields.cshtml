@@ -10,6 +10,10 @@
 @{
     var unitOptions = Enum.GetValues<ProductUnit>()
         .Select(u => new SelectListItem(u.UnitLabel(), u.ToString()));
+
+    // Filled by the page with ViewData.LoadCategoryOptionsAsync(...).
+    var categoryOptions = ViewData[CategoryOptionsExtensions.ViewDataKey] as IReadOnlyList<SelectListItem>
+        ?? Array.Empty<SelectListItem>();
 }
 
 <input type="hidden" asp-for="Id" />
@@ -28,9 +32,15 @@
     </div>
 
     <div class="field">
-        <label asp-for="Category"></label>
-        <input asp-for="Category" placeholder="e.g. Fruits" />
-        <span asp-validation-for="Category"></span>
+        <label asp-for="CategoryId"></label>
+        <select asp-for="CategoryId" asp-items="categoryOptions">
+            <option value="">Choose a category…</option>
+        </select>
+        @if (categoryOptions.Count == 0)
+        {
+            <span class="field-hint">No categories yet. <a asp-page="/Categories/Upsert">Add one first</a>.</span>
+        }
+        <span asp-validation-for="CategoryId"></span>
     </div>
 
     <div class="field">

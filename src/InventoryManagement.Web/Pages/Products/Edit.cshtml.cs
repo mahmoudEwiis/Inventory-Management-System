@@ -1,4 +1,5 @@
 using InventoryManagement.Application.Interfaces;
+using InventoryManagement.Web.Extensions;
 using InventoryManagement.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -8,10 +9,12 @@ namespace InventoryManagement.Web.Pages.Products;
 public class EditModel : PageModel
 {
     private readonly IProductService _productService;
+    private readonly ICategoryService _categoryService;
 
-    public EditModel(IProductService productService)
+    public EditModel(IProductService productService, ICategoryService categoryService)
     {
         _productService = productService;
+        _categoryService = categoryService;
     }
 
     [BindProperty]
@@ -26,6 +29,7 @@ public class EditModel : PageModel
         }
 
         Product = ProductFormModel.FromEntity(product);
+        await ViewData.LoadCategoryOptionsAsync(_categoryService, cancellationToken);
         return Page();
     }
 
@@ -40,10 +44,17 @@ public class EditModel : PageModel
             ModelState.AddModelError("Product.Sku", $"SKU \"{sku}\" is already used by another product.");
         }
 
+        if (Product.CategoryId is { } categoryId
+            && !await _categoryService.ExistsAsync(categoryId, cancellationToken))
+        {
+            ModelState.AddModelError("Product.CategoryId", "That category no longer exists. Choose another one.");
+        }
+
         if (!ModelState.IsValid)
         {
             // Unlike BookListRazor's Edit (which redirected and lost the input),
             // show the form again with what the user typed and the errors.
+            await ViewData.LoadCategoryOptionsAsync(_categoryService, cancellationToken);
             return Page();
         }
 

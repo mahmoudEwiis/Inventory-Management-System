@@ -1,4 +1,5 @@
 using InventoryManagement.Application.Interfaces;
+using InventoryManagement.Web.Extensions;
 using InventoryManagement.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -13,10 +14,12 @@ namespace InventoryManagement.Web.Pages.Products;
 public class UpsertModel : PageModel
 {
     private readonly IProductService _productService;
+    private readonly ICategoryService _categoryService;
 
-    public UpsertModel(IProductService productService)
+    public UpsertModel(IProductService productService, ICategoryService categoryService)
     {
         _productService = productService;
+        _categoryService = categoryService;
     }
 
     [BindProperty]
@@ -27,19 +30,18 @@ public class UpsertModel : PageModel
 
     public async Task<IActionResult> OnGetAsync(int? id, CancellationToken cancellationToken)
     {
-        if (id is null)
+        if (id is not null)
         {
-            Product = new ProductFormModel();
-            return Page();
+            var product = await _productService.GetByIdAsync(id.Value, cancellationToken);
+            if (product is null)
+            {
+                return NotFound();
+            }
+
+            Product = ProductFormModel.FromEntity(product);
         }
 
-        var product = await _productService.GetByIdAsync(id.Value, cancellationToken);
-        if (product is null)
-        {
-            return NotFound();
-        }
-
-        Product = ProductFormModel.FromEntity(product);
+        await ViewData.LoadCategoryOptionsAsync(_categoryService, cancellationToken);
         return Page();
     }
 
@@ -54,8 +56,16 @@ public class UpsertModel : PageModel
             ModelState.AddModelError("Product.Sku", $"SKU \"{sku}\" is already used by another product.");
         }
 
+        // The category may have been deleted while the form was open.
+        if (Product.CategoryId is { } categoryId
+            && !await _categoryService.ExistsAsync(categoryId, cancellationToken))
+        {
+            ModelState.AddModelError("Product.CategoryId", "That category no longer exists. Choose another one.");
+        }
+
         if (!ModelState.IsValid)
         {
+            await ViewData.LoadCategoryOptionsAsync(_categoryService, cancellationToken);
             return Page();
         }
 

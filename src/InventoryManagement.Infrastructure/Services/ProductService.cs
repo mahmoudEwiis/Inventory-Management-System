@@ -19,6 +19,7 @@ public class ProductService : IProductService
         // AsNoTracking: read-only list, EF Core does not need to watch these objects for changes.
         return await _db.Products
             .AsNoTracking()
+            .Include(p => p.Category)
             .OrderBy(p => p.Name)
             .ToListAsync(cancellationToken);
     }
@@ -27,6 +28,7 @@ public class ProductService : IProductService
     {
         return await _db.Products
             .AsNoTracking()
+            .Include(p => p.Category)
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
     }
 
@@ -48,7 +50,7 @@ public class ProductService : IProductService
         // so only the fields the form edits are changed.
         productFromDb.Name = product.Name;
         productFromDb.Sku = product.Sku;
-        productFromDb.Category = product.Category;
+        productFromDb.CategoryId = product.CategoryId;
         productFromDb.Quantity = product.Quantity;
         productFromDb.MinStock = product.MinStock;
         productFromDb.Price = product.Price;
