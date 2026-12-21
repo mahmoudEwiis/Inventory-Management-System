@@ -1,0 +1,114 @@
+# Inventory Management System
+
+[![Build](https://github.com/mahmoudEwiis/Inventory-Management-System/actions/workflows/build.yml/badge.svg)](https://github.com/mahmoudEwiis/Inventory-Management-System/actions/workflows/build.yml)
+
+A web app for tracking products and stock levels, built with **ASP.NET Core Razor Pages** on **.NET 10** using **Clean Architecture**.
+
+It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazor) (a small Razor Pages CRUD project): the same features, rebuilt around products and stock, split into layers, and given a full UI design.
+
+## Features
+
+- **Product list** with stock summary cards (total, low stock, out of stock, categories).
+- **Stock status** worked out from each product's quantity and minimum stock: *In Stock*, *Low Stock* or *Out of Stock*, with a coloured stock bar.
+- **DataTables** table loaded over AJAX: search (name, SKU, category, supplier), status tabs, sorting and paging.
+- **Add, edit and delete** products:
+  - separate **Create** and **Edit** pages, and an **Upsert** page that does both (the list uses Upsert);
+  - client and server validation;
+  - optional **SKU**, unique across products and stored in upper case;
+  - delete through a confirmation popup, with a toast message for the result.
+- **JSON API** for the table: `GET api/product`, `DELETE api/product/{id}`.
+
+## Tech stack
+
+| Area | Used |
+|---|---|
+| Framework | .NET 10, ASP.NET Core Razor Pages, Web API controller |
+| Data | Entity Framework Core 10, SQL Server (Express or LocalDB) |
+| Front end | Bootstrap 5 (base styles), custom CSS, jQuery, DataTables 2, Toastr, native `<dialog>` |
+| CI | GitHub Actions: build and a check that migrations match the model |
+
+## Architecture
+
+```
+src/
+├── InventoryManagement.Domain          Entities and enums. No dependencies.
+├── InventoryManagement.Application     Interfaces (IProductService). Depends on Domain.
+├── InventoryManagement.Infrastructure  EF Core: DbContext, configurations, migrations,
+│                                       ProductService. Depends on Application.
+└── InventoryManagement.Web             Razor Pages, API controller, form models, CSS/JS.
+                                        Depends on Application and Infrastructure.
+```
+
+- **Domain** holds `Product` and its calculated `Status`. It knows nothing about EF Core or the UI.
+- **Application** defines what the UI can do with products (`IProductService`).
+- **Infrastructure** implements it with EF Core. The database rules (lengths, precision, the unique SKU index) live in `ProductConfiguration`, not as attributes on the entity.
+- **Web** only talks to `IProductService`. Form validation lives on `ProductFormModel`, and the API returns `ProductListItem`, never the entity itself.
+
+## Getting started
+
+### Prerequisites
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- SQL Server: [Express](https://www.microsoft.com/sql-server/sql-server-downloads) or LocalDB
+
+### Run it
+
+```bash
+git clone https://github.com/mahmoudEwiis/Inventory-Management-System.git
+cd Inventory-Management-System
+
+# Installs dotnet-ef at the version pinned in dotnet-tools.json
+dotnet tool restore
+
+# Creates the InventoryManagement database and its tables
+dotnet ef database update --project src/InventoryManagement.Infrastructure --startup-project src/InventoryManagement.Web
+
+dotnet run --project src/InventoryManagement.Web
+```
+
+Then open the URL shown in the terminal (by default `http://localhost:5242`).
+
+### Connection string
+
+The default in `src/InventoryManagement.Web/appsettings.json` points to a local **SQL Server Express** instance:
+
+```
+Server=.\SQLEXPRESS;Database=InventoryManagement;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True
+```
+
+For **LocalDB** use `Server=(localdb)\MSSQLLocalDB;...` instead. To keep your own value out of git, set it with user secrets:
+
+```bash
+dotnet user-secrets init --project src/InventoryManagement.Web
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your connection string>" --project src/InventoryManagement.Web
+```
+
+The database starts empty: add products from the **+ Add Product** button.
+
+## API
+
+| Method | URL | Response |
+|---|---|---|
+| `GET` | `/api/product` | `{ "data": [ ...products ] }`: raw values plus display text (`priceText`, `statusLabel`, …) |
+| `DELETE` | `/api/product/{id}` | `200 { "success": true, "message": "..." }`, or `404` with `success: false` |
+
+## Database migrations
+
+| Migration | What it does |
+|---|---|
+| `AddProductToDb` | Creates the `Products` table |
+| `AddSkuToProduct` | Adds the optional `Sku` column with a unique index |
+
+After changing an entity or its configuration, add a migration:
+
+```bash
+dotnet ef migrations add <Name> --project src/InventoryManagement.Infrastructure --startup-project src/InventoryManagement.Web --output-dir Persistence/Migrations
+```
+
+CI fails if the model changed and no migration was added.
+
+## Roadmap
+
+- [ ] Categories page
+- [ ] Suppliers page
+- [ ] Export the product list

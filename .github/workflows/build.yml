@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Read-only token: this workflow only builds, it never writes to the repo.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore packages
+        run: dotnet restore
+
+      - name: Restore local tools (dotnet-ef)
+        run: dotnet tool restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      # Fails if an entity or configuration changed without a migration being added.
+      # Compares the model with the migrations snapshot; no database is needed.
+      - name: Check migrations are up to date
+        run: >
+          dotnet ef migrations has-pending-model-changes
+          --project src/InventoryManagement.Infrastructure
+          --startup-project src/InventoryManagement.Web
+          --configuration Release
+          --no-build
