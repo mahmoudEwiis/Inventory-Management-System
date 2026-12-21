@@ -1,6 +1,7 @@
 using System.Globalization;
 using InventoryManagement.Domain.Entities;
 using InventoryManagement.Domain.Enums;
+using Microsoft.Extensions.Localization;
 
 namespace InventoryManagement.Web.Extensions;
 
@@ -15,11 +16,12 @@ public static class ProductDisplayExtensions
     /// <summary>An amount in the same currency format as prices, e.g. "$1,234.50".</summary>
     public static string Money(this decimal value) => value.ToString("C2", PriceCulture);
 
-    public static string StatusLabel(this StockStatus status) => status switch
+    /// <summary>"In Stock", "Low Stock" or "Out of Stock", in the current language.</summary>
+    public static string StatusLabel(this StockStatus status, IStringLocalizer L) => status switch
     {
-        StockStatus.InStock => "In Stock",
-        StockStatus.LowStock => "Low Stock",
-        StockStatus.OutOfStock => "Out of Stock",
+        StockStatus.InStock => L["In Stock"],
+        StockStatus.LowStock => L["Low Stock"],
+        StockStatus.OutOfStock => L["Out of Stock"],
         _ => status.ToString()
     };
 
@@ -32,23 +34,23 @@ public static class ProductDisplayExtensions
     };
 
     /// <summary>Label for the unit dropdown in the product form.</summary>
-    public static string UnitLabel(this ProductUnit unit) => unit switch
+    public static string UnitLabel(this ProductUnit unit, IStringLocalizer L) => unit switch
     {
-        ProductUnit.Piece => "Piece",
-        ProductUnit.Kg => "Kilogram (kg)",
-        ProductUnit.Liter => "Liter (L)",
-        ProductUnit.Dozen => "Dozen",
+        ProductUnit.Piece => L["Piece"],
+        ProductUnit.Kg => L["Kilogram (kg)"],
+        ProductUnit.Liter => L["Liter (L)"],
+        ProductUnit.Dozen => L["Dozen"],
         _ => unit.ToString()
     };
 
     /// <summary>"$2.99/kg", "$3.99/L", "$2.49" for a single piece.</summary>
-    public static string FormattedPrice(this Product product)
+    public static string FormattedPrice(this Product product, IStringLocalizer L)
     {
         var suffix = product.Unit switch
         {
-            ProductUnit.Kg => "/kg",
-            ProductUnit.Liter => "/L",
-            ProductUnit.Dozen => "/dozen",
+            ProductUnit.Kg => L["/kg"].Value,
+            ProductUnit.Liter => L["/L"].Value,
+            ProductUnit.Dozen => L["/dozen"].Value,
             _ => ""
         };
         return product.Price.ToString("C2", PriceCulture) + suffix;

@@ -1,14 +1,14 @@
 @page "{id:int}"
 @model InventoryManagement.Web.Pages.Products.EditModel
 @{
-    ViewData["Title"] = "Edit Product";
-    ViewData["Subtitle"] = "Update the product's details and stock.";
+    ViewData["Title"] = L["Edit Product"].Value;
+    ViewData["Subtitle"] = L["Update the product's details and stock."].Value;
 }
 
 <section class="panel">
     <div class="panel-head">
-        <h2 class="panel-title">Product details</h2>
-        <a class="btn-ghost" asp-page="Index">Back to list</a>
+        <h2 class="panel-title">@L["Product details"]</h2>
+        <a class="btn-ghost" asp-page="Index">@L["Back to list"]</a>
     </div>
 
     <form method="post" class="product-form" novalidate>
@@ -17,8 +17,8 @@
         <partial name="_ProductFormFields" for="Product" />
 
         <div class="form-actions">
-            <a class="btn-ghost" asp-page="Index">Cancel</a>
-            <button type="submit" class="btn-primary">Save Changes</button>
+            <a class="btn-ghost" asp-page="Index">@L["Cancel"]</a>
+            <button type="submit" class="btn-primary">@L["Save Changes"]</button>
         </div>
     </form>
 </section>

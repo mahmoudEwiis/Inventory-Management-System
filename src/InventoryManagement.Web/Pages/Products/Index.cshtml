@@ -1,45 +1,45 @@
 @page
 @model InventoryManagement.Web.Pages.Products.IndexModel
 @{
-    ViewData["Title"] = "Inventory Management";
-    ViewData["Subtitle"] = "Monitor stock levels and manage product inventory.";
+    ViewData["Title"] = L["Inventory Management"].Value;
+    ViewData["Subtitle"] = L["Monitor stock levels and manage product inventory."].Value;
 
     // One entry per tab: (status value sent to DataTables, label, count). "" = all products.
     var tabs = new (string Status, string Label, int Count)[]
     {
-        ("", "All Products", Model.TotalCount),
-        ("InStock", "In Stock", Model.InStockCount),
-        ("LowStock", "Low Stock", Model.LowStockCount),
-        ("OutOfStock", "Out of Stock", Model.OutOfStockCount)
+        ("", L["All Products"].Value, Model.TotalCount),
+        ("InStock", L["In Stock"].Value, Model.InStockCount),
+        ("LowStock", L["Low Stock"].Value, Model.LowStockCount),
+        ("OutOfStock", L["Out of Stock"].Value, Model.OutOfStockCount)
     };
 }
 
 @* data-count marks the numbers products.js updates after every load. *@
-<section class="stats" aria-label="Stock summary">
+<section class="stats" aria-label="@L["Stock summary"]">
     <div class="stat-card">
         <div>
-            <div class="stat-label">Total Products</div>
+            <div class="stat-label">@L["Total Products"]</div>
             <div class="stat-value" data-count="total">@Model.TotalCount</div>
         </div>
         <span class="stat-mark blue" aria-hidden="true">#</span>
     </div>
     <div class="stat-card">
         <div>
-            <div class="stat-label">Low Stock</div>
+            <div class="stat-label">@L["Low Stock"]</div>
             <div class="stat-value" data-count="LowStock">@Model.LowStockCount</div>
         </div>
         <span class="stat-mark amber" aria-hidden="true">!</span>
     </div>
     <div class="stat-card">
         <div>
-            <div class="stat-label">Out of Stock</div>
+            <div class="stat-label">@L["Out of Stock"]</div>
             <div class="stat-value" data-count="OutOfStock">@Model.OutOfStockCount</div>
         </div>
         <span class="stat-mark red" aria-hidden="true">0</span>
     </div>
     <div class="stat-card">
         <div>
-            <div class="stat-label">Categories</div>
+            <div class="stat-label">@L["Categories"]</div>
             <div class="stat-value" data-count="categories">@Model.CategoryCount</div>
         </div>
         <span class="stat-mark green" aria-hidden="true">&#9670;</span>
@@ -48,12 +48,12 @@
 
 <section class="panel">
     <div class="panel-head">
-        <h2 class="panel-title">Product Inventory</h2>
-        <a class="btn-primary" asp-page="Upsert">+ Add Product</a>
+        <h2 class="panel-title">@L["Product Inventory"]</h2>
+        <a class="btn-primary" asp-page="Upsert">@L["+ Add Product"]</a>
     </div>
 
     <div class="table-toolbar">
-        <div class="tabs" role="group" aria-label="Filter by status">
+        <div class="tabs" role="group" aria-label="@L["Filter by status"]">
             @foreach (var tab in tabs)
             {
                 var isAll = tab.Status == "";
@@ -68,7 +68,7 @@
 
         <label class="search-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-            <input type="search" id="product-search" placeholder="Search products…" aria-label="Search products" />
+            <input type="search" id="product-search" placeholder="@L["Search products…"]" aria-label="@L["Search products"]" />
         </label>
     </div>
 
@@ -76,13 +76,13 @@
         <table id="product-table" class="product-table">
             <thead>
                 <tr>
-                    <th scope="col">Product Name</th>
-                    <th scope="col">Category</th>
-                    <th scope="col">Stock Level</th>
-                    <th scope="col">Price</th>
-                    <th scope="col">Supplier</th>
-                    <th scope="col">Status</th>
-                    <th scope="col" class="text-end">Action</th>
+                    <th scope="col">@L["Product name"]</th>
+                    <th scope="col">@L["Category"]</th>
+                    <th scope="col">@L["Stock Level"]</th>
+                    <th scope="col">@L["Price"]</th>
+                    <th scope="col">@L["Supplier"]</th>
+                    <th scope="col">@L["Status"]</th>
+                    <th scope="col" class="text-end">@L["Action"]</th>
                 </tr>
             </thead>
         </table>

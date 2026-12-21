@@ -5,7 +5,9 @@
     'use strict';
 
     toastr.options = {
-        positionClass: 'toast-bottom-right',
+        // Right-to-left (Arabic): toasts on the left, close button and text mirrored.
+        positionClass: document.dir === 'rtl' ? 'toast-bottom-left' : 'toast-bottom-right',
+        rtl: document.dir === 'rtl',
         closeButton: true,
         timeOut: 3000,
         // Messages can contain user text (a category name), so show it as text, never HTML.

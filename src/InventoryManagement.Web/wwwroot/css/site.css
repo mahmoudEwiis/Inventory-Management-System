@@ -16,11 +16,15 @@
   --gray-700: #374151;
   --gray-900: #111827;
   --page-bg: #eef2f5;
+  --font: Inter, system-ui, sans-serif;
 }
+
+/* Arabic: an Arabic face first, Inter for Latin text and digits. */
+[dir="rtl"] { --font: "IBM Plex Sans Arabic", Inter, system-ui, sans-serif; }
 
 body {
   margin: 0;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--font);
   color: #1f2937;
   background: var(--page-bg);
 }
@@ -119,6 +123,32 @@ a:hover { color: var(--green-800); }
 
 .page-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--gray-900); }
 .page-subtitle { margin: 4px 0 0; font-size: 13px; color: var(--gray-500); }
+
+.topbar-actions { display: flex; align-items: center; gap: 14px; }
+
+/* Round white button next to the user box, switches between English and Arabic. */
+.lang-btn {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 14px 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--gray-700);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
+  font: 500 13px var(--font);
+  cursor: pointer;
+  transition: color 0.15s, box-shadow 0.15s;
+}
+.lang-btn:hover { color: var(--green-800); box-shadow: 0 2px 6px rgb(16 24 40 / 0.12); }
+.lang-btn:focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; }
+.lang-btn svg { flex: none; color: var(--green-700); }
+/* The label is in the other language, so it keeps that language's font. */
+.lang-btn [lang="ar"] { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
+.lang-btn [lang="en"] { font-family: Inter, system-ui, sans-serif; }
 
 .user-box { display: flex; align-items: center; gap: 10px; }
 .avatar {
@@ -227,7 +257,7 @@ a:hover { color: var(--green-800); }
   border: 0;
   background: transparent;
   outline: none;
-  font: 13px Inter, system-ui, sans-serif;
+  font: 13px var(--font);
   color: var(--gray-900);
 }
 
@@ -244,7 +274,7 @@ a:hover { color: var(--green-800); }
 .product-table th {
   font-weight: 500;
   color: var(--gray-500);
-  text-align: left;
+  text-align: start;
   padding: 12px;
   border-bottom: 1px solid var(--gray-200);
   font-size: 13px;
@@ -307,7 +337,7 @@ a:hover { color: var(--green-800); }
 .product-table th.dt-orderable-desc { cursor: pointer; user-select: none; }
 .product-table th.dt-orderable-asc:hover,
 .product-table th.dt-orderable-desc:hover { color: var(--gray-900); }
-.product-table th .dt-column-order { display: inline-block; width: 12px; margin-left: 4px; }
+.product-table th .dt-column-order { display: inline-block; width: 12px; margin-inline-start: 4px; }
 .product-table th.dt-orderable-asc .dt-column-order::after,
 .product-table th.dt-orderable-desc .dt-column-order::after { content: "↕"; opacity: 0.35; }
 .product-table th.dt-ordering-asc .dt-column-order::after { content: "↑"; opacity: 1; color: var(--green-700); }
@@ -336,7 +366,7 @@ a:hover { color: var(--green-800); }
   border: 1px solid var(--gray-200);
   background: #fff;
   color: var(--gray-700);
-  font: 500 13px Inter, system-ui, sans-serif;
+  font: 500 13px var(--font);
   cursor: pointer;
 }
 .dt-paging-button:hover:not(.disabled):not(.current) { background: var(--gray-50); }
@@ -349,7 +379,7 @@ a:hover { color: var(--green-800); }
   opacity: 1;
   border-radius: 12px;
   box-shadow: 0 12px 30px rgba(17, 24, 39, 0.18);
-  font: 500 14px Inter, system-ui, sans-serif;
+  font: 500 14px var(--font);
 }
 #toast-container > div:hover { box-shadow: 0 12px 30px rgba(17, 24, 39, 0.25); }
 #toast-container > .toast-success { background-color: var(--green-700); }
@@ -363,7 +393,7 @@ a:hover { color: var(--green-800); }
   min-height: 40px;
   padding: 0 18px;
   border-radius: 999px;
-  font: 600 13px Inter, system-ui, sans-serif;
+  font: 600 13px var(--font);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -376,7 +406,7 @@ a:hover { color: var(--green-800); }
 .btn-ghost:hover { background: var(--gray-50); color: var(--gray-900); }
 
 /* Square icon button used in the table's Action column. */
-.action-cell { text-align: right; white-space: nowrap; }
+.action-cell { text-align: end; white-space: nowrap; }
 .icon-btn {
   width: 36px;
   height: 36px;
@@ -401,7 +431,7 @@ a:hover { color: var(--green-800); }
   border: 0;
   background: #b91c1c;
   color: #fff;
-  font: 600 13px Inter, system-ui, sans-serif;
+  font: 600 13px var(--font);
   cursor: pointer;
 }
 .btn-danger:hover { background: var(--red-800); }
@@ -415,7 +445,7 @@ a:hover { color: var(--green-800); }
   box-shadow: 0 24px 60px rgba(17, 24, 39, 0.25);
   text-align: center;
   color: var(--gray-900);
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--font);
 }
 .confirm-dialog::backdrop { background: rgba(17, 24, 39, 0.45); }
 .confirm-dialog[open] { animation: confirm-in 160ms ease-out; }
@@ -466,7 +496,7 @@ a:hover { color: var(--green-800); }
   border: 1px solid #d1d5db;
   border-radius: 10px;
   background: #fff;
-  font: 14px Inter, system-ui, sans-serif;
+  font: 14px var(--font);
   color: var(--gray-900);
 }
 .field input:focus,
@@ -484,7 +514,7 @@ a:hover { color: var(--green-800); }
 .field textarea.input-validation-error { border-color: #dc2626; }
 .field-validation-error { font-size: 12px; color: #b91c1c; }
 .form-errors.validation-summary-errors { color: #b91c1c; font-size: 13px; }
-.form-errors ul { margin: 0; padding-left: 18px; }
+.form-errors ul { margin: 0; padding-inline-start: 18px; }
 
 .form-actions {
   display: flex;
@@ -523,6 +553,6 @@ a:hover { color: var(--green-800); }
 /* One series, one color; the value is printed beside the bar. */
 .value-bar { flex: 1; height: 10px; background: #eef0f3; border-radius: 999px; overflow: hidden; }
 .value-bar-fill { height: 10px; border-radius: 999px; background: var(--green-700); }
-.value-line .price { min-width: 92px; text-align: right; }
+.value-line .price { min-width: 92px; text-align: end; }
 .btn-small { min-height: 34px; padding: 6px 12px; font-size: 13px; }
 .panel + .panel { margin-top: 20px; }

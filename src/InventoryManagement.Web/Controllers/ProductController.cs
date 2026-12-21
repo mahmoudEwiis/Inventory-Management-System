@@ -1,6 +1,7 @@
 using InventoryManagement.Application.Interfaces;
 using InventoryManagement.Web.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace InventoryManagement.Web.Controllers;
 
@@ -14,10 +15,12 @@ namespace InventoryManagement.Web.Controllers;
 public class ProductController : ControllerBase
 {
     private readonly IProductService _productService;
+    private readonly IStringLocalizer<SharedResource> L;
 
-    public ProductController(IProductService productService)
+    public ProductController(IProductService productService, IStringLocalizer<SharedResource> localizer)
     {
         _productService = productService;
+        L = localizer;
     }
 
     /// <summary>GET api/product → { "data": [ ...products ] }, the shape DataTables reads by default.</summary>
@@ -25,7 +28,7 @@ public class ProductController : ControllerBase
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
         var products = await _productService.GetAllAsync(cancellationToken);
-        var data = products.Select(ProductListItem.FromEntity);
+        var data = products.Select(p => ProductListItem.FromEntity(p, L));
         return Ok(new { data });
     }
 
@@ -36,9 +39,9 @@ public class ProductController : ControllerBase
         var deleted = await _productService.DeleteAsync(id, cancellationToken);
         if (!deleted)
         {
-            return NotFound(new { success = false, message = "Product not found. It may have been deleted already." });
+            return NotFound(new { success = false, message = L["Product not found. It may have been deleted already."].Value });
         }
 
-        return Ok(new { success = true, message = "Product deleted." });
+        return Ok(new { success = true, message = L["Product deleted."].Value });
     }
 }

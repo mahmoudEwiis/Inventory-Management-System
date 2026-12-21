@@ -26,7 +26,7 @@
             ? '<img src="' + escapeHtml(row.imageUrl) + '" alt="" />'
             : escapeHtml(row.initials);
         var sku = row.sku
-            ? '<div class="product-sku">SKU: ' + escapeHtml(row.sku) + '</div>'
+            ? '<div class="product-sku">' + escapeHtml(t('SKU: {0}', row.sku)) + '</div>'
             : '';
         return '<div class="product-cell">' +
             '<div class="product-tile ' + row.statusCss + '">' + tile + '</div>' +
@@ -36,18 +36,21 @@
 
     function stockCell(row) {
         return '<div class="stock-line">' +
-            '<span class="stock-qty">' + row.quantity + ' units</span>' +
-            '<span class="stock-min">Min: ' + row.minStock + '</span>' +
+            '<span class="stock-qty">' + escapeHtml(t('{0} units', row.quantity)) + '</span>' +
+            '<span class="stock-min">' + escapeHtml(t('Min: {0}', row.minStock)) + '</span>' +
             '</div>' +
             '<div class="stock-bar"><div class="stock-bar-fill" style="width: ' + row.stockBarPercent + '%"></div></div>';
     }
 
     function actionCell(row) {
         var name = escapeHtml(row.name);
-        return '<a class="icon-btn" href="/Products/Upsert/' + row.id + '" aria-label="Edit ' + name + '" title="Edit">' +
+        // t() is given the raw name; the whole label is escaped once.
+        var editLabel = escapeHtml(t('Edit {0}', row.name));
+        var deleteLabel = escapeHtml(t('Delete {0}', row.name));
+        return '<a class="icon-btn" href="/Products/Upsert/' + row.id + '" aria-label="' + editLabel + '" title="' + escapeHtml(t('Edit')) + '">' +
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>' +
             '</a> ' +
-            '<button type="button" class="icon-btn icon-btn-danger js-delete" data-id="' + row.id + '" data-name="' + name + '" aria-label="Delete ' + name + '" title="Delete">' +
+            '<button type="button" class="icon-btn icon-btn-danger js-delete" data-id="' + row.id + '" data-name="' + name + '" aria-label="' + deleteLabel + '" title="' + escapeHtml(t('Delete')) + '">' +
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /></svg>' +
             '</button>';
     }
@@ -134,14 +137,14 @@
             bottomEnd: { paging: { firstLast: false } }
         },
         language: {
-            info: 'Showing _START_–_END_ of _TOTAL_ products',
-            infoEmpty: 'Showing 0 products',
-            infoFiltered: '(filtered from _MAX_)',
-            emptyTable: 'No products yet.',
-            zeroRecords: 'No products match this filter.',
-            loadingRecords: 'Loading products…',
-            paginate: { previous: 'Previous', next: 'Next' },
-            aria: { paginate: { previous: 'Previous page', next: 'Next page' } }
+            info: t('Showing _START_–_END_ of _TOTAL_ products'),
+            infoEmpty: t('Showing 0 products'),
+            infoFiltered: t('(filtered from _MAX_)'),
+            emptyTable: t('No products yet.'),
+            zeroRecords: t('No products match this filter.'),
+            loadingRecords: t('Loading products…'),
+            paginate: { previous: t('Previous'), next: t('Next') },
+            aria: { paginate: { previous: t('Previous page'), next: t('Next page') } }
         }
     });
 
@@ -172,9 +175,9 @@
 
         // dataset.name is the decoded text, and confirmDialog shows it as text.
         window.confirmDialog({
-            title: 'Delete product?',
-            message: '"' + button.dataset.name + '" will be removed from the inventory. This can\'t be undone.',
-            button: 'Delete'
+            title: t('Delete product?'),
+            message: t('"{0}" will be removed from the inventory. This can\'t be undone.', button.dataset.name),
+            button: t('Delete')
         }).then(function (ok) {
             if (!ok) {
                 return;
@@ -186,7 +189,7 @@
                 })
                 .fail(function (xhr) {
                     var message = xhr.responseJSON && xhr.responseJSON.message;
-                    toastr.error(message || 'Could not delete the product. Please try again.');
+                    toastr.error(message || t('Could not delete the product. Please try again.'));
                 })
                 .always(function () {
                     // false = stay on the current page of the table.

@@ -1,16 +1,16 @@
 @page "{id:int?}"
 @model InventoryManagement.Web.Pages.Products.UpsertModel
 @{
-    ViewData["Title"] = Model.IsNew ? "Add Product" : "Edit Product";
+    ViewData["Title"] = Model.IsNew ? L["Add Product"].Value : L["Edit Product"].Value;
     ViewData["Subtitle"] = Model.IsNew
-        ? "Add a new product to the inventory."
-        : "Update the product's details and stock.";
+        ? L["Add a new product to the inventory."].Value
+        : L["Update the product's details and stock."].Value;
 }
 
 <section class="panel">
     <div class="panel-head">
-        <h2 class="panel-title">Product details</h2>
-        <a class="btn-ghost" asp-page="Index">Back to list</a>
+        <h2 class="panel-title">@L["Product details"]</h2>
+        <a class="btn-ghost" asp-page="Index">@L["Back to list"]</a>
     </div>
 
     <form method="post" class="product-form" novalidate>
@@ -19,8 +19,8 @@
         <partial name="_ProductFormFields" for="Product" />
 
         <div class="form-actions">
-            <a class="btn-ghost" asp-page="Index">Cancel</a>
-            <button type="submit" class="btn-primary">@(Model.IsNew ? "Add Product" : "Save Changes")</button>
+            <a class="btn-ghost" asp-page="Index">@L["Cancel"]</a>
+            <button type="submit" class="btn-primary">@(Model.IsNew ? L["Add Product"].Value : L["Save Changes"].Value)</button>
         </div>
     </form>
 </section>

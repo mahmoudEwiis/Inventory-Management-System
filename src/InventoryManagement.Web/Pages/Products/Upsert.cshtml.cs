@@ -3,6 +3,7 @@ using InventoryManagement.Web.Extensions;
 using InventoryManagement.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace InventoryManagement.Web.Pages.Products;
 
@@ -16,9 +17,11 @@ public class UpsertModel : PageModel
     private readonly IProductService _productService;
     private readonly ICategoryService _categoryService;
     private readonly ISupplierService _supplierService;
+    private readonly IStringLocalizer<SharedResource> L;
 
-    public UpsertModel(IProductService productService, ICategoryService categoryService, ISupplierService supplierService)
+    public UpsertModel(IProductService productService, ICategoryService categoryService, ISupplierService supplierService, IStringLocalizer<SharedResource> localizer)
     {
+        L = localizer;
         _productService = productService;
         _categoryService = categoryService;
         _supplierService = supplierService;
@@ -55,11 +58,11 @@ public class UpsertModel : PageModel
         if (Product.NormalizedSku is { } sku
             && await _productService.IsSkuTakenAsync(sku, exceptProductId: IsNew ? null : Product.Id, cancellationToken))
         {
-            ModelState.AddModelError("Product.Sku", $"SKU \"{sku}\" is already used by another product.");
+            ModelState.AddModelError("Product.Sku", L["SKU \"{0}\" is already used by another product.", sku]);
         }
 
         // The category or supplier may have been deleted while the form was open.
-        await ModelState.CheckProductReferencesAsync(Product, _categoryService, _supplierService, cancellationToken);
+        await ModelState.CheckProductReferencesAsync(Product, _categoryService, _supplierService, L, cancellationToken);
 
         if (!ModelState.IsValid)
         {

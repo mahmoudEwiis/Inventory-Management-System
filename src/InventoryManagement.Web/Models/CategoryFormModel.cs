@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using InventoryManagement.Domain.Entities;
+using InventoryManagement.Web.Localization;
 
 namespace InventoryManagement.Web.Models;
 
@@ -8,12 +9,13 @@ public class CategoryFormModel
 {
     public int Id { get; set; }
 
-    [Required]
-    [StringLength(100)]
+    [Required(ErrorMessage = ValidationMessages.Required)]
+    [StringLength(100, ErrorMessage = ValidationMessages.MaxLength)]
     [Display(Name = "Category name")]
     public string Name { get; set; } = string.Empty;
 
-    [StringLength(300)]
+    [StringLength(300, ErrorMessage = ValidationMessages.MaxLength)]
+    [Display(Name = "Description")]
     public string? Description { get; set; }
 
     public string TrimmedName => Name.Trim();

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using InventoryManagement.Domain.Entities;
+using InventoryManagement.Web.Localization;
 
 namespace InventoryManagement.Web.Models;
 
@@ -8,21 +9,23 @@ public class SupplierFormModel
 {
     public int Id { get; set; }
 
-    [Required]
-    [StringLength(200)]
+    [Required(ErrorMessage = ValidationMessages.Required)]
+    [StringLength(200, ErrorMessage = ValidationMessages.MaxLength)]
     [Display(Name = "Supplier name")]
     public string Name { get; set; } = string.Empty;
 
-    [StringLength(100)]
+    [StringLength(100, ErrorMessage = ValidationMessages.MaxLength)]
     [Display(Name = "Contact person")]
     public string? ContactName { get; set; }
 
-    [EmailAddress]
-    [StringLength(200)]
+    [EmailAddress(ErrorMessage = ValidationMessages.Email)]
+    [StringLength(200, ErrorMessage = ValidationMessages.MaxLength)]
+    [Display(Name = "Email")]
     public string? Email { get; set; }
 
-    [Phone]
-    [StringLength(30)]
+    [Phone(ErrorMessage = ValidationMessages.Phone)]
+    [StringLength(30, ErrorMessage = ValidationMessages.MaxLength)]
+    [Display(Name = "Phone")]
     public string? Phone { get; set; }
 
     public string TrimmedName => Name.Trim();

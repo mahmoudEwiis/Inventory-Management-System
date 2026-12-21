@@ -1,16 +1,16 @@
 @page "{id:int?}"
 @model InventoryManagement.Web.Pages.Categories.UpsertModel
 @{
-    ViewData["Title"] = Model.IsNew ? "Add Category" : "Edit Category";
+    ViewData["Title"] = Model.IsNew ? L["Add Category"].Value : L["Edit Category"].Value;
     ViewData["Subtitle"] = Model.IsNew
-        ? "Create a category to group your products."
-        : "Rename the category or change its description. Its products move with it.";
+        ? L["Create a category to group your products."].Value
+        : L["Rename the category or change its description. Its products move with it."].Value;
 }
 
 <section class="panel">
     <div class="panel-head">
-        <h2 class="panel-title">Category details</h2>
-        <a class="btn-ghost" asp-page="Index">Back to categories</a>
+        <h2 class="panel-title">@L["Category details"]</h2>
+        <a class="btn-ghost" asp-page="Index">@L["Back to categories"]</a>
     </div>
 
     <form method="post" class="product-form" novalidate>
@@ -21,20 +21,20 @@
         <div class="form-grid">
             <div class="field field-wide">
                 <label asp-for="Category.Name"></label>
-                <input asp-for="Category.Name" placeholder="e.g. Dairy" />
+                <input asp-for="Category.Name" placeholder="@L["e.g. Dairy"]" />
                 <span asp-validation-for="Category.Name"></span>
             </div>
 
             <div class="field field-wide">
                 <label asp-for="Category.Description"></label>
-                <textarea asp-for="Category.Description" rows="3" placeholder="Optional, e.g. Milk, cheese, eggs and yogurt"></textarea>
+                <textarea asp-for="Category.Description" rows="3" placeholder="@L["Optional, e.g. Milk, cheese, eggs and yogurt"]"></textarea>
                 <span asp-validation-for="Category.Description"></span>
             </div>
         </div>
 
         <div class="form-actions">
-            <a class="btn-ghost" asp-page="Index">Cancel</a>
-            <button type="submit" class="btn-primary">@(Model.IsNew ? "Add Category" : "Save Changes")</button>
+            <a class="btn-ghost" asp-page="Index">@L["Cancel"]</a>
+            <button type="submit" class="btn-primary">@(Model.IsNew ? L["Add Category"].Value : L["Save Changes"].Value)</button>
         </div>
     </form>
 </section>

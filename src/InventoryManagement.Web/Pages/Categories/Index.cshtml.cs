@@ -3,15 +3,18 @@ using InventoryManagement.Application.Models;
 using InventoryManagement.Web.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace InventoryManagement.Web.Pages.Categories;
 
 public class IndexModel : PageModel
 {
     private readonly ICategoryService _categoryService;
+    private readonly IStringLocalizer<SharedResource> L;
 
-    public IndexModel(ICategoryService categoryService)
+    public IndexModel(ICategoryService categoryService, IStringLocalizer<SharedResource> localizer)
     {
+        L = localizer;
         _categoryService = categoryService;
     }
 
@@ -30,13 +33,13 @@ public class IndexModel : PageModel
         switch (result)
         {
             case DeleteResult.Deleted:
-                TempData.SetToast(ToastKind.Success, "Category deleted.");
+                TempData.SetToast(ToastKind.Success, L["Category deleted."]);
                 break;
             case DeleteResult.InUse:
-                TempData.SetToast(ToastKind.Error, "This category still has products. Move them to another category first.");
+                TempData.SetToast(ToastKind.Error, L["This category still has products. Move them to another category first."]);
                 break;
             default:
-                TempData.SetToast(ToastKind.Error, "Category not found. It may have been deleted already.");
+                TempData.SetToast(ToastKind.Error, L["Category not found. It may have been deleted already."]);
                 break;
         }
 

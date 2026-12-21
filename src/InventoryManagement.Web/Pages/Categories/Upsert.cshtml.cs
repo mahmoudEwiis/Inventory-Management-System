@@ -3,6 +3,7 @@ using InventoryManagement.Web.Extensions;
 using InventoryManagement.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace InventoryManagement.Web.Pages.Categories;
 
@@ -13,9 +14,11 @@ namespace InventoryManagement.Web.Pages.Categories;
 public class UpsertModel : PageModel
 {
     private readonly ICategoryService _categoryService;
+    private readonly IStringLocalizer<SharedResource> L;
 
-    public UpsertModel(ICategoryService categoryService)
+    public UpsertModel(ICategoryService categoryService, IStringLocalizer<SharedResource> localizer)
     {
+        L = localizer;
         _categoryService = categoryService;
     }
 
@@ -49,7 +52,7 @@ public class UpsertModel : PageModel
         if (!string.IsNullOrWhiteSpace(Category.Name)
             && await _categoryService.IsNameTakenAsync(Category.TrimmedName, IsNew ? null : Category.Id, cancellationToken))
         {
-            ModelState.AddModelError("Category.Name", $"A category named \"{Category.TrimmedName}\" already exists.");
+            ModelState.AddModelError("Category.Name", L["A category named \"{0}\" already exists.", Category.TrimmedName]);
         }
 
         if (!ModelState.IsValid)
@@ -60,7 +63,7 @@ public class UpsertModel : PageModel
         if (IsNew)
         {
             await _categoryService.AddAsync(Category.ToEntity(), cancellationToken);
-            TempData.SetToast(ToastKind.Success, "Category added.");
+            TempData.SetToast(ToastKind.Success, L["Category added."]);
         }
         else
         {
@@ -68,7 +71,7 @@ public class UpsertModel : PageModel
             {
                 return NotFound();
             }
-            TempData.SetToast(ToastKind.Success, "Category saved.");
+            TempData.SetToast(ToastKind.Success, L["Category saved."]);
         }
 
         return RedirectToPage("Index");

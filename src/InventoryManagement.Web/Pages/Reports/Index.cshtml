@@ -3,8 +3,8 @@
 @using System.Globalization
 @using InventoryManagement.Domain.Enums
 @{
-    ViewData["Title"] = "Reports";
-    ViewData["Subtitle"] = "What your stock is worth, and what needs ordering.";
+    ViewData["Title"] = L["Reports"].Value;
+    ViewData["Subtitle"] = L["What your stock is worth, and what needs ordering."].Value;
 
     var report = Model.Report;
     var outOfStock = report.Reorder.Count(r => r.Status == StockStatus.OutOfStock);
@@ -12,31 +12,31 @@
     var largestValue = report.ByCategory.Count == 0 ? 0 : report.ByCategory.Max(c => c.StockValue);
 }
 
-<section class="stats" aria-label="Report summary">
+<section class="stats" aria-label="@L["Report summary"]">
     <div class="stat-card">
         <div>
-            <div class="stat-label">Total Stock Value</div>
+            <div class="stat-label">@L["Total Stock Value"]</div>
             <div class="stat-value">@report.TotalStockValue.Money()</div>
         </div>
         <span class="stat-mark green" aria-hidden="true">$</span>
     </div>
     <div class="stat-card">
         <div>
-            <div class="stat-label">Products</div>
+            <div class="stat-label">@L["Products"]</div>
             <div class="stat-value">@report.ProductCount</div>
         </div>
         <span class="stat-mark blue" aria-hidden="true">#</span>
     </div>
     <div class="stat-card">
         <div>
-            <div class="stat-label">Need Reordering</div>
+            <div class="stat-label">@L["Need Reordering"]</div>
             <div class="stat-value">@report.Reorder.Count</div>
         </div>
         <span class="stat-mark amber" aria-hidden="true">!</span>
     </div>
     <div class="stat-card">
         <div>
-            <div class="stat-label">Suppliers</div>
+            <div class="stat-label">@L["Suppliers"]</div>
             <div class="stat-value">@report.SupplierCount</div>
         </div>
         <span class="stat-mark gray" aria-hidden="true">&#9654;</span>
@@ -45,12 +45,12 @@
 
 <section class="panel">
     <div class="panel-head">
-        <h2 class="panel-title">Stock value by category</h2>
+        <h2 class="panel-title">@L["Stock value by category"]</h2>
     </div>
 
     @if (report.ByCategory.Count == 0)
     {
-        <p class="empty-state">No products yet, so there's nothing to value.</p>
+        <p class="empty-state">@L["No products yet, so there's nothing to value."]</p>
     }
     else
     {
@@ -58,10 +58,10 @@
             <table class="product-table category-table">
                 <thead>
                     <tr>
-                        <th scope="col">Category</th>
-                        <th scope="col">Products</th>
-                        <th scope="col" class="value-col">Stock value</th>
-                        <th scope="col" class="text-end">Share</th>
+                        <th scope="col">@L["Category"]</th>
+                        <th scope="col">@L["Products"]</th>
+                        <th scope="col" class="value-col">@L["Stock value"]</th>
+                        <th scope="col" class="text-end">@L["Share"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -86,18 +86,18 @@
                 </tbody>
             </table>
         </div>
-        <p class="table-footer">Stock value is quantity × price for every product in the category.</p>
+        <p class="table-footer">@L["Stock value is quantity × price for every product in the category."]</p>
     }
 </section>
 
 <section class="panel">
     <div class="panel-head">
         <div>
-            <h2 class="panel-title">Reorder list</h2>
+            <h2 class="panel-title">@L["Reorder list"]</h2>
             <p class="panel-note">
                 @if (report.Reorder.Count > 0)
                 {
-                    @($"{outOfStock} out of stock, {report.Reorder.Count - outOfStock} running low. Most urgent first.")
+                    @L["{0} out of stock, {1} running low. Most urgent first.", outOfStock, report.Reorder.Count - outOfStock]
                 }
             </p>
         </div>
@@ -105,7 +105,7 @@
 
     @if (report.Reorder.Count == 0)
     {
-        <p class="empty-state">Everything is in stock. Nothing to order right now.</p>
+        <p class="empty-state">@L["Everything is in stock. Nothing to order right now."]</p>
     }
     else
     {
@@ -113,12 +113,12 @@
             <table class="product-table">
                 <thead>
                     <tr>
-                        <th scope="col">Product</th>
-                        <th scope="col">In stock</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Suggested order</th>
-                        <th scope="col">Supplier</th>
-                        <th scope="col" class="text-end">Action</th>
+                        <th scope="col">@L["Product"]</th>
+                        <th scope="col">@L["On hand"]</th>
+                        <th scope="col">@L["Status"]</th>
+                        <th scope="col">@L["Suggested order"]</th>
+                        <th scope="col">@L["Supplier"]</th>
+                        <th scope="col" class="text-end">@L["Action"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -127,14 +127,14 @@
                         <tr class="@item.Status.StatusCss()">
                             <td>
                                 <div class="product-name">@item.Name</div>
-                                <div class="product-sku">@item.Category@(item.Sku is null ? "" : $" · SKU: {item.Sku}")</div>
+                                <div class="product-sku">@item.Category@(item.Sku is null ? "" : " · " + L["SKU: {0}", item.Sku])</div>
                             </td>
                             <td>
                                 <span class="stock-qty">@item.Quantity</span>
-                                <span class="stock-min">/ min @item.MinStock</span>
+                                <span class="stock-min">@L["/ min {0}", item.MinStock]</span>
                             </td>
-                            <td><span class="chip">@item.Status.StatusLabel()</span></td>
-                            <td class="price">@item.SuggestedOrder units</td>
+                            <td><span class="chip">@item.Status.StatusLabel(L)</span></td>
+                            <td class="price">@L["{0} units", item.SuggestedOrder]</td>
                             <td>
                                 <div class="product-name">@item.Supplier</div>
                                 <div class="contact-lines">
@@ -152,18 +152,18 @@
                                     }
                                     @if (item.SupplierContact is null && item.SupplierEmail is null && item.SupplierPhone is null)
                                     {
-                                        <a asp-page="/Suppliers/Index">Add contact details</a>
+                                        <a asp-page="/Suppliers/Index">@L["Add contact details"]</a>
                                     }
                                 </div>
                             </td>
                             <td class="action-cell">
-                                <a class="btn-ghost btn-small" asp-page="/Products/Upsert" asp-route-id="@item.ProductId" aria-label="Update stock for @item.Name">Update stock</a>
+                                <a class="btn-ghost btn-small" asp-page="/Products/Upsert" asp-route-id="@item.ProductId" aria-label="@L["Update stock for {0}", item.Name]">@L["Update stock"]</a>
                             </td>
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
-        <p class="table-footer">Suggested order brings the product back to twice its minimum stock.</p>
+        <p class="table-footer">@L["Suggested order brings the product back to twice its minimum stock."]</p>
     }
 </section>

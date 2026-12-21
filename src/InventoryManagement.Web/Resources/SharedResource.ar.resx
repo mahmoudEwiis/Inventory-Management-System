@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic texts. Each key is the English text the code uses (L["..."]). -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="&quot;{0}&quot; will be removed from the inventory. This can&apos;t be undone." xml:space="preserve"><value>سيتم حذف &quot;{0}&quot; من المخزون. لا يمكن التراجع عن ذلك.</value></data>
+  <data name="&quot;{0}&quot; will be removed. This can&apos;t be undone." xml:space="preserve"><value>سيتم حذف &quot;{0}&quot;. لا يمكن التراجع عن ذلك.</value></data>
+  <data name="(filtered from _MAX_)" xml:space="preserve"><value>(من أصل _MAX_)</value></data>
+  <data name="{0} can be at most {1} characters." xml:space="preserve"><value>{0} لا يزيد عن {1} حرفًا.</value></data>
+  <data name="{0} must be a full web address, starting with http:// or https://." xml:space="preserve"><value>{0} يجب أن يكون رابطًا كاملًا يبدأ بـ http:// أو https://.</value></data>
+  <data name="{0} must be between {1} and {2}." xml:space="preserve"><value>{0} يجب أن يكون بين {1} و {2}.</value></data>
+  <data name="{0} out of stock, {1} running low. Most urgent first." xml:space="preserve"><value>{0} نفد من المخزون، و {1} مخزونه منخفض. الأهم أولًا.</value></data>
+  <data name="{0} products" xml:space="preserve"><value>{0} منتجات</value></data>
+  <data name="{0} units" xml:space="preserve"><value>{0} وحدة</value></data>
+  <data name="/ min {0}" xml:space="preserve"><value>/ الحد الأدنى {0}</value></data>
+  <data name="/dozen" xml:space="preserve"><value>/دستة</value></data>
+  <data name="/kg" xml:space="preserve"><value>/كجم</value></data>
+  <data name="/L" xml:space="preserve"><value>/لتر</value></data>
+  <data name="+ Add Category" xml:space="preserve"><value>+ إضافة قسم</value></data>
+  <data name="+ Add Product" xml:space="preserve"><value>+ إضافة منتج</value></data>
+  <data name="+ Add Supplier" xml:space="preserve"><value>+ إضافة مورّد</value></data>
+  <data name="1 product" xml:space="preserve"><value>منتج واحد</value></data>
+  <data name="A category can be deleted once no product uses it." xml:space="preserve"><value>يمكن حذف القسم عندما لا يكون فيه أي منتج.</value></data>
+  <data name="A category named &quot;{0}&quot; already exists." xml:space="preserve"><value>يوجد قسم بالفعل باسم &quot;{0}&quot;.</value></data>
+  <data name="A supplier can be deleted once no product comes from it." xml:space="preserve"><value>يمكن حذف المورّد عندما لا يكون له أي منتج.</value></data>
+  <data name="A supplier named &quot;{0}&quot; already exists." xml:space="preserve"><value>يوجد مورّد بالفعل باسم &quot;{0}&quot;.</value></data>
+  <data name="A value is required." xml:space="preserve"><value>هذه القيمة مطلوبة.</value></data>
+  <data name="Action" xml:space="preserve"><value>إجراء</value></data>
+  <data name="Add a company you buy products from." xml:space="preserve"><value>أضف شركة تشتري منها منتجاتك.</value></data>
+  <data name="Add a new product to the inventory." xml:space="preserve"><value>أضف منتجًا جديدًا إلى المخزون.</value></data>
+  <data name="Add Category" xml:space="preserve"><value>إضافة قسم</value></data>
+  <data name="Add contact details" xml:space="preserve"><value>أضف بيانات التواصل</value></data>
+  <data name="Add one first" xml:space="preserve"><value>أضف واحدًا أولًا</value></data>
+  <data name="Add Product" xml:space="preserve"><value>إضافة منتج</value></data>
+  <data name="Add Supplier" xml:space="preserve"><value>إضافة مورّد</value></data>
+  <data name="Admin User" xml:space="preserve"><value>المدير</value></data>
+  <data name="All Categories ({0})" xml:space="preserve"><value>كل الأقسام ({0})</value></data>
+  <data name="All Products" xml:space="preserve"><value>كل المنتجات</value></data>
+  <data name="All Suppliers ({0})" xml:space="preserve"><value>كل الموردين ({0})</value></data>
+  <data name="An error occurred while processing your request." xml:space="preserve"><value>حدث خطأ أثناء تنفيذ طلبك.</value></data>
+  <data name="Are you sure?" xml:space="preserve"><value>هل أنت متأكد؟</value></data>
+  <data name="Back to categories" xml:space="preserve"><value>رجوع إلى الأقسام</value></data>
+  <data name="Back to list" xml:space="preserve"><value>رجوع إلى القائمة</value></data>
+  <data name="Back to suppliers" xml:space="preserve"><value>رجوع إلى الموردين</value></data>
+  <data name="Below this the product shows as Low Stock." xml:space="preserve"><value>إذا قلّت الكمية عن هذا الحد يظهر المنتج كمخزون منخفض.</value></data>
+  <data name="Can&apos;t delete {0}: it has products" xml:space="preserve"><value>لا يمكن حذف {0}: فيه منتجات</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Categories" xml:space="preserve"><value>الأقسام</value></data>
+  <data name="Category" xml:space="preserve"><value>القسم</value></data>
+  <data name="Category added." xml:space="preserve"><value>تمت إضافة القسم.</value></data>
+  <data name="Category deleted." xml:space="preserve"><value>تم حذف القسم.</value></data>
+  <data name="Category details" xml:space="preserve"><value>بيانات القسم</value></data>
+  <data name="Category name" xml:space="preserve"><value>اسم القسم</value></data>
+  <data name="Category not found. It may have been deleted already." xml:space="preserve"><value>القسم غير موجود. ربما تم حذفه بالفعل.</value></data>
+  <data name="Category saved." xml:space="preserve"><value>تم حفظ القسم.</value></data>
+  <data name="Choose a category." xml:space="preserve"><value>اختر قسمًا.</value></data>
+  <data name="Choose a category…" xml:space="preserve"><value>اختر قسمًا…</value></data>
+  <data name="Choose a supplier." xml:space="preserve"><value>اختر مورّدًا.</value></data>
+  <data name="Choose a supplier…" xml:space="preserve"><value>اختر مورّدًا…</value></data>
+  <data name="Confirm" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="Contact" xml:space="preserve"><value>التواصل</value></data>
+  <data name="Contact person" xml:space="preserve"><value>مسؤول التواصل</value></data>
+  <data name="Could not delete the product. Please try again." xml:space="preserve"><value>تعذّر حذف المنتج. حاول مرة أخرى.</value></data>
+  <data name="Create a category to group your products." xml:space="preserve"><value>أنشئ قسمًا لتجميع منتجاتك.</value></data>
+  <data name="Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Delete {0}" xml:space="preserve"><value>حذف {0}</value></data>
+  <data name="Delete category?" xml:space="preserve"><value>حذف القسم؟</value></data>
+  <data name="Delete product?" xml:space="preserve"><value>حذف المنتج؟</value></data>
+  <data name="Delete supplier?" xml:space="preserve"><value>حذف المورّد؟</value></data>
+  <data name="Description" xml:space="preserve"><value>الوصف</value></data>
+  <data name="Dozen" xml:space="preserve"><value>دستة</value></data>
+  <data name="e.g. Dairy" xml:space="preserve"><value>مثال: ألبان</value></data>
+  <data name="e.g. Fresh Farms Co." xml:space="preserve"><value>مثال: مزارع النيل</value></data>
+  <data name="e.g. FRT-BAN-001 (optional)" xml:space="preserve"><value>مثال: FRT-BAN-001 (اختياري)</value></data>
+  <data name="e.g. Organic Bananas" xml:space="preserve"><value>مثال: موز عضوي</value></data>
+  <data name="Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Edit {0}" xml:space="preserve"><value>تعديل {0}</value></data>
+  <data name="Edit Category" xml:space="preserve"><value>تعديل القسم</value></data>
+  <data name="Edit Product" xml:space="preserve"><value>تعديل المنتج</value></data>
+  <data name="Edit Supplier" xml:space="preserve"><value>تعديل المورّد</value></data>
+  <data name="Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Enter a valid email address." xml:space="preserve"><value>أدخل بريدًا إلكترونيًا صحيحًا.</value></data>
+  <data name="Enter a valid phone number." xml:space="preserve"><value>أدخل رقم هاتف صحيحًا.</value></data>
+  <data name="Error" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Error." xml:space="preserve"><value>خطأ.</value></data>
+  <data name="Everything is in stock. Nothing to order right now." xml:space="preserve"><value>كل المنتجات متوفرة. لا يوجد ما يلزم طلبه الآن.</value></data>
+  <data name="Filter by status" xml:space="preserve"><value>تصفية حسب الحالة</value></data>
+  <data name="Group products so they&apos;re easier to find and count." xml:space="preserve"><value>جمّع المنتجات ليسهل الوصول إليها وعدّها.</value></data>
+  <data name="https://… (optional)" xml:space="preserve"><value>https://… (اختياري)</value></data>
+  <data name="Image URL" xml:space="preserve"><value>رابط الصورة</value></data>
+  <data name="In Stock" xml:space="preserve"><value>متوفر</value></data>
+  <data name="Inventory" xml:space="preserve"><value>المخزون</value></data>
+  <data name="Inventory Management" xml:space="preserve"><value>إدارة المخزون</value></data>
+  <data name="Kilogram (kg)" xml:space="preserve"><value>كيلوجرام (كجم)</value></data>
+  <data name="Liter (L)" xml:space="preserve"><value>لتر</value></data>
+  <data name="Loading products…" xml:space="preserve"><value>جارٍ تحميل المنتجات…</value></data>
+  <data name="Low Stock" xml:space="preserve"><value>مخزون منخفض</value></data>
+  <data name="Main" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Main navigation" xml:space="preserve"><value>القائمة الرئيسية</value></data>
+  <data name="Min: {0}" xml:space="preserve"><value>الحد الأدنى: {0}</value></data>
+  <data name="Minimum stock" xml:space="preserve"><value>الحد الأدنى للمخزون</value></data>
+  <data name="Monitor stock levels and manage product inventory." xml:space="preserve"><value>تابع مستويات المخزون وأدِر منتجاتك.</value></data>
+  <data name="Need Reordering" xml:space="preserve"><value>تحتاج إعادة طلب</value></data>
+  <data name="Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Next page" xml:space="preserve"><value>الصفحة التالية</value></data>
+  <data name="No categories yet." xml:space="preserve"><value>لا توجد أقسام بعد.</value></data>
+  <data name="No categories yet. Add one, then pick it when you add a product." xml:space="preserve"><value>لا توجد أقسام بعد. أضف قسمًا، ثم اختره عند إضافة منتج.</value></data>
+  <data name="No products match this filter." xml:space="preserve"><value>لا توجد منتجات مطابقة.</value></data>
+  <data name="No products yet, so there&apos;s nothing to value." xml:space="preserve"><value>لا توجد منتجات بعد، فلا توجد قيمة لحسابها.</value></data>
+  <data name="No products yet." xml:space="preserve"><value>لا توجد منتجات بعد.</value></data>
+  <data name="No suppliers yet." xml:space="preserve"><value>لا يوجد موردون بعد.</value></data>
+  <data name="No suppliers yet. Add one, then pick it when you add a product." xml:space="preserve"><value>لا يوجد موردون بعد. أضف مورّدًا، ثم اختره عند إضافة منتج.</value></data>
+  <data name="On hand" xml:space="preserve"><value>المتوفر</value></data>
+  <data name="Optional, e.g. +20 100 123 4567" xml:space="preserve"><value>اختياري، مثال: ‎+20 100 123 4567</value></data>
+  <data name="Optional, e.g. Milk, cheese, eggs and yogurt" xml:space="preserve"><value>اختياري، مثال: لبن وجبن وبيض وزبادي</value></data>
+  <data name="Optional, e.g. orders@freshfarms.com" xml:space="preserve"><value>اختياري، مثال: orders@freshfarms.com</value></data>
+  <data name="Optional, e.g. Sara Ahmed" xml:space="preserve"><value>اختياري، مثال: سارة أحمد</value></data>
+  <data name="Out of Stock" xml:space="preserve"><value>نفد من المخزون</value></data>
+  <data name="Phone" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="Piece" xml:space="preserve"><value>قطعة</value></data>
+  <data name="Previous" xml:space="preserve"><value>السابق</value></data>
+  <data name="Previous page" xml:space="preserve"><value>الصفحة السابقة</value></data>
+  <data name="Price" xml:space="preserve"><value>السعر</value></data>
+  <data name="Price must be between 0.01 and 1,000,000." xml:space="preserve"><value>يجب أن يكون السعر بين 0.01 و 1,000,000.</value></data>
+  <data name="Product" xml:space="preserve"><value>المنتج</value></data>
+  <data name="Product deleted." xml:space="preserve"><value>تم حذف المنتج.</value></data>
+  <data name="Product details" xml:space="preserve"><value>بيانات المنتج</value></data>
+  <data name="Product Inventory" xml:space="preserve"><value>مخزون المنتجات</value></data>
+  <data name="Product name" xml:space="preserve"><value>اسم المنتج</value></data>
+  <data name="Product not found. It may have been deleted already." xml:space="preserve"><value>المنتج غير موجود. ربما تم حذفه بالفعل.</value></data>
+  <data name="Products" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="Quantity in stock" xml:space="preserve"><value>الكمية في المخزون</value></data>
+  <data name="Rename the category or change its description. Its products move with it." xml:space="preserve"><value>غيّر اسم القسم أو وصفه. منتجاته تبقى معه.</value></data>
+  <data name="Reorder list" xml:space="preserve"><value>قائمة إعادة الطلب</value></data>
+  <data name="Report summary" xml:space="preserve"><value>ملخص التقرير</value></data>
+  <data name="Reports" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Save Changes" xml:space="preserve"><value>حفظ التغييرات</value></data>
+  <data name="Search products" xml:space="preserve"><value>البحث في المنتجات</value></data>
+  <data name="Search products…" xml:space="preserve"><value>ابحث عن منتج…</value></data>
+  <data name="Share" xml:space="preserve"><value>النسبة</value></data>
+  <data name="Showing _START_–_END_ of _TOTAL_ products" xml:space="preserve"><value>عرض _START_–_END_ من _TOTAL_ منتج</value></data>
+  <data name="Showing 0 products" xml:space="preserve"><value>عرض 0 منتج</value></data>
+  <data name="SKU" xml:space="preserve"><value>رمز المنتج (SKU)</value></data>
+  <data name="SKU &quot;{0}&quot; is already used by another product." xml:space="preserve"><value>الرمز &quot;{0}&quot; مستخدم بالفعل لمنتج آخر.</value></data>
+  <data name="SKU can only contain letters, numbers and dashes." xml:space="preserve"><value>رمز المنتج يحتوي على حروف إنجليزية وأرقام وشرطات فقط.</value></data>
+  <data name="SKU: {0}" xml:space="preserve"><value>الرمز: {0}</value></data>
+  <data name="Sold by" xml:space="preserve"><value>وحدة البيع</value></data>
+  <data name="Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Stock Level" xml:space="preserve"><value>مستوى المخزون</value></data>
+  <data name="Stock summary" xml:space="preserve"><value>ملخص المخزون</value></data>
+  <data name="Stock value" xml:space="preserve"><value>قيمة المخزون</value></data>
+  <data name="Stock value by category" xml:space="preserve"><value>قيمة المخزون حسب القسم</value></data>
+  <data name="Stock value is quantity × price for every product in the category." xml:space="preserve"><value>قيمة المخزون = الكمية × السعر لكل منتج في القسم.</value></data>
+  <data name="Suggested order" xml:space="preserve"><value>الكمية المقترحة</value></data>
+  <data name="Suggested order brings the product back to twice its minimum stock." xml:space="preserve"><value>الكمية المقترحة تعيد المنتج إلى ضعف الحد الأدنى للمخزون.</value></data>
+  <data name="Supplier" xml:space="preserve"><value>المورّد</value></data>
+  <data name="Supplier added." xml:space="preserve"><value>تمت إضافة المورّد.</value></data>
+  <data name="Supplier deleted." xml:space="preserve"><value>تم حذف المورّد.</value></data>
+  <data name="Supplier details" xml:space="preserve"><value>بيانات المورّد</value></data>
+  <data name="Supplier name" xml:space="preserve"><value>اسم المورّد</value></data>
+  <data name="Supplier not found. It may have been deleted already." xml:space="preserve"><value>المورّد غير موجود. ربما تم حذفه بالفعل.</value></data>
+  <data name="Supplier saved." xml:space="preserve"><value>تم حفظ المورّد.</value></data>
+  <data name="Suppliers" xml:space="preserve"><value>الموردون</value></data>
+  <data name="Switch language" xml:space="preserve"><value>تغيير اللغة</value></data>
+  <data name="That category no longer exists. Choose another one." xml:space="preserve"><value>هذا القسم لم يعد موجودًا. اختر قسمًا آخر.</value></data>
+  <data name="That supplier no longer exists. Choose another one." xml:space="preserve"><value>هذا المورّد لم يعد موجودًا. اختر مورّدًا آخر.</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>حقل {0} مطلوب.</value></data>
+  <data name="The companies your products come from, and how to reach them." xml:space="preserve"><value>الشركات التي تأتي منها منتجاتك، وطرق التواصل معها.</value></data>
+  <data name="The field {0} must be a number." xml:space="preserve"><value>يجب أن يكون {0} رقمًا.</value></data>
+  <data name="The field must be a number." xml:space="preserve"><value>يجب أن تكون القيمة رقمًا.</value></data>
+  <data name="The value &apos;{0}&apos; is invalid." xml:space="preserve"><value>القيمة &apos;{0}&apos; غير صحيحة.</value></data>
+  <data name="The value &apos;{0}&apos; is not valid for {1}." xml:space="preserve"><value>القيمة &apos;{0}&apos; غير صحيحة في {1}.</value></data>
+  <data name="The value &apos;{0}&apos; is not valid." xml:space="preserve"><value>القيمة &apos;{0}&apos; غير صحيحة.</value></data>
+  <data name="The value is not valid for {0}." xml:space="preserve"><value>القيمة غير صحيحة في {0}.</value></data>
+  <data name="The value is not valid." xml:space="preserve"><value>القيمة غير صحيحة.</value></data>
+  <data name="This category still has products. Move them to another category first." xml:space="preserve"><value>هذا القسم لا يزال فيه منتجات. انقلها إلى قسم آخر أولًا.</value></data>
+  <data name="This supplier still has products. Move them to another supplier first." xml:space="preserve"><value>هذا المورّد لا يزال له منتجات. انقلها إلى مورّد آخر أولًا.</value></data>
+  <data name="Total Products" xml:space="preserve"><value>إجمالي المنتجات</value></data>
+  <data name="Total Stock Value" xml:space="preserve"><value>إجمالي قيمة المخزون</value></data>
+  <data name="Update stock" xml:space="preserve"><value>تحديث المخزون</value></data>
+  <data name="Update stock for {0}" xml:space="preserve"><value>تحديث مخزون {0}</value></data>
+  <data name="Update the product&apos;s details and stock." xml:space="preserve"><value>حدّث بيانات المنتج ومخزونه.</value></data>
+  <data name="Update the supplier&apos;s name or contact details. Its products move with it." xml:space="preserve"><value>حدّث اسم المورّد أو بيانات التواصل. منتجاته تبقى معه.</value></data>
+  <data name="What your stock is worth, and what needs ordering." xml:space="preserve"><value>قيمة مخزونك، وما يحتاج إلى طلب.</value></data>
+</root>

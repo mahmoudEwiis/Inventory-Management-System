@@ -3,6 +3,7 @@ using InventoryManagement.Web.Extensions;
 using InventoryManagement.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace InventoryManagement.Web.Pages.Suppliers;
 
@@ -13,9 +14,11 @@ namespace InventoryManagement.Web.Pages.Suppliers;
 public class UpsertModel : PageModel
 {
     private readonly ISupplierService _supplierService;
+    private readonly IStringLocalizer<SharedResource> L;
 
-    public UpsertModel(ISupplierService supplierService)
+    public UpsertModel(ISupplierService supplierService, IStringLocalizer<SharedResource> localizer)
     {
+        L = localizer;
         _supplierService = supplierService;
     }
 
@@ -49,7 +52,7 @@ public class UpsertModel : PageModel
         if (!string.IsNullOrWhiteSpace(Supplier.Name)
             && await _supplierService.IsNameTakenAsync(Supplier.TrimmedName, IsNew ? null : Supplier.Id, cancellationToken))
         {
-            ModelState.AddModelError("Supplier.Name", $"A supplier named \"{Supplier.TrimmedName}\" already exists.");
+            ModelState.AddModelError("Supplier.Name", L["A supplier named \"{0}\" already exists.", Supplier.TrimmedName]);
         }
 
         if (!ModelState.IsValid)
@@ -60,7 +63,7 @@ public class UpsertModel : PageModel
         if (IsNew)
         {
             await _supplierService.AddAsync(Supplier.ToEntity(), cancellationToken);
-            TempData.SetToast(ToastKind.Success, "Supplier added.");
+            TempData.SetToast(ToastKind.Success, L["Supplier added."]);
         }
         else
         {
@@ -68,7 +71,7 @@ public class UpsertModel : PageModel
             {
                 return NotFound();
             }
-            TempData.SetToast(ToastKind.Success, "Supplier saved.");
+            TempData.SetToast(ToastKind.Success, L["Supplier saved."]);
         }
 
         return RedirectToPage("Index");

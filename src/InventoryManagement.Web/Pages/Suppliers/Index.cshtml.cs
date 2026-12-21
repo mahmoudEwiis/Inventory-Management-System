@@ -3,15 +3,18 @@ using InventoryManagement.Application.Models;
 using InventoryManagement.Web.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace InventoryManagement.Web.Pages.Suppliers;
 
 public class IndexModel : PageModel
 {
     private readonly ISupplierService _supplierService;
+    private readonly IStringLocalizer<SharedResource> L;
 
-    public IndexModel(ISupplierService supplierService)
+    public IndexModel(ISupplierService supplierService, IStringLocalizer<SharedResource> localizer)
     {
+        L = localizer;
         _supplierService = supplierService;
     }
 
@@ -30,13 +33,13 @@ public class IndexModel : PageModel
         switch (result)
         {
             case DeleteResult.Deleted:
-                TempData.SetToast(ToastKind.Success, "Supplier deleted.");
+                TempData.SetToast(ToastKind.Success, L["Supplier deleted."]);
                 break;
             case DeleteResult.InUse:
-                TempData.SetToast(ToastKind.Error, "This supplier still has products. Move them to another supplier first.");
+                TempData.SetToast(ToastKind.Error, L["This supplier still has products. Move them to another supplier first."]);
                 break;
             default:
-                TempData.SetToast(ToastKind.Error, "Supplier not found. It may have been deleted already.");
+                TempData.SetToast(ToastKind.Error, L["Supplier not found. It may have been deleted already."]);
                 break;
         }
 

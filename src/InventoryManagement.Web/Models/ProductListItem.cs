@@ -1,5 +1,6 @@
 using InventoryManagement.Domain.Entities;
 using InventoryManagement.Web.Extensions;
+using Microsoft.Extensions.Localization;
 
 namespace InventoryManagement.Web.Models;
 
@@ -29,7 +30,8 @@ public record ProductListItem(
     int StockBarPercent,
     string Initials)
 {
-    public static ProductListItem FromEntity(Product p) => new(
+    /// <param name="L">Labels and the price text come back in the request's language.</param>
+    public static ProductListItem FromEntity(Product p, IStringLocalizer L) => new(
         p.Id,
         p.Name,
         p.Sku,
@@ -43,9 +45,9 @@ public record ProductListItem(
         p.Supplier.Name,
         p.ImageUrl,
         p.Status.ToString(),
-        p.Status.StatusLabel(),
+        p.Status.StatusLabel(L),
         p.Status.StatusCss(),
-        p.FormattedPrice(),
+        p.FormattedPrice(L),
         p.StockBarPercent(),
         p.Initials());
 }

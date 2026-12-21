@@ -20,6 +20,11 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
   - optional **SKU**, unique across products and stored in upper case;
   - delete through a confirmation popup, with a toast message for the result.
 - **JSON API** for the table: `GET api/product`, `DELETE api/product/{id}`.
+- **English and Arabic**: a language button in the top bar switches every page, message and validation error. Arabic uses a right-to-left layout. The choice is kept in a cookie, and prices and numbers stay in the same format in both languages.
+
+### Adding or changing a translation
+
+Each English text in the code is its own key: `L["Save Changes"]` in a page, or `[Display(Name = "...")]` and `ErrorMessage = "..."` on a form model. The Arabic text for each key is in `src/InventoryManagement.Web/Resources/SharedResource.ar.resx`. A key with no Arabic entry shows in English. Texts used by JavaScript are listed in `Localization/ClientTexts.cs`.
 
 ## Tech stack
 
@@ -27,7 +32,8 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
 |---|---|
 | Framework | .NET 10, ASP.NET Core Razor Pages, Web API controller |
 | Data | Entity Framework Core 10, SQL Server (Express or LocalDB) |
-| Front end | Bootstrap 5 (base styles), custom CSS, jQuery, DataTables 2, Toastr, native `<dialog>` |
+| Front end | Bootstrap 5 (base styles, RTL build for Arabic), custom CSS, jQuery, DataTables 2, Toastr, native `<dialog>` |
+| Localization | ASP.NET Core request localization, `IStringLocalizer` with a `.resx` file |
 | CI | GitHub Actions: build and a check that migrations match the model |
 
 ## Architecture

@@ -1,4 +1,16 @@
-﻿// ===== Confirm popup =====
+// ===== Translations =====
+//
+// t('English text', arg0, arg1, ...) gives the text in the page's language.
+// The texts come from window.i18n, which _Layout fills from ClientTexts.cs.
+// {0}, {1} ... are replaced by the arguments. A missing text shows the English key.
+window.t = function (key) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    var text = (window.i18n && window.i18n[key]) || key;
+    return text.replace(/\{(\d+)\}/g, function (match, index) {
+        return args[index] !== undefined ? String(args[index]) : match;
+    });
+};
+// ===== Confirm popup =====
 //
 // One popup (#confirm-dialog in _Layout) used two ways:
 //
@@ -31,9 +43,9 @@
             resolvePending(false);
         }
 
-        title.textContent = options.title || 'Are you sure?';
+        title.textContent = options.title || t('Are you sure?');
         message.textContent = options.message || '';
-        okButton.textContent = options.button || 'Confirm';
+        okButton.textContent = options.button || t('Confirm');
         dialog.returnValue = '';
         dialog.showModal();
 

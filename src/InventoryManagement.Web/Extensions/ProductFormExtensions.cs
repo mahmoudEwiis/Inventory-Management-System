@@ -3,6 +3,7 @@ using InventoryManagement.Web.Models;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Extensions.Localization;
 
 namespace InventoryManagement.Web.Extensions;
 
@@ -46,18 +47,19 @@ public static class ProductFormExtensions
         ProductFormModel product,
         ICategoryService categoryService,
         ISupplierService supplierService,
+        IStringLocalizer L,
         CancellationToken cancellationToken)
     {
         if (product.CategoryId is { } categoryId
             && !await categoryService.ExistsAsync(categoryId, cancellationToken))
         {
-            modelState.AddModelError("Product.CategoryId", "That category no longer exists. Choose another one.");
+            modelState.AddModelError("Product.CategoryId", L["That category no longer exists. Choose another one."]);
         }
 
         if (product.SupplierId is { } supplierId
             && !await supplierService.ExistsAsync(supplierId, cancellationToken))
         {
-            modelState.AddModelError("Product.SupplierId", "That supplier no longer exists. Choose another one.");
+            modelState.AddModelError("Product.SupplierId", L["That supplier no longer exists. Choose another one."]);
         }
     }
 }

@@ -9,7 +9,7 @@
 *@
 @{
     var unitOptions = Enum.GetValues<ProductUnit>()
-        .Select(u => new SelectListItem(u.UnitLabel(), u.ToString()));
+        .Select(u => new SelectListItem(u.UnitLabel(L), u.ToString()));
 
     // Filled by the page with ViewData.LoadProductFormOptionsAsync(...).
     var categoryOptions = ViewData[ProductFormExtensions.CategoryOptionsKey] as IReadOnlyList<SelectListItem>
@@ -23,24 +23,24 @@
 <div class="form-grid">
     <div class="field">
         <label asp-for="Name"></label>
-        <input asp-for="Name" placeholder="e.g. Organic Bananas" />
+        <input asp-for="Name" placeholder="@L["e.g. Organic Bananas"]" />
         <span asp-validation-for="Name"></span>
     </div>
 
     <div class="field">
         <label asp-for="Sku"></label>
-        <input asp-for="Sku" placeholder="e.g. FRT-BAN-001 (optional)" autocapitalize="characters" />
+        <input asp-for="Sku" placeholder="@L["e.g. FRT-BAN-001 (optional)"]" autocapitalize="characters" />
         <span asp-validation-for="Sku"></span>
     </div>
 
     <div class="field">
         <label asp-for="CategoryId"></label>
         <select asp-for="CategoryId" asp-items="categoryOptions">
-            <option value="">Choose a category…</option>
+            <option value="">@L["Choose a category…"]</option>
         </select>
         @if (categoryOptions.Count == 0)
         {
-            <span class="field-hint">No categories yet. <a asp-page="/Categories/Upsert">Add one first</a>.</span>
+            <span class="field-hint">@L["No categories yet."] <a asp-page="/Categories/Upsert">@L["Add one first"]</a></span>
         }
         <span asp-validation-for="CategoryId"></span>
     </div>
@@ -48,11 +48,11 @@
     <div class="field">
         <label asp-for="SupplierId"></label>
         <select asp-for="SupplierId" asp-items="supplierOptions">
-            <option value="">Choose a supplier…</option>
+            <option value="">@L["Choose a supplier…"]</option>
         </select>
         @if (supplierOptions.Count == 0)
         {
-            <span class="field-hint">No suppliers yet. <a asp-page="/Suppliers/Upsert">Add one first</a>.</span>
+            <span class="field-hint">@L["No suppliers yet."] <a asp-page="/Suppliers/Upsert">@L["Add one first"]</a></span>
         }
         <span asp-validation-for="SupplierId"></span>
     </div>
@@ -66,7 +66,7 @@
     <div class="field">
         <label asp-for="MinStock"></label>
         <input asp-for="MinStock" min="0" />
-        <span class="field-hint">Below this the product shows as Low Stock.</span>
+        <span class="field-hint">@L["Below this the product shows as Low Stock."]</span>
         <span asp-validation-for="MinStock"></span>
     </div>
 
@@ -84,7 +84,7 @@
 
     <div class="field field-wide">
         <label asp-for="ImageUrl"></label>
-        <input asp-for="ImageUrl" placeholder="https://… (optional)" />
+        <input asp-for="ImageUrl" placeholder="@L["https://… (optional)"]" />
         <span asp-validation-for="ImageUrl"></span>
     </div>
 </div>

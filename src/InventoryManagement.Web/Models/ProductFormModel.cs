@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using InventoryManagement.Domain.Entities;
 using InventoryManagement.Domain.Enums;
+using InventoryManagement.Web.Localization;
 
 namespace InventoryManagement.Web.Models;
 
@@ -13,12 +14,12 @@ public class ProductFormModel
 {
     public int Id { get; set; }
 
-    [Required]
-    [StringLength(200)]
+    [Required(ErrorMessage = ValidationMessages.Required)]
+    [StringLength(200, ErrorMessage = ValidationMessages.MaxLength)]
     [Display(Name = "Product name")]
     public string Name { get; set; } = string.Empty;
 
-    [StringLength(50)]
+    [StringLength(50, ErrorMessage = ValidationMessages.MaxLength)]
     [RegularExpression("^[A-Za-z0-9-]+$", ErrorMessage = "SKU can only contain letters, numbers and dashes.")]
     [Display(Name = "SKU")]
     public string? Sku { get; set; }
@@ -34,22 +35,28 @@ public class ProductFormModel
     [Display(Name = "Supplier")]
     public int? SupplierId { get; set; }
 
-    [Range(0, 1_000_000)]
+    // An explicit [Required]: the one MVC adds by itself for an int has an untranslated message.
+    [Required(ErrorMessage = ValidationMessages.Required)]
+    [Range(0, 1_000_000, ErrorMessage = ValidationMessages.Range)]
     [Display(Name = "Quantity in stock")]
     public int Quantity { get; set; }
 
-    [Range(0, 1_000_000)]
+    [Required(ErrorMessage = ValidationMessages.Required)]
+    [Range(0, 1_000_000, ErrorMessage = ValidationMessages.Range)]
     [Display(Name = "Minimum stock")]
     public int MinStock { get; set; }
 
+    [Required(ErrorMessage = ValidationMessages.Required)]
     [Range(typeof(decimal), "0.01", "1000000", ErrorMessage = "Price must be between 0.01 and 1,000,000.")]
+    [Display(Name = "Price")]
     public decimal Price { get; set; }
 
+    [Required(ErrorMessage = ValidationMessages.Required)]
     [Display(Name = "Sold by")]
     public ProductUnit Unit { get; set; } = ProductUnit.Piece;
 
-    [Url]
-    [StringLength(500)]
+    [Url(ErrorMessage = ValidationMessages.Url)]
+    [StringLength(500, ErrorMessage = ValidationMessages.MaxLength)]
     [Display(Name = "Image URL")]
     public string? ImageUrl { get; set; }
 
