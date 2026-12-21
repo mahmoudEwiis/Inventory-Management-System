@@ -44,7 +44,7 @@
 
     function actionCell(row) {
         var name = escapeHtml(row.name);
-        return '<a class="icon-btn" href="/Products/Edit/' + row.id + '" aria-label="Edit ' + name + '" title="Edit">' +
+        return '<a class="icon-btn" href="/Products/Upsert/' + row.id + '" aria-label="Edit ' + name + '" title="Edit">' +
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>' +
             '</a> ' +
             '<button type="button" class="icon-btn icon-btn-danger js-delete" data-id="' + row.id + '" data-name="' + name + '" aria-label="Delete ' + name + '" title="Delete">' +

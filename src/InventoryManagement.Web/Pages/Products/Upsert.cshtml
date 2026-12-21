@@ -1,0 +1,30 @@
+@page "{id:int?}"
+@model InventoryManagement.Web.Pages.Products.UpsertModel
+@{
+    ViewData["Title"] = Model.IsNew ? "Add Product" : "Edit Product";
+    ViewData["Subtitle"] = Model.IsNew
+        ? "Add a new product to the inventory."
+        : "Update the product's details and stock.";
+}
+
+<section class="panel">
+    <div class="panel-head">
+        <h2 class="panel-title">Product details</h2>
+        <a class="btn-ghost" asp-page="Index">Back to list</a>
+    </div>
+
+    <form method="post" class="product-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="form-errors"></div>
+
+        <partial name="_ProductFormFields" for="Product" />
+
+        <div class="form-actions">
+            <a class="btn-ghost" asp-page="Index">Cancel</a>
+            <button type="submit" class="btn-primary">@(Model.IsNew ? "Add Product" : "Save Changes")</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

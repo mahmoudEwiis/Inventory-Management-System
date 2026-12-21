@@ -1,0 +1,77 @@
+using InventoryManagement.Application.Interfaces;
+using InventoryManagement.Web.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace InventoryManagement.Web.Pages.Products;
+
+/// <summary>
+/// Create and Edit in one page ("update or insert"), like Upsert in BookListRazor:
+///   /Products/Upsert      → empty form, saving adds a new product
+///   /Products/Upsert/5    → product 5's form, saving updates it
+/// </summary>
+public class UpsertModel : PageModel
+{
+    private readonly IProductService _productService;
+
+    public UpsertModel(IProductService productService)
+    {
+        _productService = productService;
+    }
+
+    [BindProperty]
+    public ProductFormModel Product { get; set; } = new();
+
+    /// <summary>No id = adding a new product.</summary>
+    public bool IsNew => Product.Id == 0;
+
+    public async Task<IActionResult> OnGetAsync(int? id, CancellationToken cancellationToken)
+    {
+        if (id is null)
+        {
+            Product = new ProductFormModel();
+            return Page();
+        }
+
+        var product = await _productService.GetByIdAsync(id.Value, cancellationToken);
+        if (product is null)
+        {
+            return NotFound();
+        }
+
+        Product = ProductFormModel.FromEntity(product);
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostAsync(int? id, CancellationToken cancellationToken)
+    {
+        // The URL decides add vs. edit, never the hidden field in the form.
+        Product.Id = id ?? 0;
+
+        if (Product.NormalizedSku is { } sku
+            && await _productService.IsSkuTakenAsync(sku, exceptProductId: IsNew ? null : Product.Id, cancellationToken))
+        {
+            ModelState.AddModelError("Product.Sku", $"SKU \"{sku}\" is already used by another product.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return Page();
+        }
+
+        if (IsNew)
+        {
+            await _productService.AddAsync(Product.ToEntity(), cancellationToken);
+        }
+        else
+        {
+            var updated = await _productService.UpdateAsync(Product.ToEntity(), cancellationToken);
+            if (!updated)
+            {
+                return NotFound();
+            }
+        }
+
+        return RedirectToPage("Index");
+    }
+}
