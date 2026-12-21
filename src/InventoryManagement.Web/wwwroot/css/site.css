@@ -286,6 +286,22 @@ a:hover { color: var(--green-800); }
 .btn-ghost { background: #fff; color: var(--gray-700); border: 1px solid #d1d5db; }
 .btn-ghost:hover { background: var(--gray-50); color: var(--gray-900); }
 
+/* Square icon button used in the table's Action column. */
+.action-cell { text-align: right; white-space: nowrap; }
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gray-200);
+  background: #fff;
+  border-radius: 8px;
+  color: var(--gray-600);
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--gray-50); color: var(--gray-900); }
+
 /* ===== Product form ===== */
 .form-grid {
   display: grid;
