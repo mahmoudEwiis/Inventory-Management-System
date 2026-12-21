@@ -155,6 +155,31 @@
         }
     });
 
+    // ----- Export -----
+    // The file holds what the table shows: same tab, search and sort. The server
+    // applies them the same way (Exports/ProductTableFilter.cs).
+    var exportLink = document.getElementById('export-link');
+    var sortKeys = ['name', 'category', 'quantity', 'price', 'supplier', 'status']; // by column index
+
+    function updateExportLink() {
+        var params = new URLSearchParams();
+        if (currentStatus) {
+            params.set('status', currentStatus);
+        }
+        if (table.search()) {
+            params.set('search', table.search());
+        }
+        var order = table.order()[0];
+        if (order && sortKeys[order[0]]) {
+            params.set('sort', sortKeys[order[0]]);
+            params.set('dir', order[1] === 'desc' ? 'desc' : 'asc');
+        }
+        var query = params.toString();
+        exportLink.href = '/api/product/export' + (query ? '?' + query : '');
+    }
+
+    table.on('draw', updateExportLink);
+
     document.getElementById('product-search').addEventListener('input', function (event) {
         table.search(event.target.value).draw();
     });

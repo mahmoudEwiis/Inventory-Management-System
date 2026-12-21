@@ -20,7 +20,8 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
   - client and server validation;
   - optional **SKU**, unique across products and stored in upper case;
   - delete through a confirmation popup, with a toast message for the result.
-- **JSON API** for the table: `GET api/product`, `DELETE api/product/{id}`.
+- **Export** the product list to a CSV file that opens in Excel. It holds the same rows, in the same order, as the table on screen (status tab, search and sort), with column titles in the current language.
+- **JSON API** for the table: `GET api/product`, `DELETE api/product/{id}`, and `GET api/product/export` for the CSV file.
 - **English and Arabic**: a language button in the top bar switches every page, message and validation error. Arabic uses a right-to-left layout. The choice is kept in a cookie, and prices and numbers stay in the same format in both languages.
 - **Settings**: choose the default language, used by anyone who hasn't picked one with the language button. Stored in the database.
 
@@ -102,6 +103,7 @@ The database starts empty: add products from the **+ Add Product** button.
 |---|---|---|
 | `GET` | `/api/product` | `{ "data": [ ...products ] }`: raw values plus display text (`priceText`, `statusLabel`, …) |
 | `DELETE` | `/api/product/{id}` | `200 { "success": true, "message": "..." }`, or `404` with `success: false` |
+| `GET` | `/api/product/export` | A CSV file (UTF-8). Optional: `status` (`InStock`, `LowStock`, `OutOfStock`), `search`, `sort` (`name`, `category`, `quantity`, `price`, `supplier`, `status`) and `dir` (`asc`, `desc`) |
 
 ## Database migrations
 
@@ -127,4 +129,4 @@ CI fails if the model changed and no migration was added.
 - [x] Suppliers page
 - [x] Reports page
 - [x] Dashboard and Settings pages
-- [ ] Export the product list
+- [x] Export the product list

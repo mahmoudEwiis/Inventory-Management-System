@@ -684,3 +684,6 @@ a:hover { color: var(--green-800); }
 .choice-title[lang="ar"] { font-family: "IBM Plex Sans Arabic", var(--font); }
 .choice-note { display: block; font-size: 13px; color: var(--gray-500); margin-top: 2px; }
 .settings-hint { margin: 12px 0 0; }
+
+/* ---------- Product list: Export ---------- */
+.panel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

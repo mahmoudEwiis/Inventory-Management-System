@@ -92,6 +92,7 @@
   <data name="Error" xml:space="preserve"><value>خطأ</value></data>
   <data name="Error." xml:space="preserve"><value>خطأ.</value></data>
   <data name="Everything is in stock. Nothing to order right now." xml:space="preserve"><value>كل المنتجات متوفرة. لا يوجد ما يلزم طلبه الآن.</value></data>
+  <data name="Export" xml:space="preserve"><value>تصدير</value></data>
   <data name="Filter by status" xml:space="preserve"><value>تصفية حسب الحالة</value></data>
   <data name="Group products so they&apos;re easier to find and count." xml:space="preserve"><value>جمّع المنتجات ليسهل الوصول إليها وعدّها.</value></data>
   <data name="https://… (optional)" xml:space="preserve"><value>https://… (اختياري)</value></data>
