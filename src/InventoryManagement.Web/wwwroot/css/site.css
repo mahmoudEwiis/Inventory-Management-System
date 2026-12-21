@@ -43,9 +43,10 @@ a:hover { color: var(--green-800); }
   align-items: flex-start;
 }
 
+/* The sidebar column (see the drawer rules below for small screens). */
+.sidebar-drawer { flex: 1 1 220px; max-width: 260px; }
+
 .sidebar {
-  flex: 1 1 220px;
-  max-width: 260px;
   background: #fff;
   border-radius: 18px;
   padding: 20px 14px;
@@ -62,9 +63,23 @@ a:hover { color: var(--green-800); }
   gap: 20px;
 }
 
-/* On a phone the sidebar takes the full width above the content. */
-@media (max-width: 820px) {
-  .sidebar { max-width: none; }
+.sidebar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.sidebar-head .btn-close { margin-top: 10px; }
+
+/* Below 992px (Bootstrap's lg) the sidebar is an offcanvas drawer: hidden until the
+   menu button opens it from the side (the left, or the right in Arabic). */
+@media (max-width: 991.98px) {
+  .sidebar-drawer {
+    --bs-offcanvas-width: 280px;
+    --bs-offcanvas-border-width: 0;
+    max-width: 85vw;
+    box-shadow: 0 10px 30px rgb(16 24 40 / 0.18);
+  }
+  .sidebar-drawer .sidebar { height: 100%; border-radius: 0; overflow-y: auto; }
+}
+
+@media (max-width: 640px) {
+  .app-shell { padding: 16px; }
 }
 
 .brand {
@@ -125,7 +140,26 @@ a:hover { color: var(--green-800); }
 .page-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--gray-900); }
 .page-subtitle { margin: 4px 0 0; font-size: 13px; color: var(--gray-500); }
 
+.topbar-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .topbar-actions { display: flex; align-items: center; gap: 14px; }
+
+/* Opens the sidebar drawer; only shown below 992px (d-lg-none). */
+.menu-btn {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--gray-700);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
+  cursor: pointer;
+}
+.menu-btn:hover { color: var(--green-800); }
+.menu-btn:focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; }
 
 /* Round white button next to the user box, switches between English and Arabic. */
 .lang-btn {

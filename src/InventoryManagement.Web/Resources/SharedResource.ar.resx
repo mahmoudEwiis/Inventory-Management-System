@@ -62,6 +62,7 @@
   <data name="Choose a supplier." xml:space="preserve"><value>اختر مورّدًا.</value></data>
   <data name="Choose a supplier…" xml:space="preserve"><value>اختر مورّدًا…</value></data>
   <data name="Choose how the app works for everyone who uses it." xml:space="preserve"><value>تحكّم في طريقة عمل التطبيق لكل من يستخدمه.</value></data>
+  <data name="Close menu" xml:space="preserve"><value>إغلاق القائمة</value></data>
   <data name="Confirm" xml:space="preserve"><value>تأكيد</value></data>
   <data name="Contact" xml:space="preserve"><value>التواصل</value></data>
   <data name="Contact person" xml:space="preserve"><value>مسؤول التواصل</value></data>
@@ -121,6 +122,7 @@
   <data name="No suppliers yet." xml:space="preserve"><value>لا يوجد موردون بعد.</value></data>
   <data name="No suppliers yet. Add one, then pick it when you add a product." xml:space="preserve"><value>لا يوجد موردون بعد. أضف مورّدًا، ثم اختره عند إضافة منتج.</value></data>
   <data name="On hand" xml:space="preserve"><value>المتوفر</value></data>
+  <data name="Open menu" xml:space="preserve"><value>فتح القائمة</value></data>
   <data name="Optional, e.g. +20 100 123 4567" xml:space="preserve"><value>اختياري، مثال: ‎+20 100 123 4567</value></data>
   <data name="Optional, e.g. Milk, cheese, eggs and yogurt" xml:space="preserve"><value>اختياري، مثال: لبن وجبن وبيض وزبادي</value></data>
   <data name="Optional, e.g. orders@freshfarms.com" xml:space="preserve"><value>اختياري، مثال: orders@freshfarms.com</value></data>
