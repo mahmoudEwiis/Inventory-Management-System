@@ -12,6 +12,9 @@ public static class ProductDisplayExtensions
 {
     private static readonly CultureInfo PriceCulture = CultureInfo.GetCultureInfo("en-US");
 
+    /// <summary>An amount in the same currency format as prices, e.g. "$1,234.50".</summary>
+    public static string Money(this decimal value) => value.ToString("C2", PriceCulture);
+
     public static string StatusLabel(this StockStatus status) => status switch
     {
         StockStatus.InStock => "In Stock",

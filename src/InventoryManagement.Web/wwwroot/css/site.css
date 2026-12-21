@@ -514,3 +514,15 @@ a:hover { color: var(--green-800); }
 .contact-lines { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .contact-lines a { color: var(--green-800); text-decoration: none; }
 .contact-lines a:hover { text-decoration: underline; }
+
+/* ---------- Reports page ---------- */
+.stat-mark.gray { background: var(--gray-100); color: var(--gray-700); }
+.panel-note { margin: 4px 0 0; font-size: 13px; color: var(--gray-500); }
+.product-table th.value-col, .product-table td.value-col { width: 45%; }
+.value-line { display: flex; align-items: center; gap: 12px; }
+/* One series, one color; the value is printed beside the bar. */
+.value-bar { flex: 1; height: 10px; background: #eef0f3; border-radius: 999px; overflow: hidden; }
+.value-bar-fill { height: 10px; border-radius: 999px; background: var(--green-700); }
+.value-line .price { min-width: 92px; text-align: right; }
+.btn-small { min-height: 34px; padding: 6px 12px; font-size: 13px; }
+.panel + .panel { margin-top: 20px; }

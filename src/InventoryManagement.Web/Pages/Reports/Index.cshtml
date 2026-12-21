@@ -1,0 +1,169 @@
+@page
+@model InventoryManagement.Web.Pages.Reports.IndexModel
+@using System.Globalization
+@using InventoryManagement.Domain.Enums
+@{
+    ViewData["Title"] = "Reports";
+    ViewData["Subtitle"] = "What your stock is worth, and what needs ordering.";
+
+    var report = Model.Report;
+    var outOfStock = report.Reorder.Count(r => r.Status == StockStatus.OutOfStock);
+    // The biggest category fills the whole bar; the others are drawn relative to it.
+    var largestValue = report.ByCategory.Count == 0 ? 0 : report.ByCategory.Max(c => c.StockValue);
+}
+
+<section class="stats" aria-label="Report summary">
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">Total Stock Value</div>
+            <div class="stat-value">@report.TotalStockValue.Money()</div>
+        </div>
+        <span class="stat-mark green" aria-hidden="true">$</span>
+    </div>
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">Products</div>
+            <div class="stat-value">@report.ProductCount</div>
+        </div>
+        <span class="stat-mark blue" aria-hidden="true">#</span>
+    </div>
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">Need Reordering</div>
+            <div class="stat-value">@report.Reorder.Count</div>
+        </div>
+        <span class="stat-mark amber" aria-hidden="true">!</span>
+    </div>
+    <div class="stat-card">
+        <div>
+            <div class="stat-label">Suppliers</div>
+            <div class="stat-value">@report.SupplierCount</div>
+        </div>
+        <span class="stat-mark gray" aria-hidden="true">&#9654;</span>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2 class="panel-title">Stock value by category</h2>
+    </div>
+
+    @if (report.ByCategory.Count == 0)
+    {
+        <p class="empty-state">No products yet, so there's nothing to value.</p>
+    }
+    else
+    {
+        <div class="table-box">
+            <table class="product-table category-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col">Products</th>
+                        <th scope="col" class="value-col">Stock value</th>
+                        <th scope="col" class="text-end">Share</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in report.ByCategory)
+                    {
+                        var barWidth = largestValue == 0 ? 0 : (int)Math.Round(row.StockValue * 100 / largestValue);
+                        <tr>
+                            <td class="product-name">@row.Category</td>
+                            <td class="muted-cell">@row.ProductCount</td>
+                            <td class="value-col">
+                                <div class="value-line">
+                                    @* The number is written out, so the bar is only a visual aid. *@
+                                    <div class="value-bar" aria-hidden="true">
+                                        <div class="value-bar-fill" style="width: @barWidth.ToString(CultureInfo.InvariantCulture)%"></div>
+                                    </div>
+                                    <span class="price">@row.StockValue.Money()</span>
+                                </div>
+                            </td>
+                            <td class="text-end muted-cell">@row.SharePercent.ToString("0.0", CultureInfo.InvariantCulture)%</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="table-footer">Stock value is quantity × price for every product in the category.</p>
+    }
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2 class="panel-title">Reorder list</h2>
+            <p class="panel-note">
+                @if (report.Reorder.Count > 0)
+                {
+                    @($"{outOfStock} out of stock, {report.Reorder.Count - outOfStock} running low. Most urgent first.")
+                }
+            </p>
+        </div>
+    </div>
+
+    @if (report.Reorder.Count == 0)
+    {
+        <p class="empty-state">Everything is in stock. Nothing to order right now.</p>
+    }
+    else
+    {
+        <div class="table-box">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col">In stock</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Suggested order</th>
+                        <th scope="col">Supplier</th>
+                        <th scope="col" class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in report.Reorder)
+                    {
+                        <tr class="@item.Status.StatusCss()">
+                            <td>
+                                <div class="product-name">@item.Name</div>
+                                <div class="product-sku">@item.Category@(item.Sku is null ? "" : $" · SKU: {item.Sku}")</div>
+                            </td>
+                            <td>
+                                <span class="stock-qty">@item.Quantity</span>
+                                <span class="stock-min">/ min @item.MinStock</span>
+                            </td>
+                            <td><span class="chip">@item.Status.StatusLabel()</span></td>
+                            <td class="price">@item.SuggestedOrder units</td>
+                            <td>
+                                <div class="product-name">@item.Supplier</div>
+                                <div class="contact-lines">
+                                    @if (item.SupplierContact is not null)
+                                    {
+                                        <span>@item.SupplierContact</span>
+                                    }
+                                    @if (item.SupplierEmail is not null)
+                                    {
+                                        <a href="mailto:@item.SupplierEmail">@item.SupplierEmail</a>
+                                    }
+                                    @if (item.SupplierPhone is not null)
+                                    {
+                                        <a href="tel:@(new string(item.SupplierPhone.Where(ch => char.IsDigit(ch) || ch == '+').ToArray()))">@item.SupplierPhone</a>
+                                    }
+                                    @if (item.SupplierContact is null && item.SupplierEmail is null && item.SupplierPhone is null)
+                                    {
+                                        <a asp-page="/Suppliers/Index">Add contact details</a>
+                                    }
+                                </div>
+                            </td>
+                            <td class="action-cell">
+                                <a class="btn-ghost btn-small" asp-page="/Products/Upsert" asp-route-id="@item.ProductId" aria-label="Update stock for @item.Name">Update stock</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="table-footer">Suggested order brings the product back to twice its minimum stock.</p>
+    }
+</section>

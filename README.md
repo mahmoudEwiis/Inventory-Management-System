@@ -10,6 +10,7 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
 
 - **Categories**: add, edit and delete categories; products pick theirs from a dropdown. A category that still has products can't be deleted.
 - **Suppliers**: add, edit and delete suppliers with optional contact person, email and phone; products pick theirs from a dropdown. A supplier that still has products can't be deleted.
+- **Reports**: total stock value, stock value per category, and a reorder list (Low Stock and Out of Stock products, a suggested order quantity and the supplier's contact details).
 - **Product list** with stock summary cards (total, low stock, out of stock, categories).
 - **Stock status** worked out from each product's quantity and minimum stock: *In Stock*, *Low Stock* or *Out of Stock*, with a coloured stock bar.
 - **DataTables** table loaded over AJAX: search (name, SKU, category, supplier), status tabs, sorting and paging.
@@ -34,9 +35,9 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
 ```
 src/
 ├── InventoryManagement.Domain          Entities and enums. No dependencies.
-├── InventoryManagement.Application     Interfaces (IProductService, ICategoryService, ISupplierService). Depends on Domain.
+├── InventoryManagement.Application     Interfaces (product, category, supplier and report services). Depends on Domain.
 ├── InventoryManagement.Infrastructure  EF Core: DbContext, configurations, migrations,
-│                                       Product/Category/SupplierService. Depends on Application.
+│                                       Product/Category/Supplier/ReportService. Depends on Application.
 └── InventoryManagement.Web             Razor Pages, API controller, form models, CSS/JS.
                                         Depends on Application and Infrastructure.
 ```
@@ -115,4 +116,5 @@ CI fails if the model changed and no migration was added.
 
 - [x] Categories page
 - [x] Suppliers page
+- [x] Reports page
 - [ ] Export the product list
