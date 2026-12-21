@@ -35,7 +35,6 @@
   <data name="Add one first" xml:space="preserve"><value>أضف واحدًا أولًا</value></data>
   <data name="Add Product" xml:space="preserve"><value>إضافة منتج</value></data>
   <data name="Add Supplier" xml:space="preserve"><value>إضافة مورّد</value></data>
-  <data name="Admin User" xml:space="preserve"><value>المدير</value></data>
   <data name="All Categories ({0})" xml:space="preserve"><value>كل الأقسام ({0})</value></data>
   <data name="All Products" xml:space="preserve"><value>كل المنتجات</value></data>
   <data name="All Suppliers ({0})" xml:space="preserve"><value>كل الموردين ({0})</value></data>
@@ -95,12 +94,14 @@
   <data name="Export" xml:space="preserve"><value>تصدير</value></data>
   <data name="Filter by status" xml:space="preserve"><value>تصفية حسب الحالة</value></data>
   <data name="Group products so they&apos;re easier to find and count." xml:space="preserve"><value>جمّع المنتجات ليسهل الوصول إليها وعدّها.</value></data>
+  <data name="Hide password" xml:space="preserve"><value>إخفاء كلمة المرور</value></data>
   <data name="https://… (optional)" xml:space="preserve"><value>https://… (اختياري)</value></data>
   <data name="Image URL" xml:space="preserve"><value>رابط الصورة</value></data>
   <data name="In Stock" xml:space="preserve"><value>متوفر</value></data>
   <data name="Inventory" xml:space="preserve"><value>المخزون</value></data>
   <data name="Inventory Management" xml:space="preserve"><value>إدارة المخزون</value></data>
   <data name="Inventory summary" xml:space="preserve"><value>ملخص المخزون</value></data>
+  <data name="Keep me signed in" xml:space="preserve"><value>تذكرني على هذا الجهاز</value></data>
   <data name="Kilogram (kg)" xml:space="preserve"><value>كيلوجرام (كجم)</value></data>
   <data name="Left to right" xml:space="preserve"><value>من اليسار لليمين</value></data>
   <data name="Liter (L)" xml:space="preserve"><value>لتر</value></data>
@@ -130,6 +131,7 @@
   <data name="Optional, e.g. Sara Ahmed" xml:space="preserve"><value>اختياري، مثال: سارة أحمد</value></data>
   <data name="Other" xml:space="preserve"><value>أخرى</value></data>
   <data name="Out of Stock" xml:space="preserve"><value>نفد من المخزون</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
   <data name="Phone" xml:space="preserve"><value>الهاتف</value></data>
   <data name="Piece" xml:space="preserve"><value>قطعة</value></data>
   <data name="Please enter a multiple of {0}." xml:space="preserve"><value>أدخل مضاعفًا لـ {0}.</value></data>
@@ -162,8 +164,12 @@
   <data name="Settings" xml:space="preserve"><value>الإعدادات</value></data>
   <data name="Settings saved." xml:space="preserve"><value>تم حفظ الإعدادات.</value></data>
   <data name="Share" xml:space="preserve"><value>النسبة</value></data>
+  <data name="Show password" xml:space="preserve"><value>إظهار كلمة المرور</value></data>
   <data name="Showing _START_–_END_ of _TOTAL_ products" xml:space="preserve"><value>عرض _START_–_END_ من _TOTAL_ منتج</value></data>
   <data name="Showing 0 products" xml:space="preserve"><value>عرض 0 منتج</value></data>
+  <data name="Sign in" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Sign in to manage your inventory." xml:space="preserve"><value>سجّل الدخول لإدارة المخزون.</value></data>
+  <data name="Sign out" xml:space="preserve"><value>تسجيل الخروج</value></data>
   <data name="SKU" xml:space="preserve"><value>رمز المنتج (SKU)</value></data>
   <data name="SKU &quot;{0}&quot; is already used by another product." xml:space="preserve"><value>الرمز &quot;{0}&quot; مستخدم بالفعل لمنتج آخر.</value></data>
   <data name="SKU can only contain letters, numbers and dashes." xml:space="preserve"><value>رمز المنتج يحتوي على حروف إنجليزية وأرقام وشرطات فقط.</value></data>
@@ -192,6 +198,7 @@
   <data name="The {0} field is required." xml:space="preserve"><value>حقل {0} مطلوب.</value></data>
   <data name="The {0} most urgent of {1}." xml:space="preserve"><value>أهم {0} من أصل {1}.</value></data>
   <data name="The companies your products come from, and how to reach them." xml:space="preserve"><value>الشركات التي تأتي منها منتجاتك، وطرق التواصل معها.</value></data>
+  <data name="The email or password is incorrect." xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value></data>
   <data name="The field {0} must be a number." xml:space="preserve"><value>يجب أن يكون {0} رقمًا.</value></data>
   <data name="The field must be a number." xml:space="preserve"><value>يجب أن تكون القيمة رقمًا.</value></data>
   <data name="The language the app opens in for anyone who hasn&apos;t picked one with the language button." xml:space="preserve"><value>اللغة التي يفتح بها التطبيق لمن لم يختر لغة من زر اللغة.</value></data>
@@ -202,6 +209,7 @@
   <data name="The value is not valid." xml:space="preserve"><value>القيمة غير صحيحة.</value></data>
   <data name="This category still has products. Move them to another category first." xml:space="preserve"><value>هذا القسم لا يزال فيه منتجات. انقلها إلى قسم آخر أولًا.</value></data>
   <data name="This supplier still has products. Move them to another supplier first." xml:space="preserve"><value>هذا المورّد لا يزال له منتجات. انقلها إلى مورّد آخر أولًا.</value></data>
+  <data name="Too many failed attempts. Try again in a few minutes." xml:space="preserve"><value>محاولات خاطئة كثيرة. حاول مرة أخرى بعد بضع دقائق.</value></data>
   <data name="Total Products" xml:space="preserve"><value>إجمالي المنتجات</value></data>
   <data name="Total Stock Value" xml:space="preserve"><value>إجمالي قيمة المخزون</value></data>
   <data name="Update stock" xml:space="preserve"><value>تحديث المخزون</value></data>
@@ -210,4 +218,5 @@
   <data name="Update the supplier&apos;s name or contact details. Its products move with it." xml:space="preserve"><value>حدّث اسم المورّد أو بيانات التواصل. منتجاته تبقى معه.</value></data>
   <data name="View products" xml:space="preserve"><value>عرض المنتجات</value></data>
   <data name="What your stock is worth, and what needs ordering." xml:space="preserve"><value>قيمة مخزونك، وما يحتاج إلى طلب.</value></data>
+  <data name="You have signed out." xml:space="preserve"><value>تم تسجيل الخروج.</value></data>
 </root>

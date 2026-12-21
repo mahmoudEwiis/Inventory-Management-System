@@ -1,19 +1,17 @@
+@using InventoryManagement.Application.Models
 @using InventoryManagement.Web.Localization
 @{
     // Current page path, e.g. "/Products/Index", used to highlight the active sidebar link.
     var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
     bool IsActive(string folder) => currentPage.StartsWith(folder, StringComparison.OrdinalIgnoreCase);
 
-    // A message a page left before redirecting here (TempData.SetToast), shown by toast.js.
-    var toast = TempData.TakeToast();
-
-    // Arabic is shown right-to-left. The button switches to the other language.
+    // Arabic is shown right-to-left.
     var isArabic = AppLanguages.IsArabic;
-    var otherLanguage = isArabic ? AppLanguages.English : AppLanguages.Arabic;
-    var returnUrl = Context.Request.Path + Context.Request.QueryString;
 
-    // The texts the scripts show, in the current language (see ClientTexts).
-    var clientTexts = ClientTexts.Keys.ToDictionary(key => key, key => L[key].Value);
+    // The signed-in user, from the sign-in cookie (AppClaimsPrincipalFactory adds the name).
+    var userEmail = User.Identity?.Name ?? "";
+    var userName = User.FindFirst(AppClaimTypes.DisplayName)?.Value is { Length: > 0 } name ? name : userEmail;
+    var initials = string.Concat(userName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => char.ToUpperInvariant(w[0])));
 }
 <!DOCTYPE html>
 <html lang="@(isArabic ? "ar" : "en")" dir="@(isArabic ? "rtl" : "ltr")">
@@ -21,25 +19,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Inventory MS</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    @if (isArabic)
-    {
-        @* Inter has no Arabic letters; IBM Plex Sans Arabic matches its look. *@
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
-        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
-    }
-    else
-    {
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-        @* Only the letters of "العربية" for the language button. *@
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500&text=%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9&display=swap" />
-        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    }
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css"
-          integrity="sha384-YzEqZ2pBV0i9OmlTyoz75PqwTR8If8GsXBv7HLQclEVqIC3VxIt98/U94ES6CJTR"
-          crossorigin="anonymous" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <partial name="_HeadAssets" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
@@ -89,6 +69,14 @@
                     @L["Settings"]
                 </a>
             </nav>
+
+            @* POST, with the anti-forgery token, so no link elsewhere can sign anyone out. *@
+            <form method="post" asp-page="/Account/Logout" class="sidebar-foot">
+                <button type="submit" class="nav-item-link nav-button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
+                    @L["Sign out"]
+                </button>
+            </form>
           </div>
         </aside>
 
@@ -107,21 +95,12 @@
                     </div>
                 </div>
                 <div class="topbar-actions">
-                    @* The round button from the design (a bell there), here switching the language. *@
-                    <form method="post" asp-page="/Language" class="inline-form">
-                        <input type="hidden" name="language" value="@otherLanguage" />
-                        <input type="hidden" name="returnUrl" value="@returnUrl" />
-                        <button type="submit" class="lang-btn" aria-label="@L["Switch language"]">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>
-                            @* Each name in its own language, so a user can find theirs. *@
-                            <span lang="@otherLanguage">@(isArabic ? "English" : "العربية")</span>
-                        </button>
-                    </form>
+                    <partial name="_LanguageButton" />
                     <div class="user-box">
-                        <span class="avatar" aria-hidden="true">AU</span>
+                        <span class="avatar" aria-hidden="true">@initials</span>
                         <div>
-                            <div class="user-name">@L["Admin User"]</div>
-                            <div class="user-email">admin@company.com</div>
+                            <div class="user-name">@userName</div>
+                            <div class="user-email" dir="ltr">@userEmail</div>
                         </div>
                     </div>
                 </div>
@@ -149,19 +128,7 @@
         </form>
     </dialog>
 
-    @* Read by t("...") in site.js. Json.Serialize escapes < and >, so this can't end the script early. *@
-    <script>window.i18n = @Json.Serialize(clientTexts);</script>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"
-            integrity="sha384-VDls8ImYGI8SwVxpmjX2Bn27U2TcNodzTNROTusVEWO55+lmL+H9NczoQJk6mwZR"
-            crossorigin="anonymous"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @if (toast is { } t)
-    {
-        <div id="page-toast" hidden data-kind="@t.Kind" data-message="@t.Message"></div>
-    }
-    <script src="~/js/toast.js" asp-append-version="true"></script>
+    <partial name="_PageScripts" />
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

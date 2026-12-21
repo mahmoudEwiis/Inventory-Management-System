@@ -1,0 +1,21 @@
+@using InventoryManagement.Web.Localization
+@* Fonts and styles, shared by _Layout and _AuthLayout. *@
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+@if (AppLanguages.IsArabic)
+{
+    @* Inter has no Arabic letters; IBM Plex Sans Arabic matches its look. *@
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+}
+else
+{
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    @* Only the letters of "العربية" for the language button. *@
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500&text=%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9&display=swap" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+}
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css"
+      integrity="sha384-YzEqZ2pBV0i9OmlTyoz75PqwTR8If8GsXBv7HLQclEVqIC3VxIt98/U94ES6CJTR"
+      crossorigin="anonymous" />
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />

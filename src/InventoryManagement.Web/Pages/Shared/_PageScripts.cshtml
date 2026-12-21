@@ -1,0 +1,22 @@
+@using InventoryManagement.Web.Localization
+@{
+    // A message a page left before redirecting here (TempData.SetToast), shown by toast.js.
+    var toast = TempData.TakeToast();
+
+    // The texts the scripts show, in the current language (see ClientTexts).
+    var clientTexts = ClientTexts.Keys.ToDictionary(key => key, key => L[key].Value);
+}
+@* Scripts shared by _Layout and _AuthLayout. *@
+@* Read by t("...") in site.js. Json.Serialize escapes < and >, so this can't end the script early. *@
+<script>window.i18n = @Json.Serialize(clientTexts);</script>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"
+        integrity="sha384-VDls8ImYGI8SwVxpmjX2Bn27U2TcNodzTNROTusVEWO55+lmL+H9NczoQJk6mwZR"
+        crossorigin="anonymous"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@if (toast is { } t)
+{
+    <div id="page-toast" hidden data-kind="@t.Kind" data-message="@t.Message"></div>
+}
+<script src="~/js/toast.js" asp-append-version="true"></script>

@@ -1,6 +1,8 @@
 using InventoryManagement.Infrastructure;
+using InventoryManagement.Infrastructure.Identity;
 using InventoryManagement.Web;
 using InventoryManagement.Web.Localization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -22,6 +24,31 @@ builder.Services.AddRazorPages()
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
 builder.Services.AddControllers(); // for the JSON API in Controllers/
+
+// Every page and the API need a signed-in user, unless marked [AllowAnonymous]
+// (the login, language and error pages, and the static files).
+builder.Services.AddAuthorization(options =>
+    options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.Name = "InventoryMS.Auth";
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/Login";
+
+    // The API answers 401 instead of sending its caller to the login page.
+    options.Events.OnRedirectToLogin = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        }
+
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
+});
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
@@ -56,11 +83,16 @@ app.UseRequestLocalization();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapStaticAssets();
+// CSS, scripts and images load without signing in (the login page needs them).
+app.MapStaticAssets().AllowAnonymous();
 app.MapRazorPages()
    .WithStaticAssets();
 app.MapControllers();
+
+// The first account, from the SeedAdmin settings, when the database has none.
+await AdminSeeder.SeedAdminAsync(app.Services);
 
 app.Run();

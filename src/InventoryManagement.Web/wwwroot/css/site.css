@@ -687,3 +687,85 @@ a:hover { color: var(--green-800); }
 
 /* ---------- Product list: Export ---------- */
 .panel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* ===== Sign in / Sign out ===== */
+/* Sign out sits at the bottom of the sidebar, styled like the links above it. */
+.sidebar-foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--gray-100); }
+.nav-button { width: 100%; border: 0; background: none; font: inherit; text-align: start; cursor: pointer; }
+.nav-button:focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; }
+
+/* The sign-in page: one card in the middle, the language button above it. */
+.auth-shell {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.auth-top { display: flex; justify-content: flex-end; }
+.auth-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 0 48px; }
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px 28px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
+}
+.auth-brand { padding: 0 0 22px; }
+.auth-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--gray-900); }
+.auth-subtitle { margin: 6px 0 22px; font-size: 14px; color: var(--gray-500); }
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+/* Email and password are typed left to right, also on the Arabic page. */
+.auth-form input[dir="ltr"] { text-align: left; }
+.auth-check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray-700); cursor: pointer; }
+.auth-check .form-check-input { margin: 0; flex: none; }
+.auth-check .form-check-input:checked { background-color: var(--green-700); border-color: var(--green-700); }
+.auth-check .form-check-input:focus { border-color: var(--green-700); box-shadow: 0 0 0 3px rgb(21 128 61 / 0.15); }
+.auth-submit { justify-content: center; width: 100%; min-height: 44px; font-size: 14px; }
+/* The summary is empty (validation-summary-valid) until there's an error. */
+.auth-error.validation-summary-valid { display: none; }
+.auth-error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+}
+.auth-error ul { margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 640px) {
+  .auth-shell { padding: 16px; }
+  .auth-card { padding: 26px 20px; }
+}
+
+/* Eye button inside the password field (at its end: the right, or the left in Arabic). */
+.password-field { position: relative; }
+/* The input is dir="ltr" while the button follows the page, so the room for the
+   button is set by side (left/right), not by "inline-end" (that would be the input's own end). */
+.password-field input { width: 100%; box-sizing: border-box; padding-right: 48px; }
+[dir="rtl"] .password-field input { padding-right: 14px; padding-left: 48px; }
+.password-toggle {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--gray-500);
+  cursor: pointer;
+}
+.password-toggle[hidden] { display: none; }
+.password-toggle:hover { color: var(--gray-900); background: var(--gray-100); }
+.password-toggle:focus-visible { outline: 2px solid var(--green-700); outline-offset: 1px; }
+.password-toggle .icon-hide,
+.password-toggle[aria-pressed="true"] .icon-show { display: none; }
+.password-toggle[aria-pressed="true"] .icon-hide { display: block; }

@@ -21,6 +21,7 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
   - optional **SKU**, unique across products and stored in upper case;
   - delete through a confirmation popup, with a toast message for the result.
 - **Export** the product list to a CSV file that opens in Excel. It holds the same rows, in the same order, as the table on screen (status tab, search and sort), with column titles in the current language.
+- **Sign in** with ASP.NET Core Identity: every page and the API need a signed-in user. The sign-in page has a show/hide password button and a "Keep me signed in" option, the account locks for 15 minutes after 5 wrong passwords, and **Sign out** is at the bottom of the sidebar. The top bar shows the signed-in user's name and email.
 - **JSON API** for the table: `GET api/product`, `DELETE api/product/{id}`, and `GET api/product/export` for the CSV file.
 - **English and Arabic**: a language button in the top bar switches every page, message and validation error. Arabic uses a right-to-left layout. The choice is kept in a cookie, and prices and numbers stay in the same format in both languages.
 - **Settings**: choose the default language, used by anyone who hasn't picked one with the language button. Stored in the database.
@@ -36,6 +37,7 @@ Each English text in the code is its own key: `L["Save Changes"]` in a page, or 
 | Framework | .NET 10, ASP.NET Core Razor Pages, Web API controller |
 | Data | Entity Framework Core 10, SQL Server (Express or LocalDB) |
 | Front end | Bootstrap 5 (base styles, RTL build for Arabic), custom CSS, jQuery, DataTables 2, Toastr, native `<dialog>` |
+| Sign-in | ASP.NET Core Identity with EF Core stores, cookie authentication |
 | Localization | ASP.NET Core request localization, `IStringLocalizer` with a `.resx` file |
 | CI | GitHub Actions: build and a check that migrations match the model |
 
@@ -46,7 +48,8 @@ src/
 ├── InventoryManagement.Domain          Entities and enums. No dependencies.
 ├── InventoryManagement.Application     Interfaces (product, category, supplier and report services). Depends on Domain.
 ├── InventoryManagement.Infrastructure  EF Core: DbContext, configurations, migrations,
-│                                       Product/Category/Supplier/ReportService. Depends on Application.
+│                                       Product/Category/Supplier/ReportService, and Identity
+│                                       (ApplicationUser, AuthService). Depends on Application.
 └── InventoryManagement.Web             Razor Pages, API controller, form models, CSS/JS.
                                         Depends on Application and Infrastructure.
 ```
@@ -78,7 +81,21 @@ dotnet ef database update --project src/InventoryManagement.Infrastructure --sta
 dotnet run --project src/InventoryManagement.Web
 ```
 
-Then open the URL shown in the terminal (by default `http://localhost:5242`).
+Then open the URL shown in the terminal (by default `http://localhost:5242`) and sign in.
+
+### The first account
+
+On startup the app creates one account when the database has none, from the `SeedAdmin` settings. In Development they are in `src/InventoryManagement.Web/appsettings.Development.json` (email `admin@inventory.local`, and the password next to it). That password is for local development only; change it there if you like before the first run.
+
+For any other environment, don't put a password in a file: set it as environment variables instead.
+
+```bash
+SeedAdmin__Email=you@example.com
+SeedAdmin__Password=<a strong password>
+SeedAdmin__DisplayName="Your Name"
+```
+
+Passwords need at least 8 characters, with an upper and lower case letter, a digit and a symbol.
 
 ### Connection string
 
@@ -98,6 +115,8 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your connection 
 The database starts empty: add products from the **+ Add Product** button.
 
 ## API
+
+All API calls need the sign-in cookie; without it they answer `401` (they don't redirect to the sign-in page).
 
 | Method | URL | Response |
 |---|---|---|
@@ -130,3 +149,4 @@ CI fails if the model changed and no migration was added.
 - [x] Reports page
 - [x] Dashboard and Settings pages
 - [x] Export the product list
+- [x] Sign in and sign out (ASP.NET Core Identity)

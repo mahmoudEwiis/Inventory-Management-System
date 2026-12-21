@@ -1,0 +1,25 @@
+@using InventoryManagement.Web.Localization
+@* For pages a signed-out user sees (the sign-in page): no sidebar or top bar. *@
+<!DOCTYPE html>
+<html lang="@(AppLanguages.IsArabic ? "ar" : "en")" dir="@(AppLanguages.IsArabic ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Inventory MS</title>
+    <partial name="_HeadAssets" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="auth-shell">
+        <div class="auth-top">
+            <partial name="_LanguageButton" />
+        </div>
+        <main role="main" class="auth-main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <partial name="_PageScripts" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
