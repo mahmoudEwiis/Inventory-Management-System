@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using InventoryManagement.Application.Interfaces;
 using InventoryManagement.Web.Exports;
@@ -18,11 +19,13 @@ namespace InventoryManagement.Web.Controllers;
 public class ProductController : ControllerBase
 {
     private readonly IProductService _productService;
+    private readonly ICategoryService _categoryService;
     private readonly IStringLocalizer<SharedResource> L;
 
-    public ProductController(IProductService productService, IStringLocalizer<SharedResource> localizer)
+    public ProductController(IProductService productService, ICategoryService categoryService, IStringLocalizer<SharedResource> localizer)
     {
         _productService = productService;
+        _categoryService = categoryService;
         L = localizer;
     }
 
@@ -74,6 +77,25 @@ public class ProductController : ControllerBase
             }));
 
         return File(csv, "text/csv; charset=utf-8", $"products-{DateTime.Now:yyyy-MM-dd}.csv");
+    }
+
+    /// <summary>
+    /// GET api/product/sku?categoryId=4&amp;name=Chicken%20Breast → { "sku": "MEA-BRE-001" },
+    /// a free code for the product form.
+    /// </summary>
+    /// <param name="productId">The product being edited, if any.</param>
+    [HttpGet("sku")]
+    public async Task<IActionResult> SuggestSku(
+        int categoryId, [StringLength(200)] string name, int? productId, CancellationToken cancellationToken)
+    {
+        var category = await _categoryService.GetByIdAsync(categoryId, cancellationToken);
+        if (category is null)
+        {
+            return NotFound(new { success = false, message = L["That category no longer exists. Choose another one."].Value });
+        }
+
+        var sku = await _productService.SuggestSkuAsync(category.Name, name, productId, cancellationToken);
+        return Ok(new { sku });
     }
 
     /// <summary>DELETE api/product/5 → { success, message } for the toast message.</summary>

@@ -26,6 +26,13 @@ public interface IProductService
     /// </summary>
     Task<bool> IsSkuTakenAsync(string sku, int? exceptProductId = null, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// A free SKU made from the category and product names, e.g. "MEA-BRE-001" for
+    /// Chicken Breast in Meat. Only a suggestion: nothing is reserved.
+    /// </summary>
+    /// <param name="exceptProductId">When editing: the product's own code doesn't count as used.</param>
+    Task<string> SuggestSkuAsync(string categoryName, string productName, int? exceptProductId = null, CancellationToken cancellationToken = default);
+
     /// <summary>Deletes the product. Its stock history stays.</summary>
     /// <returns>False if no product has this id.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);

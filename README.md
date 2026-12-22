@@ -23,7 +23,7 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
 - **Add, edit and delete** products:
   - separate **Create** and **Edit** pages, and an **Upsert** page that does both (the list uses Upsert);
   - client and server validation;
-  - optional **SKU**, unique across products and stored in upper case;
+  - optional **SKU**, unique across products and stored in upper case, with a button that generates a free one from the category and name (`MEA-BRE-001`);
   - delete through a confirmation popup, with a toast message for the result.
 - **Export** the product list to a CSV file that opens in Excel. It holds the same rows, in the same order, as the table on screen (status tab, search and sort), with column titles in the current language.
 - **Sign in** with ASP.NET Core Identity: every page and the API need a signed-in user. The sign-in page has a show/hide password button and a "Keep me signed in" option, the account locks for 15 minutes after 5 wrong passwords, and **Sign out** is at the bottom of the sidebar. The top bar shows the signed-in user's name and email.
@@ -133,6 +133,7 @@ All API calls need the sign-in cookie; without it they answer `401` (they don't 
 | `GET` | `/api/product` | `{ "data": [ ...products ] }`: raw values plus display text (`priceText`, `statusLabel`, …) |
 | `DELETE` | `/api/product/{id}` | `200 { "success": true, "message": "..." }`, or `404` with `success: false` |
 | `GET` | `/api/product/export` | A CSV file (UTF-8). Optional: `status` (`InStock`, `LowStock`, `OutOfStock`), `search`, `sort` (`name`, `category`, `quantity`, `price`, `supplier`, `status`) and `dir` (`asc`, `desc`) |
+| `GET` | `/api/product/sku?categoryId=4&name=Chicken%20Breast` | `{ "sku": "MEA-BRE-001" }`: a free SKU for the product form |
 | `GET` | `/api/stock/export` | The stock history as a CSV file. Optional: `search`, `reason`, `product` (id), `from` and `to` (`yyyy-MM-dd`, both included) |
 
 ## Database migrations

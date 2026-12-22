@@ -43,6 +43,10 @@ public static class ClientTexts
         "\"{0}\" will be removed from the inventory. This can't be undone. Its stock history stays.",
         "Could not delete the product. Please try again.",
 
+        // sku-generate.js
+        "Type the product name and choose a category first.",
+        "Could not generate a code. Please try again.",
+
         // stock-form.js
         "Quantity",
         "Quantity you counted",

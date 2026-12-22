@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
 using InventoryManagement.Application.Interfaces;
 using InventoryManagement.Domain.Entities;
 using InventoryManagement.Domain.Enums;
@@ -6,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InventoryManagement.Infrastructure.Services;
 
-public class ProductService : IProductService
+public partial class ProductService : IProductService
 {
     private readonly ApplicationDbContext _db;
     private readonly ICurrentUser _currentUser;
@@ -91,6 +93,35 @@ public class ProductService : IProductService
             p => p.Sku == sku && p.Id != exceptProductId,
             cancellationToken);
     }
+
+    public async Task<string> SuggestSkuAsync(string categoryName, string productName, int? exceptProductId = null, CancellationToken cancellationToken = default)
+    {
+        // The category's first word and the product's last one: in "Chicken Breast" or
+        // "Organic Bananas" the last word says what it is.
+        // SKUs are A-Z only, so an Arabic name gets a general code instead.
+        var prefix = $"{Letters(LatinWord().Matches(categoryName).FirstOrDefault(), "GEN")}-"
+            + $"{Letters(LatinWord().Matches(productName).LastOrDefault(), "ITM")}-";
+
+        var used = await _db.Products
+            .Where(p => p.Sku!.StartsWith(prefix) && p.Id != exceptProductId)
+            .Select(p => p.Sku!)
+            .ToListAsync(cancellationToken);
+
+        // One past the highest number; a code with other text after the prefix doesn't count.
+        var last = used
+            .Select(sku => int.TryParse(sku.AsSpan(prefix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out var number) ? number : 0)
+            .DefaultIfEmpty(0)
+            .Max();
+
+        return prefix + (last + 1L).ToString("000", CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>"Breast" → "BRE".</summary>
+    private static string Letters(Match? word, string fallback) =>
+        word is null ? fallback : word.Value[..Math.Min(3, word.Length)].ToUpperInvariant();
+
+    [GeneratedRegex("[A-Za-z]{2,}")]
+    private static partial Regex LatinWord();
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {

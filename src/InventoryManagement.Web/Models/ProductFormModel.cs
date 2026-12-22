@@ -35,8 +35,7 @@ public class ProductFormModel
     [Display(Name = "Supplier")]
     public int? SupplierId { get; set; }
 
-    // Only for a new product. Afterwards the quantity changes through Adjust Stock, and
-    // the form just shows it.
+    // Only for a new product. Afterwards the quantity changes through Adjust Stock.
     // An explicit [Required]: the one MVC adds by itself for an int has an untranslated message.
     [Required(ErrorMessage = ValidationMessages.Required)]
     [Range(0, 1_000_000, ErrorMessage = ValidationMessages.Range)]

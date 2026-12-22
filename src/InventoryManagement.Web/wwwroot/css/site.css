@@ -843,9 +843,30 @@ a.tab-link { display: inline-flex; align-items: center; }
 }
 .filter-bar .field-date { flex: 1 1 140px; max-width: 170px; }
 
-/* The product form's quantity: shown, changed on its own page. */
-.field-title { font-size: 13px; font-weight: 600; color: var(--gray-700); }
-.field-static { display: flex; align-items: center; gap: 14px; min-height: 44px; font-size: 16px; color: var(--gray-900); }
+/* A button inside a text box, at its end (the left in Arabic): generate a SKU. */
+.input-with-button { position: relative; }
+.input-with-button input { width: 100%; box-sizing: border-box; padding-inline-end: 48px; }
+.input-button {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--green-700);
+  cursor: pointer;
+}
+.input-button[hidden] { display: none; }
+.input-button:hover { background: var(--green-100); color: var(--green-800); }
+.input-button:focus-visible { outline: 2px solid var(--green-700); outline-offset: 1px; }
+.input-button:disabled { opacity: 0.5; cursor: wait; }
+.field-hint:empty { display: none; }
 
 /* Confirming something that deletes nothing. */
 .confirm-dialog.plain .confirm-icon { display: none; }

@@ -55,15 +55,6 @@ public class UpsertModel : PageModel
         // The URL decides add vs. edit, never the hidden field in the form.
         Product.Id = id ?? 0;
 
-        // When editing, the form only shows the quantity, so it isn't posted.
-        if (!IsNew)
-        {
-            if (await _productService.GetByIdAsync(Product.Id, cancellationToken) is not { } saved)
-            {
-                return NotFound();
-            }
-            Product.Quantity = saved.Quantity;
-        }
 
         if (Product.NormalizedSku is { } sku
             && await _productService.IsSkuTakenAsync(sku, exceptProductId: IsNew ? null : Product.Id, cancellationToken))

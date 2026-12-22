@@ -83,6 +83,7 @@
   <data name="Contact person" xml:space="preserve"><value>مسؤول التواصل</value></data>
   <data name="Correct the quantity" xml:space="preserve"><value>تصحيح الكمية</value></data>
   <data name="Could not delete the product. Please try again." xml:space="preserve"><value>تعذّر حذف المنتج. حاول مرة أخرى.</value></data>
+  <data name="Could not generate a code. Please try again." xml:space="preserve"><value>تعذّر إنشاء الرمز. حاول مرة أخرى.</value></data>
   <data name="Could not load the products. Please try again." xml:space="preserve"><value>تعذّر تحميل المنتجات. حاول مرة أخرى.</value></data>
   <data name="Create a category to group your products." xml:space="preserve"><value>أنشئ قسمًا لتجميع منتجاتك.</value></data>
   <data name="Customer return" xml:space="preserve"><value>مرتجع من عميل</value></data>
@@ -122,6 +123,7 @@
   <data name="Filter the history" xml:space="preserve"><value>تصفية الحركات</value></data>
   <data name="Filter the report" xml:space="preserve"><value>تصفية التقرير</value></data>
   <data name="From" xml:space="preserve"><value>من</value></data>
+  <data name="Generate a code" xml:space="preserve"><value>إنشاء رمز تلقائيًا</value></data>
   <data name="Group products so they&apos;re easier to find and count." xml:space="preserve"><value>جمّع المنتجات ليسهل الوصول إليها وعدّها.</value></data>
   <data name="Hide password" xml:space="preserve"><value>إخفاء كلمة المرور</value></data>
   <data name="https://… (optional)" xml:space="preserve"><value>https://… (اختياري)</value></data>
@@ -295,6 +297,7 @@
   <data name="Total Products" xml:space="preserve"><value>إجمالي المنتجات</value></data>
   <data name="Total Stock Value" xml:space="preserve"><value>إجمالي قيمة المخزون</value></data>
   <data name="Try again" xml:space="preserve"><value>حاول مرة أخرى</value></data>
+  <data name="Type the product name and choose a category first." xml:space="preserve"><value>اكتب اسم المنتج واختر القسم أولًا.</value></data>
   <data name="Units added or removed. For a stock count, the quantity you found." xml:space="preserve"><value>عدد الوحدات المضافة أو المخصومة. وفي الجرد: الكمية التي وجدتها.</value></data>
   <data name="Update stock" xml:space="preserve"><value>تحديث المخزون</value></data>
   <data name="Update stock for {0}" xml:space="preserve"><value>تحديث مخزون {0}</value></data>

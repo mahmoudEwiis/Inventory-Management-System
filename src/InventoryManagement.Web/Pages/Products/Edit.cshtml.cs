@@ -43,12 +43,6 @@ public class EditModel : PageModel
         // The id in the URL is the one being edited; ignore any other id in the form.
         Product.Id = id;
 
-        // The form only shows the quantity, so it isn't posted.
-        if (await _productService.GetByIdAsync(id, cancellationToken) is not { } saved)
-        {
-            return NotFound();
-        }
-        Product.Quantity = saved.Quantity;
 
         if (Product.NormalizedSku is { } sku
             && await _productService.IsSkuTakenAsync(sku, exceptProductId: id, cancellationToken))

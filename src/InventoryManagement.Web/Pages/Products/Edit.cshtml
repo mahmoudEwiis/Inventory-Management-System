@@ -8,7 +8,10 @@
 <section class="panel">
     <div class="panel-head">
         <h2 class="panel-title">@L["Product details"]</h2>
-        <a class="btn-ghost" asp-page="Index">@L["Back to list"]</a>
+        <div class="panel-actions">
+            <a class="btn-ghost" asp-page="/Stock/Adjust" asp-route-id="@Model.Product.Id">@L["Adjust stock"]</a>
+            <a class="btn-ghost" asp-page="Index">@L["Back to list"]</a>
+        </div>
     </div>
 
     <form method="post" class="product-form" novalidate>
@@ -25,4 +28,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/sku-generate.js" asp-append-version="true"></script>
 }
