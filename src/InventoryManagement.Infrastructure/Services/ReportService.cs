@@ -15,7 +15,10 @@ public class ReportService : IReportService
         _db = db;
     }
 
-    public async Task<InventoryReport> GetInventoryReportAsync(CancellationToken cancellationToken = default)
+    public async Task<InventoryReport> GetInventoryReportAsync(
+        int? categoryId = null,
+        int? supplierId = null,
+        CancellationToken cancellationToken = default)
     {
         // Loaded into memory and grouped here, so "low stock" uses Product.Status,
         // the one rule in the Domain, instead of repeating it in SQL.
@@ -23,14 +26,20 @@ public class ReportService : IReportService
             .AsNoTracking()
             .Include(p => p.Category)
             .Include(p => p.Supplier)
+            .Where(p => categoryId == null || p.CategoryId == categoryId)
+            .Where(p => supplierId == null || p.SupplierId == supplierId)
             .ToListAsync(cancellationToken);
 
-        var supplierCount = await _db.Suppliers.CountAsync(cancellationToken);
+        // With a filter: only the suppliers of the products it left.
+        var isFiltered = categoryId is not null || supplierId is not null;
+        var supplierCount = isFiltered
+            ? products.Select(p => p.SupplierId).Distinct().Count()
+            : await _db.Suppliers.CountAsync(cancellationToken);
 
         var totalValue = products.Sum(p => p.Quantity * p.Price);
 
         // Every category, also those with no products yet (they show as $0),
-        // so the list matches the Categories page.
+        // so the list matches the Categories page. A filter leaves the empty ones out.
         var categoryNames = await _db.Categories
             .AsNoTracking()
             .Select(c => c.Name)
@@ -44,6 +53,7 @@ public class ReportService : IReportService
                 var share = totalValue == 0 ? 0 : Math.Round(value * 100 / totalValue, 1);
                 return new CategoryStockValue(name, inCategory.Count, value, share);
             })
+            .Where(c => !isFiltered || c.ProductCount > 0)
             .OrderByDescending(c => c.StockValue)
             .ThenBy(c => c.Category)
             .ToList();

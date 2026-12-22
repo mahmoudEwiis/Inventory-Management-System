@@ -35,10 +35,14 @@
   <data name="Add one first" xml:space="preserve"><value>أضف واحدًا أولًا</value></data>
   <data name="Add Product" xml:space="preserve"><value>إضافة منتج</value></data>
   <data name="Add Supplier" xml:space="preserve"><value>إضافة مورّد</value></data>
+  <data name="All" xml:space="preserve"><value>الكل</value></data>
+  <data name="All categories" xml:space="preserve"><value>كل الأقسام</value></data>
   <data name="All Categories ({0})" xml:space="preserve"><value>كل الأقسام ({0})</value></data>
   <data name="All Products" xml:space="preserve"><value>كل المنتجات</value></data>
+  <data name="All suppliers" xml:space="preserve"><value>كل الموردين</value></data>
   <data name="All Suppliers ({0})" xml:space="preserve"><value>كل الموردين ({0})</value></data>
   <data name="An overview of your inventory today." xml:space="preserve"><value>نظرة عامة على مخزونك اليوم.</value></data>
+  <data name="Apply" xml:space="preserve"><value>تطبيق</value></data>
   <data name="Are you sure?" xml:space="preserve"><value>هل أنت متأكد؟</value></data>
   <data name="Back to categories" xml:space="preserve"><value>رجوع إلى الأقسام</value></data>
   <data name="Back to home" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
@@ -61,6 +65,7 @@
   <data name="Choose a supplier." xml:space="preserve"><value>اختر مورّدًا.</value></data>
   <data name="Choose a supplier…" xml:space="preserve"><value>اختر مورّدًا…</value></data>
   <data name="Choose how the app works for everyone who uses it." xml:space="preserve"><value>تحكّم في طريقة عمل التطبيق لكل من يستخدمه.</value></data>
+  <data name="Clear filters" xml:space="preserve"><value>مسح التصفية</value></data>
   <data name="Close menu" xml:space="preserve"><value>إغلاق القائمة</value></data>
   <data name="Confirm" xml:space="preserve"><value>تأكيد</value></data>
   <data name="Contact" xml:space="preserve"><value>التواصل</value></data>
@@ -92,6 +97,9 @@
   <data name="Everything is in stock. Nothing to order right now." xml:space="preserve"><value>كل المنتجات متوفرة. لا يوجد ما يلزم طلبه الآن.</value></data>
   <data name="Export" xml:space="preserve"><value>تصدير</value></data>
   <data name="Filter by status" xml:space="preserve"><value>تصفية حسب الحالة</value></data>
+  <data name="Filter categories" xml:space="preserve"><value>تصفية الأقسام</value></data>
+  <data name="Filter suppliers" xml:space="preserve"><value>تصفية الموردين</value></data>
+  <data name="Filter the report" xml:space="preserve"><value>تصفية التقرير</value></data>
   <data name="Group products so they&apos;re easier to find and count." xml:space="preserve"><value>جمّع المنتجات ليسهل الوصول إليها وعدّها.</value></data>
   <data name="Hide password" xml:space="preserve"><value>إخفاء كلمة المرور</value></data>
   <data name="https://… (optional)" xml:space="preserve"><value>https://… (اختياري)</value></data>
@@ -116,11 +124,14 @@
   <data name="Needs attention" xml:space="preserve"><value>يحتاج إلى متابعة</value></data>
   <data name="Next" xml:space="preserve"><value>التالي</value></data>
   <data name="Next page" xml:space="preserve"><value>الصفحة التالية</value></data>
+  <data name="No categories match this filter." xml:space="preserve"><value>لا توجد أقسام مطابقة.</value></data>
   <data name="No categories yet." xml:space="preserve"><value>لا توجد أقسام بعد.</value></data>
   <data name="No categories yet. Add one, then pick it when you add a product." xml:space="preserve"><value>لا توجد أقسام بعد. أضف قسمًا، ثم اختره عند إضافة منتج.</value></data>
+  <data name="No contact details" xml:space="preserve"><value>بدون بيانات تواصل</value></data>
   <data name="No products match this filter." xml:space="preserve"><value>لا توجد منتجات مطابقة.</value></data>
   <data name="No products yet, so there&apos;s nothing to value." xml:space="preserve"><value>لا توجد منتجات بعد، فلا توجد قيمة لحسابها.</value></data>
   <data name="No products yet." xml:space="preserve"><value>لا توجد منتجات بعد.</value></data>
+  <data name="No suppliers match this filter." xml:space="preserve"><value>لا يوجد موردون مطابقون.</value></data>
   <data name="No suppliers yet." xml:space="preserve"><value>لا يوجد موردون بعد.</value></data>
   <data name="No suppliers yet. Add one, then pick it when you add a product." xml:space="preserve"><value>لا يوجد موردون بعد. أضف مورّدًا، ثم اختره عند إضافة منتج.</value></data>
   <data name="On hand" xml:space="preserve"><value>المتوفر</value></data>
@@ -160,13 +171,17 @@
   <data name="Right to left" xml:space="preserve"><value>من اليمين لليسار</value></data>
   <data name="Save Changes" xml:space="preserve"><value>حفظ التغييرات</value></data>
   <data name="Saving also switches this browser to the default language. Anyone can still change it for themselves with the language button." xml:space="preserve"><value>الحفظ يحوّل هذا المتصفح أيضًا إلى اللغة الافتراضية. ويمكن لأي شخص تغييرها لنفسه من زر اللغة.</value></data>
+  <data name="Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Search categories" xml:space="preserve"><value>البحث في الأقسام</value></data>
   <data name="Search products" xml:space="preserve"><value>البحث في المنتجات</value></data>
   <data name="Search products…" xml:space="preserve"><value>ابحث عن منتج…</value></data>
+  <data name="Search suppliers" xml:space="preserve"><value>البحث في الموردين</value></data>
   <data name="Settings" xml:space="preserve"><value>الإعدادات</value></data>
   <data name="Settings saved." xml:space="preserve"><value>تم حفظ الإعدادات.</value></data>
   <data name="Share" xml:space="preserve"><value>النسبة</value></data>
   <data name="Show password" xml:space="preserve"><value>إظهار كلمة المرور</value></data>
   <data name="Showing _START_–_END_ of _TOTAL_ products" xml:space="preserve"><value>عرض _START_–_END_ من _TOTAL_ منتج</value></data>
+  <data name="Showing {0} of {1}." xml:space="preserve"><value>عرض {0} من {1}.</value></data>
   <data name="Showing 0 products" xml:space="preserve"><value>عرض 0 منتج</value></data>
   <data name="Sign in" xml:space="preserve"><value>تسجيل الدخول</value></data>
   <data name="Sign in to manage your inventory." xml:space="preserve"><value>سجّل الدخول لإدارة المخزون.</value></data>
@@ -224,6 +239,8 @@
   <data name="View products" xml:space="preserve"><value>عرض المنتجات</value></data>
   <data name="We couldn&apos;t complete your request. Please try again in a few minutes." xml:space="preserve"><value>تعذّر تنفيذ طلبك. حاول مرة أخرى بعد بضع دقائق.</value></data>
   <data name="What your stock is worth, and what needs ordering." xml:space="preserve"><value>قيمة مخزونك، وما يحتاج إلى طلب.</value></data>
+  <data name="With products" xml:space="preserve"><value>فيها منتجات</value></data>
+  <data name="Without products" xml:space="preserve"><value>بدون منتجات</value></data>
   <data name="You can&apos;t sign in right now because of a problem on our side. Please try again in a few minutes." xml:space="preserve"><value>لا يمكن تسجيل الدخول الآن بسبب مشكلة لدينا. حاول مرة أخرى بعد بضع دقائق.</value></data>
   <data name="You have signed out." xml:space="preserve"><value>تم تسجيل الخروج.</value></data>
 </root>

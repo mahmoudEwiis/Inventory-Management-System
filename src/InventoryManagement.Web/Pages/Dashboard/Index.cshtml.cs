@@ -28,7 +28,7 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
-        Report = await _reportService.GetInventoryReportAsync(cancellationToken);
+        Report = await _reportService.GetInventoryReportAsync(cancellationToken: cancellationToken);
 
         // The reorder list holds every product that isn't In Stock.
         LowStockCount = Report.Reorder.Count(r => r.Status == StockStatus.LowStock);

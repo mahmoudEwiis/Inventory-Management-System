@@ -10,13 +10,55 @@
     var outOfStock = report.Reorder.Count(r => r.Status == StockStatus.OutOfStock);
     // The biggest category fills the whole bar; the others are drawn relative to it.
     var largestValue = report.ByCategory.Count == 0 ? 0 : report.ByCategory.Max(c => c.StockValue);
+
+    var reorderTabs = new (StockStatus? Status, string Label, int Count)[]
+    {
+        (null, L["All"].Value, report.Reorder.Count),
+        (StockStatus.OutOfStock, StockStatus.OutOfStock.StatusLabel(L), outOfStock),
+        (StockStatus.LowStock, StockStatus.LowStock.StatusLabel(L), report.Reorder.Count - outOfStock)
+    };
 }
+
+@* Filters everything on the page. A GET form: the filtered report has its own address. *@
+<form method="get" class="filter-bar" aria-label="@L["Filter the report"]">
+    @if (Model.Status is not null)
+    {
+        <input type="hidden" name="status" value="@Model.Status" />
+    }
+    <div class="field">
+        <label for="filter-category">@L["Category"]</label>
+        <select id="filter-category" name="category" class="form-select">
+            <option value="">@L["All categories"]</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.Id" selected="@(c.Id == Model.Category)">@c.Name</option>
+            }
+        </select>
+    </div>
+    <div class="field">
+        <label for="filter-supplier">@L["Supplier"]</label>
+        <select id="filter-supplier" name="supplier" class="form-select">
+            <option value="">@L["All suppliers"]</option>
+            @foreach (var s in Model.Suppliers)
+            {
+                <option value="@s.Id" selected="@(s.Id == Model.Supplier)">@s.Name</option>
+            }
+        </select>
+    </div>
+    <div class="filter-actions">
+        <button type="submit" class="btn-primary">@L["Apply"]</button>
+        @if (Model.IsFiltered)
+        {
+            <a class="btn-ghost" asp-page="Index" asp-route-status="@Model.Status">@L["Clear filters"]</a>
+        }
+    </div>
+</form>
 
 <section class="stats" aria-label="@L["Report summary"]">
     <div class="stat-card">
         <div>
             <div class="stat-label">@L["Total Stock Value"]</div>
-            <div class="stat-value">@report.TotalStockValue.Money()</div>
+            <div class="stat-value money">@report.TotalStockValue.Money()</div>
         </div>
         <span class="stat-mark green" aria-hidden="true">$</span>
     </div>
@@ -50,7 +92,7 @@
 
     @if (report.ByCategory.Count == 0)
     {
-        <p class="empty-state">@L["No products yet, so there's nothing to value."]</p>
+        <p class="empty-state">@(Model.IsFiltered ? L["No products match this filter."] : L["No products yet, so there's nothing to value."])</p>
     }
     else
     {
@@ -90,7 +132,7 @@
     }
 </section>
 
-<section class="panel">
+<section class="panel" id="reorder">
     <div class="panel-head">
         <div>
             <h2 class="panel-title">@L["Reorder list"]</h2>
@@ -103,9 +145,27 @@
         </div>
     </div>
 
-    @if (report.Reorder.Count == 0)
+    @if (report.Reorder.Count > 0)
+    {
+        <nav class="tabs" aria-label="@L["Filter by status"]">
+            @foreach (var tab in reorderTabs)
+            {
+                var active = tab.Status == Model.Status;
+                <a class="tab-link @(active ? "active" : "")"
+                   asp-page="Index" asp-fragment="reorder"
+                   asp-route-status="@tab.Status" asp-route-category="@Model.Category" asp-route-supplier="@Model.Supplier"
+                   aria-current="@(active ? "true" : null)">@tab.Label (@tab.Count)</a>
+            }
+        </nav>
+    }
+
+    @if (report.Reorder.Count == 0 && report.ProductCount > 0)
     {
         <p class="empty-state">@L["Everything is in stock. Nothing to order right now."]</p>
+    }
+    else if (Model.Reorder.Count == 0)
+    {
+        <p class="empty-state">@(report.ProductCount == 0 && !Model.IsFiltered ? L["No products yet."] : L["No products match this filter."])</p>
     }
     else
     {
@@ -122,7 +182,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in report.Reorder)
+                    @foreach (var item in Model.Reorder)
                     {
                         <tr class="@item.Status.StatusCss()">
                             <td>

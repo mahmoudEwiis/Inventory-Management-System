@@ -1,0 +1,27 @@
+@model InventoryManagement.Web.Pages.Shared.ListToolbar
+@* Tabs are links and the search is a GET form, so a filtered list has its own
+   address (it can be bookmarked, and Back works) and needs no JavaScript.
+   Each one keeps the other's value. *@
+<div class="table-toolbar">
+    <nav class="tabs" aria-label="@Model.TabsLabel">
+        @foreach (var tab in Model.Tabs)
+        {
+            var active = tab.Value == Model.Show;
+            <a class="tab-link @(active ? "active" : "")"
+               asp-page="Index" asp-route-show="@tab.Value" asp-route-search="@Model.Search"
+               aria-current="@(active ? "true" : null)">@tab.Label (@tab.Count)</a>
+        }
+    </nav>
+
+    <form method="get" class="search-form" role="search">
+        @if (Model.Show is not null)
+        {
+            <input type="hidden" name="show" value="@Model.Show" />
+        }
+        <label class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input type="search" name="search" value="@Model.Search" placeholder="@Model.SearchLabel" aria-label="@Model.SearchLabel" />
+        </label>
+        <button type="submit" class="btn-ghost btn-small">@L["Search"]</button>
+    </form>
+</div>

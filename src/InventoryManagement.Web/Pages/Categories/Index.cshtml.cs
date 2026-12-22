@@ -18,11 +18,40 @@ public class IndexModel : PageModel
         _categoryService = categoryService;
     }
 
+    // Values of the ?show= filter.
+    public const string Used = "used";
+    public const string Empty = "empty";
+
+    [BindProperty(SupportsGet = true)]
+    public string? Search { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string? Show { get; set; }
+
+    /// <summary>Every category, for the tab counts.</summary>
+    public IReadOnlyList<CategorySummary> All { get; private set; } = [];
+
+    /// <summary>The ones that match the filter.</summary>
     public IReadOnlyList<CategorySummary> Categories { get; private set; } = [];
+
+    public bool IsFiltered => Show is not null || !string.IsNullOrWhiteSpace(Search);
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
-        Categories = await _categoryService.GetAllAsync(cancellationToken);
+        // An unknown value shows everything.
+        Show = Show is Used or Empty ? Show : null;
+
+        All = await _categoryService.GetAllAsync(cancellationToken);
+
+        // The list is short and already loaded for the counts, so it's filtered here.
+        var rows = All.Where(c => TextSearch.Matches(Search, c.Name, c.Description));
+        rows = Show switch
+        {
+            Used => rows.Where(c => c.ProductCount > 0),
+            Empty => rows.Where(c => c.ProductCount == 0),
+            _ => rows
+        };
+        Categories = rows.ToList();
     }
 
     /// <summary>POST from the row's delete form (after the confirm popup).</summary>
@@ -44,6 +73,7 @@ public class IndexModel : PageModel
         }
 
         // Post/Redirect/Get: refreshing the page won't send the delete again.
-        return RedirectToPage();
+        // The filter stays as it was.
+        return RedirectToPage(new { Search, Show });
     }
 }

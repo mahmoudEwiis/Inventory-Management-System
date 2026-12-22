@@ -18,11 +18,45 @@ public class IndexModel : PageModel
         _supplierService = supplierService;
     }
 
+    // Values of the ?show= filter.
+    public const string Used = "used";
+    public const string Empty = "empty";
+    public const string NoContact = "no-contact";
+
+    [BindProperty(SupportsGet = true)]
+    public string? Search { get; set; }
+
+    [BindProperty(SupportsGet = true)]
+    public string? Show { get; set; }
+
+    /// <summary>Every supplier, for the tab counts.</summary>
+    public IReadOnlyList<SupplierSummary> All { get; private set; } = [];
+
+    /// <summary>The ones that match the filter.</summary>
     public IReadOnlyList<SupplierSummary> Suppliers { get; private set; } = [];
+
+    public bool IsFiltered => Show is not null || !string.IsNullOrWhiteSpace(Search);
+
+    public static bool HasNoContact(SupplierSummary s) =>
+        s.ContactName is null && s.Email is null && s.Phone is null;
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
-        Suppliers = await _supplierService.GetAllAsync(cancellationToken);
+        // An unknown value shows everything.
+        Show = Show is Used or Empty or NoContact ? Show : null;
+
+        All = await _supplierService.GetAllAsync(cancellationToken);
+
+        // The list is short and already loaded for the counts, so it's filtered here.
+        var rows = All.Where(s => TextSearch.Matches(Search, s.Name, s.ContactName, s.Email, s.Phone));
+        rows = Show switch
+        {
+            Used => rows.Where(s => s.ProductCount > 0),
+            Empty => rows.Where(s => s.ProductCount == 0),
+            NoContact => rows.Where(HasNoContact),
+            _ => rows
+        };
+        Suppliers = rows.ToList();
     }
 
     /// <summary>POST from the row's delete form (after the confirm popup).</summary>
@@ -44,6 +78,7 @@ public class IndexModel : PageModel
         }
 
         // Post/Redirect/Get: refreshing the page won't send the delete again.
-        return RedirectToPage();
+        // The filter stays as it was.
+        return RedirectToPage(new { Search, Show });
     }
 }

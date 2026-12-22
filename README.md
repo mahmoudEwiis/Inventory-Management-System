@@ -12,6 +12,7 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
 - **Categories**: add, edit and delete categories; products pick theirs from a dropdown. A category that still has products can't be deleted.
 - **Suppliers**: add, edit and delete suppliers with optional contact person, email and phone; products pick theirs from a dropdown. A supplier that still has products can't be deleted.
 - **Reports**: total stock value, stock value per category, and a reorder list (Low Stock and Out of Stock products, a suggested order quantity and the supplier's contact details).
+- **Filters**: Categories and Suppliers have a search box and tabs (with products, without products, and suppliers with no contact details). Reports can be narrowed to one category and supplier, and the reorder list to Low Stock or Out of Stock. The filter is part of the page address, so it can be bookmarked.
 - **Product list** with stock summary cards (total, low stock, out of stock, categories).
 - **Stock status** worked out from each product's quantity and minimum stock: *In Stock*, *Low Stock* or *Out of Stock*, with a coloured stock bar.
 - **DataTables** table loaded over AJAX: search (name, SKU, category, supplier), status tabs, sorting and paging.

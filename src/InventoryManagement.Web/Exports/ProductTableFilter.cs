@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text.RegularExpressions;
 using InventoryManagement.Domain.Entities;
 using InventoryManagement.Domain.Enums;
 using InventoryManagement.Web.Extensions;
@@ -15,7 +14,7 @@ namespace InventoryManagement.Web.Exports;
 ///    name, SKU, category, quantity, price, supplier or status label;
 ///  - sort: one column, ascending or descending.
 /// </summary>
-public static partial class ProductTableFilter
+public static class ProductTableFilter
 {
     /// <summary>Sort keys the Export link can send, one per sortable table column.</summary>
     public static readonly string[] SortKeys = ["name", "category", "quantity", "price", "supplier", "status"];
@@ -36,31 +35,9 @@ public static partial class ProductTableFilter
             rows = rows.Where(p => p.Status == wanted);
         }
 
-        var terms = SearchTerms(search);
-        if (terms.Count > 0)
-        {
-            rows = rows.Where(p =>
-            {
-                var text = SearchText(p, L);
-                return terms.All(term => text.Contains(term, StringComparison.OrdinalIgnoreCase));
-            });
-        }
+        rows = rows.Where(p => TextSearch.Matches(search, SearchText(p, L)));
 
         return Sort(rows, sort, descending, L).ToList();
-    }
-
-    /// <summary>"fresh "greek yogurt"" → ["fresh", "greek yogurt"].</summary>
-    private static List<string> SearchTerms(string? search)
-    {
-        if (string.IsNullOrWhiteSpace(search))
-        {
-            return [];
-        }
-
-        return TermPattern().Matches(search)
-            .Select(m => m.Value.Trim('"'))
-            .Where(term => term.Length > 0)
-            .ToList();
     }
 
     // The same values the table searches (see "columns" in products.js). The price is
@@ -96,7 +73,4 @@ public static partial class ProductTableFilter
             _ => By(p => p.Name + " " + (p.Sku ?? ""), text) // "name", the table's default
         };
     }
-
-    [GeneratedRegex("\"[^\"]*\"|\\S+")]
-    private static partial Regex TermPattern();
 }
