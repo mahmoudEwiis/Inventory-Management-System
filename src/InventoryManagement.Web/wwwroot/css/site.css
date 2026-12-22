@@ -820,3 +820,41 @@ a.tab-link { display: inline-flex; align-items: center; }
   .search-form .search-box input { min-width: 0; }
   .filter-bar .field { max-width: none; flex-basis: 100%; }
 }
+
+/* ===== Stock movements ===== */
+.movement-table { min-width: 860px; }
+.movement-date { white-space: nowrap; font-size: 13px; }
+.movement-note { max-width: 240px; overflow-wrap: anywhere; color: var(--gray-700); }
+.product-link { text-decoration: none; }
+.product-link:hover { color: var(--green-800); text-decoration: underline; }
+
+.change { font-weight: 700; color: var(--gray-700); }
+.change-in { color: var(--green-800); }
+.change-out { color: #b91c1c; }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--gray-500);
+}
+.filter-bar .field-date { flex: 1 1 140px; max-width: 170px; }
+
+/* The product form's quantity: shown, changed on its own page. */
+.field-title { font-size: 13px; font-weight: 600; color: var(--gray-700); }
+.field-static { display: flex; align-items: center; gap: 14px; min-height: 44px; font-size: 16px; color: var(--gray-900); }
+
+/* Confirming something that deletes nothing. */
+.confirm-dialog.plain .confirm-icon { display: none; }
+.confirm-dialog.plain .btn-danger { background: var(--green-700); }
+.confirm-dialog.plain .btn-danger:hover { background: var(--green-800); }
+
+/* Phone numbers and emails read left to right in Arabic too: +20 100 …, not … 100 20+. */
+.contact-lines a { direction: ltr; unicode-bidi: isolate; align-self: flex-start; }
+
+@media (max-width: 640px) {
+  .filter-bar .field-date { flex: 1 1 130px; max-width: none; }
+}

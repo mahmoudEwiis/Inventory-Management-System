@@ -13,8 +13,10 @@ public interface IProductService
     /// <returns>The product, or null if no product has this id.</returns>
     Task<Product?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
 
+    /// <summary>Adds the product; a starting quantity is recorded as its first stock movement.</summary>
     Task AddAsync(Product product, CancellationToken cancellationToken = default);
 
+    /// <summary>Saves everything except the quantity, which only <see cref="IStockService"/> changes.</summary>
     /// <returns>False if no product has this id.</returns>
     Task<bool> UpdateAsync(Product product, CancellationToken cancellationToken = default);
 
@@ -24,6 +26,7 @@ public interface IProductService
     /// </summary>
     Task<bool> IsSkuTakenAsync(string sku, int? exceptProductId = null, CancellationToken cancellationToken = default);
 
+    /// <summary>Deletes the product. Its stock history stays.</summary>
     /// <returns>False if no product has this id.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
 }

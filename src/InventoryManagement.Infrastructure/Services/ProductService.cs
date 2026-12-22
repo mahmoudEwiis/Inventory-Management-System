@@ -1,5 +1,6 @@
 using InventoryManagement.Application.Interfaces;
 using InventoryManagement.Domain.Entities;
+using InventoryManagement.Domain.Enums;
 using InventoryManagement.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,10 +9,12 @@ namespace InventoryManagement.Infrastructure.Services;
 public class ProductService : IProductService
 {
     private readonly ApplicationDbContext _db;
+    private readonly ICurrentUser _currentUser;
 
-    public ProductService(ApplicationDbContext db)
+    public ProductService(ApplicationDbContext db, ICurrentUser currentUser)
     {
         _db = db;
+        _currentUser = currentUser;
     }
 
     public async Task<IReadOnlyList<Product>> GetAllAsync(CancellationToken cancellationToken = default)
@@ -37,6 +40,24 @@ public class ProductService : IProductService
     public async Task AddAsync(Product product, CancellationToken cancellationToken = default)
     {
         await _db.Products.AddAsync(product, cancellationToken);
+
+        // The history starts with the quantity the product was added with.
+        if (product.Quantity > 0)
+        {
+            _db.StockMovements.Add(new StockMovement
+            {
+                Product = product,
+                ProductName = product.Name,
+                ProductSku = product.Sku,
+                Reason = StockReason.Opening,
+                Change = product.Quantity,
+                BalanceAfter = product.Quantity,
+                CreatedAt = DateTime.UtcNow,
+                CreatedBy = _currentUser.Name
+            });
+        }
+
+        // One SaveChanges: both rows are saved, or neither.
         await _db.SaveChangesAsync(cancellationToken);
     }
 
@@ -49,11 +70,11 @@ public class ProductService : IProductService
         }
 
         // Copy field by field (like the Edit page in BookListRazor),
-        // so only the fields the form edits are changed.
+        // so only the fields the form edits are changed. Not Quantity: that takes a
+        // stock movement (IStockService).
         productFromDb.Name = product.Name;
         productFromDb.Sku = product.Sku;
         productFromDb.CategoryId = product.CategoryId;
-        productFromDb.Quantity = product.Quantity;
         productFromDb.MinStock = product.MinStock;
         productFromDb.Price = product.Price;
         productFromDb.Unit = product.Unit;

@@ -48,6 +48,10 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z" /><path d="m3 8 9 5 9-5M12 13v8" /></svg>
                     @L["Inventory"]
                 </a>
+                <a class="nav-item-link @(IsActive("/Stock") ? "active" : "")" asp-page="/Stock/Index" aria-current="@(IsActive("/Stock") ? "page" : null)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" /></svg>
+                    @L["Stock History"]
+                </a>
                 <a class="nav-item-link @(IsActive("/Categories") ? "active" : "")" asp-page="/Categories/Index" aria-current="@(IsActive("/Categories") ? "page" : null)">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12 12 20l-9-9V3h8z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
                     @L["Categories"]

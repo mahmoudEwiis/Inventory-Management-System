@@ -4,6 +4,9 @@ namespace InventoryManagement.Domain.Entities;
 
 public class Product
 {
+    /// <summary>The most units a product can have.</summary>
+    public const int MaxQuantity = 1_000_000;
+
     public int Id { get; set; }
 
     public string Name { get; set; } = string.Empty;
@@ -19,7 +22,7 @@ public class Product
     /// <summary>Loaded by the service when it reads products; not set when saving (CategoryId is enough).</summary>
     public Category Category { get; set; } = null!;
 
-    /// <summary>Units currently in the warehouse.</summary>
+    /// <summary>Units currently in the warehouse. Changed only by a <see cref="StockMovement"/>.</summary>
     public int Quantity { get; set; }
 
     /// <summary>Below this quantity the product counts as low stock.</summary>

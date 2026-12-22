@@ -1,0 +1,92 @@
+@page
+@model InventoryManagement.Web.Pages.Stock.IndexModel
+@using InventoryManagement.Domain.Enums
+@using InventoryManagement.Web.Pages.Shared
+@{
+    ViewData["Title"] = L["Stock History"].Value;
+    ViewData["Subtitle"] = L["Every change in stock: what, when, why and by whom."].Value;
+
+    var filter = Model.Filter;
+    var history = Model.History;
+    var links = filter.ToRouteValues();
+}
+
+@* A GET form: a filtered history has its own address, and the export uses the same one. *@
+<form method="get" class="filter-bar" aria-label="@L["Filter the history"]">
+    @if (Model.Product is not null)
+    {
+        <input type="hidden" name="product" value="@Model.Product.Id" />
+    }
+    <div class="field">
+        <label for="filter-search">@L["Search"]</label>
+        <input id="filter-search" type="search" name="search" value="@filter.Search" placeholder="@L["Product, SKU, reference or note"]" />
+    </div>
+    <div class="field">
+        <label for="filter-reason">@L["Reason"]</label>
+        <select id="filter-reason" name="reason" class="form-select">
+            <option value="">@L["All reasons"]</option>
+            @foreach (var reason in Enum.GetValues<StockReason>())
+            {
+                <option value="@reason" selected="@(reason == filter.Reason)">@reason.ReasonLabel(L)</option>
+            }
+        </select>
+    </div>
+    <div class="field field-date">
+        <label for="filter-from">@L["From"]</label>
+        <input id="filter-from" type="date" name="from" value="@filter.From?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="field field-date">
+        <label for="filter-to">@L["To"]</label>
+        <input id="filter-to" type="date" name="to" value="@filter.To?.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="filter-actions">
+        <button type="submit" class="btn-primary">@L["Apply"]</button>
+        @if (!filter.IsEmpty)
+        {
+            <a class="btn-ghost" asp-page="Index">@L["Clear filters"]</a>
+        }
+    </div>
+</form>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2 class="panel-title">@(Model.Product is null ? L["All movements"].Value : Model.Product.Name)</h2>
+            <p class="panel-note">@L["Showing {0}–{1} of {2}.", Model.FirstRow, Model.LastRow, history.TotalCount]</p>
+        </div>
+        <div class="panel-actions">
+            <a class="btn-ghost" href="/api/stock/export@(QueryString.Create(links!))">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+                @L["Export"]
+            </a>
+            @if (Model.Product is not null)
+            {
+                <a class="btn-primary" asp-page="Adjust" asp-route-id="@Model.Product.Id">@L["Adjust stock"]</a>
+            }
+        </div>
+    </div>
+
+    @if (history.TotalCount == 0)
+    {
+        <p class="empty-state">@(filter.IsEmpty ? L["No movements yet. Adjust a product's stock and it shows here."] : L["No movements match this filter."])</p>
+    }
+    else
+    {
+        <partial name="_StockMovements" model="new StockMovementsTable(history.Rows, ShowProduct: true)" />
+
+        @if (history.PageCount > 1)
+        {
+            <nav class="pager" aria-label="@L["Pages"]">
+                @if (history.Page > 1)
+                {
+                    <a class="btn-ghost btn-small" asp-page="Index" asp-all-route-data="links" asp-route-p="@(history.Page - 1)" rel="prev">@L["Previous"]</a>
+                }
+                <span>@L["Page {0} of {1}", history.Page, history.PageCount]</span>
+                @if (history.Page < history.PageCount)
+                {
+                    <a class="btn-ghost btn-small" asp-page="Index" asp-all-route-data="links" asp-route-p="@(history.Page + 1)" rel="next">@L["Next"]</a>
+                }
+            </nav>
+        }
+    }
+</section>

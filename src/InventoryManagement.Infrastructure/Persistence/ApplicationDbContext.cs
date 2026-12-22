@@ -20,6 +20,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<Supplier> Suppliers => Set<Supplier>();
 
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
+
     public DbSet<AppSettings> AppSettings => Set<AppSettings>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

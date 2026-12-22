@@ -47,7 +47,11 @@
         // t() is given the raw name; the whole label is escaped once.
         var editLabel = escapeHtml(t('Edit {0}', row.name));
         var deleteLabel = escapeHtml(t('Delete {0}', row.name));
-        return '<a class="icon-btn" href="/Products/Upsert/' + row.id + '" aria-label="' + editLabel + '" title="' + escapeHtml(t('Edit')) + '">' +
+        var stockLabel = escapeHtml(t('Adjust stock for {0}', row.name));
+        return '<a class="icon-btn" href="/Stock/Adjust/' + row.id + '" aria-label="' + stockLabel + '" title="' + escapeHtml(t('Adjust stock')) + '">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4M3 8l4-4 4 4M17 4v16M13 16l4 4 4-4" /></svg>' +
+            '</a> ' +
+            '<a class="icon-btn" href="/Products/Upsert/' + row.id + '" aria-label="' + editLabel + '" title="' + escapeHtml(t('Edit')) + '">' +
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>' +
             '</a> ' +
             '<button type="button" class="icon-btn icon-btn-danger js-delete" data-id="' + row.id + '" data-name="' + name + '" aria-label="' + deleteLabel + '" title="' + escapeHtml(t('Delete')) + '">' +
@@ -118,15 +122,15 @@
         autoWidth: false,
         columns: [
             // Search on the name AND the SKU; show the full product cell.
-            { data: 'name', width: '21%', render: function (data, type, row) { return type === 'display' ? productCell(row) : data + ' ' + (row.sku || ''); } },
+            { data: 'name', width: '20%', render: function (data, type, row) { return type === 'display' ? productCell(row) : data + ' ' + (row.sku || ''); } },
             { data: 'category', width: '12%', render: textColumn, className: 'muted-cell' },
             // Sort by quantity; show units, minimum and the bar.
-            { data: 'quantity', width: '20%', render: function (data, type, row) { return type === 'display' ? stockCell(row) : data; } },
+            { data: 'quantity', width: '18%', render: function (data, type, row) { return type === 'display' ? stockCell(row) : data; } },
             // Sort by the number; show "$2.99/kg".
             { data: 'price', width: '12%', className: 'price', render: function (data, type, row) { return type === 'display' ? escapeHtml(row.priceText) : data; } },
             { data: 'supplier', width: '14%', render: textColumn, className: 'muted-cell' },
             { data: 'statusLabel', width: '12%', render: function (data, type) { return type === 'display' ? '<span class="chip">' + escapeHtml(data) + '</span>' : data; } },
-            { data: null, width: '9%', orderable: false, searchable: false, className: 'action-cell', render: function (data, type, row) { return actionCell(row); } }
+            { data: null, width: '12%', orderable: false, searchable: false, className: 'action-cell', render: function (data, type, row) { return actionCell(row); } }
         ],
         // The row's status class colours its tile, bar and chip (see site.css).
         createdRow: function (tr, row) {
@@ -218,7 +222,7 @@
         // dataset.name is the decoded text, and confirmDialog shows it as text.
         window.confirmDialog({
             title: t('Delete product?'),
-            message: t('"{0}" will be removed from the inventory. This can\'t be undone.', button.dataset.name),
+            message: t('"{0}" will be removed from the inventory. This can\'t be undone. Its stock history stays.', button.dataset.name),
             button: t('Delete')
         }).then(function (ok) {
             if (!ok) {

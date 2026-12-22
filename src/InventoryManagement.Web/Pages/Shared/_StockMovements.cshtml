@@ -1,0 +1,94 @@
+@model InventoryManagement.Web.Pages.Shared.StockMovementsTable
+@using System.Globalization
+@using InventoryManagement.Web.Localization
+@inject AppTimeZone TimeZone
+@* The movements table, on Stock History and on a product's Adjust Stock page. *@
+<div class="table-box">
+    <table class="product-table movement-table">
+        <thead>
+            <tr>
+                <th scope="col">@L["Date"]</th>
+                @if (Model.ShowProduct)
+                {
+                    <th scope="col">@L["Product"]</th>
+                }
+                <th scope="col">@L["Reason"]</th>
+                <th scope="col">@L["Change"]</th>
+                <th scope="col">@L["Balance"]</th>
+                <th scope="col">@L["Done by"]</th>
+                <th scope="col">@L["Reference / note"]</th>
+                <th scope="col" class="text-end">@L["Action"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model.Rows)
+            {
+                <tr>
+                    <td class="muted-cell">
+                        <span class="movement-date" dir="ltr">@TimeZone.FromUtc(m.CreatedAtUtc).ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)</span>
+                        <div class="product-sku"><span dir="ltr">#@m.Id</span></div>
+                    </td>
+                    @if (Model.ShowProduct)
+                    {
+                        <td>
+                            @if (m.ProductId is not null)
+                            {
+                                <a class="product-name product-link" asp-page="/Stock/Adjust" asp-route-id="@m.ProductId">@m.ProductName</a>
+                            }
+                            else
+                            {
+                                <span class="product-name">@m.ProductName</span>
+                                <span class="count-chip empty">@L["Deleted"]</span>
+                            }
+                            @if (m.ProductSku is not null)
+                            {
+                                <div class="product-sku">@L["SKU: {0}", m.ProductSku]</div>
+                            }
+                        </td>
+                    }
+                    <td>
+                        @m.Reason.ReasonLabel(L)
+                        @if (m.ReversesId is not null)
+                        {
+                            <div class="product-sku">@L["Reverses #{0}", m.ReversesId]</div>
+                        }
+                        @if (m.IsReversed)
+                        {
+                            <span class="count-chip empty">@L["Reversed"]</span>
+                        }
+                    </td>
+                    <td><span class="change @(m.Change > 0 ? "change-in" : m.Change < 0 ? "change-out" : "")" dir="ltr">@m.Change.SignedChange()</span></td>
+                    <td class="stock-qty">@m.BalanceAfter</td>
+                    <td class="muted-cell">@m.CreatedBy</td>
+                    <td class="movement-note">
+                        @if (m.Reference is null && m.Note is null)
+                        {
+                            <span>—</span>
+                        }
+                        @if (m.Reference is not null)
+                        {
+                            <div>@m.Reference</div>
+                        }
+                        @if (m.Note is not null)
+                        {
+                            <div class="product-sku">@m.Note</div>
+                        }
+                    </td>
+                    <td class="action-cell">
+                        @if (m.CanReverse)
+                        {
+                            <form method="post" asp-page="/Stock/Index" asp-page-handler="Reverse" asp-route-id="@m.Id" class="inline-form"
+                                  data-confirm="@L["A new movement of {0} for \"{1}\" will be added. The original stays in the history.", "\u2066" + (-m.Change).SignedChange() + "\u2069", m.ProductName]"
+                                  data-confirm-title="@L["Reverse this movement?"]"
+                                  data-confirm-button="@L["Reverse"]"
+                                  data-confirm-plain>
+                                <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                                <button type="submit" class="btn-ghost btn-small" aria-label="@L["Reverse movement #{0}", m.Id]">@L["Reverse"]</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -17,7 +17,7 @@ public static partial class TextSearch
     }
 
     /// <summary>"fresh "greek yogurt"" → ["fresh", "greek yogurt"].</summary>
-    private static IEnumerable<string> Terms(string? search) =>
+    public static IEnumerable<string> Terms(string? search) =>
         TermPattern().Matches(search ?? "")
             .Select(m => m.Value.Trim('"'))
             .Where(term => term.Length > 0);

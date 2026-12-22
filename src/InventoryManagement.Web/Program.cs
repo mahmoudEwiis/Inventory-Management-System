@@ -1,8 +1,10 @@
 using System.Data.Common;
+using InventoryManagement.Application.Interfaces;
 using InventoryManagement.Infrastructure;
 using InventoryManagement.Infrastructure.Identity;
 using InventoryManagement.Web;
 using InventoryManagement.Web.Errors;
+using InventoryManagement.Web.Extensions;
 using InventoryManagement.Web.Localization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -17,6 +19,13 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 // Add services to the container.
 builder.Services.AddInfrastructure(connectionString);
+
+// Who is signed in, for the stock history.
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+
+// Shows the stored UTC times in the warehouse's time zone.
+builder.Services.AddSingleton<AppTimeZone>();
 
 // English and Arabic. Translations live in Resources/SharedResource.ar.resx.
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
@@ -118,5 +127,8 @@ app.MapControllers();
 
 // The first account, from the SeedAdmin settings, when the database has none.
 await AdminSeeder.SeedAdminAsync(app.Services);
+
+// A mistyped TimeZone setting stops the app here, not on the first page that shows a date.
+app.Services.GetRequiredService<AppTimeZone>();
 
 app.Run();

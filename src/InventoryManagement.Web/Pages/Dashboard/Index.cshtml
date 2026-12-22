@@ -114,7 +114,7 @@
                 {
                     <li class="@item.Status.StatusCss()">
                         <div>
-                            <a class="product-name" asp-page="/Products/Upsert" asp-route-id="@item.ProductId" aria-label="@L["Update stock for {0}", item.Name]">@item.Name</a>
+                            <a class="product-name" asp-page="/Stock/Adjust" asp-route-id="@item.ProductId" aria-label="@L["Update stock for {0}", item.Name]">@item.Name</a>
                             <div class="product-sku">@item.Category · @item.Supplier</div>
                         </div>
                         <div class="attention-stock">

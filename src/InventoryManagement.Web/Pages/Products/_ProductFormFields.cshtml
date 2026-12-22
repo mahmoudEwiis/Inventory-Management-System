@@ -58,9 +58,21 @@
     </div>
 
     <div class="field">
-        <label asp-for="Quantity"></label>
-        <input asp-for="Quantity" min="0" />
-        <span asp-validation-for="Quantity"></span>
+        @if (Model.Id == 0)
+        {
+            <label asp-for="Quantity"></label>
+            <input asp-for="Quantity" min="0" />
+            <span asp-validation-for="Quantity"></span>
+        }
+        else
+        {
+            @* Changing it takes a reason, on its own page. *@
+            <span class="field-title">@L["Quantity in stock"]</span>
+            <div class="field-static">
+                <strong>@Model.Quantity</strong>
+                <a class="btn-ghost btn-small" asp-page="/Stock/Adjust" asp-route-id="@Model.Id">@L["Adjust stock"]</a>
+            </div>
+        }
     </div>
 
     <div class="field">

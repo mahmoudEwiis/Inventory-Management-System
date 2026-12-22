@@ -13,6 +13,10 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
 - **Suppliers**: add, edit and delete suppliers with optional contact person, email and phone; products pick theirs from a dropdown. A supplier that still has products can't be deleted.
 - **Reports**: total stock value, stock value per category, and a reorder list (Low Stock and Out of Stock products, a suggested order quantity and the supplier's contact details).
 - **Filters**: Categories and Suppliers have a search box and tabs (with products, without products, and suppliers with no contact details). Reports can be narrowed to one category and supplier, and the reorder list to Low Stock or Out of Stock. The filter is part of the page address, so it can be bookmarked.
+- **Stock movements**: a product's quantity changes only through a movement with a reason (received, customer return, sale, damaged, lost, expired, or a stock count), an optional reference and note, and the name of who did it.
+  - **Stock History** lists every movement with the balance after it, filtered by text, reason, product and dates, and exports to CSV.
+  - Movements are never edited or deleted. **Reverse** undoes a mistake by adding the opposite movement, once.
+  - Stock can't go below zero, and two people changing the same product at once can't overwrite each other.
 - **Product list** with stock summary cards (total, low stock, out of stock, categories).
 - **Stock status** worked out from each product's quantity and minimum stock: *In Stock*, *Low Stock* or *Out of Stock*, with a coloured stock bar.
 - **DataTables** table loaded over AJAX: search (name, SKU, category, supplier), status tabs, sorting and paging.
@@ -48,9 +52,9 @@ Each English text in the code is its own key: `L["Save Changes"]` in a page, or 
 ```
 src/
 ├── InventoryManagement.Domain          Entities and enums. No dependencies.
-├── InventoryManagement.Application     Interfaces (product, category, supplier and report services). Depends on Domain.
+├── InventoryManagement.Application     Interfaces (product, category, supplier, stock and report services). Depends on Domain.
 ├── InventoryManagement.Infrastructure  EF Core: DbContext, configurations, migrations,
-│                                       Product/Category/Supplier/ReportService, and Identity
+│                                       Product/Category/Supplier/Stock/ReportService, and Identity
 │                                       (ApplicationUser, AuthService). Depends on Application.
 └── InventoryManagement.Web             Razor Pages, API controller, form models, CSS/JS.
                                         Depends on Application and Infrastructure.
@@ -116,6 +120,10 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your connection 
 
 The database starts empty: add products from the **+ Add Product** button.
 
+### Time zone
+
+Movements are stored in UTC and shown in the `TimeZone` from `appsettings.json` (`Africa/Cairo`). Change it to your own, e.g. `Europe/London`.
+
 ## API
 
 All API calls need the sign-in cookie; without it they answer `401` (they don't redirect to the sign-in page).
@@ -125,6 +133,7 @@ All API calls need the sign-in cookie; without it they answer `401` (they don't 
 | `GET` | `/api/product` | `{ "data": [ ...products ] }`: raw values plus display text (`priceText`, `statusLabel`, …) |
 | `DELETE` | `/api/product/{id}` | `200 { "success": true, "message": "..." }`, or `404` with `success: false` |
 | `GET` | `/api/product/export` | A CSV file (UTF-8). Optional: `status` (`InStock`, `LowStock`, `OutOfStock`), `search`, `sort` (`name`, `category`, `quantity`, `price`, `supplier`, `status`) and `dir` (`asc`, `desc`) |
+| `GET` | `/api/stock/export` | The stock history as a CSV file. Optional: `search`, `reason`, `product` (id), `from` and `to` (`yyyy-MM-dd`, both included) |
 
 ## Database migrations
 
@@ -135,6 +144,7 @@ All API calls need the sign-in cookie; without it they answer `401` (they don't 
 | `AddCategories` | Moves each product's category text into a `Categories` table and links products to it by `CategoryId` (keeps existing data) |
 | `AddSuppliers` | Same for suppliers: a `Suppliers` table with contact details, linked by `SupplierId` |
 | `AddAppSettings` | Creates the one-row `AppSettings` table (default language, starting as English) |
+| `AddStockMovements` | Creates the `StockMovements` table and records each existing product's quantity as its opening stock |
 
 After changing an entity or its configuration, add a migration:
 
@@ -152,3 +162,4 @@ CI fails if the model changed and no migration was added.
 - [x] Dashboard and Settings pages
 - [x] Export the product list
 - [x] Sign in and sign out (ASP.NET Core Identity)
+- [x] Stock movements and history

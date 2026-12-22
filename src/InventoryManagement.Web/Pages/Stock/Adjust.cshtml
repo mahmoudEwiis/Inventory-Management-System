@@ -1,0 +1,91 @@
+@page "{id:int}"
+@model InventoryManagement.Web.Pages.Stock.AdjustModel
+@using InventoryManagement.Domain.Enums
+@using InventoryManagement.Web.Pages.Shared
+@{
+    ViewData["Title"] = L["Adjust stock"].Value;
+    ViewData["Subtitle"] = Model.Product.Name;
+
+    var product = Model.Product;
+}
+
+<section class="panel">
+    <div class="panel-head @product.Status.StatusCss()">
+        <div>
+            <h2 class="panel-title">@product.Name</h2>
+            <p class="panel-note">
+                @L["In stock now:"] <strong class="stock-qty">@product.Quantity</strong>
+                <span class="stock-min">@L["/ min {0}", product.MinStock]</span>
+                <span class="chip">@product.Status.StatusLabel(L)</span>
+            </p>
+        </div>
+        <a class="btn-ghost" asp-page="/Products/Index">@L["Back to list"]</a>
+    </div>
+
+    @* stock-form.js reads these to change the label and show the new quantity. *@
+    <form method="post" class="product-form" id="stock-form" novalidate
+          data-quantity="@product.Quantity"
+          data-removing="@string.Join(',', StockReasons.Removing)"
+          data-count="@StockReason.Count">
+        <div asp-validation-summary="ModelOnly" class="form-errors"></div>
+        <input type="hidden" asp-for="Form.ExpectedQuantity" />
+
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Form.Reason"></label>
+                <select asp-for="Form.Reason" asp-items="StockDisplayExtensions.StockReasonOptions(L)" class="form-select">
+                    <option value="">@L["Choose a reason…"]</option>
+                </select>
+                <span asp-validation-for="Form.Reason"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Form.Quantity" id="quantity-label"></label>
+                <input asp-for="Form.Quantity" min="0" step="1" inputmode="numeric" autocomplete="off" aria-describedby="quantity-hint" />
+                <span class="field-hint" id="quantity-hint" aria-live="polite">@L["Units added or removed. For a stock count, the quantity you found."]</span>
+                <span asp-validation-for="Form.Quantity"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Form.Reference"></label>
+                <input asp-for="Form.Reference" autocomplete="off" placeholder="@L["Optional, e.g. Invoice 1042"]" />
+                <span asp-validation-for="Form.Reference"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Form.Note"></label>
+                <input asp-for="Form.Note" autocomplete="off" placeholder="@L["Optional, e.g. Box dropped in the store room"]" />
+                <span asp-validation-for="Form.Note"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a class="btn-ghost" asp-page="/Products/Index">@L["Cancel"]</a>
+            <button type="submit" class="btn-primary">@L["Save movement"]</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2 class="panel-title">@L["Latest movements"]</h2>
+        @if (Model.Recent.TotalCount > Model.Recent.Rows.Count)
+        {
+            <a class="btn-ghost btn-small" asp-page="Index" asp-route-product="@product.Id">@L["View all {0}", Model.Recent.TotalCount]</a>
+        }
+    </div>
+
+    @if (Model.Recent.TotalCount == 0)
+    {
+        <p class="empty-state">@L["No movements yet."]</p>
+    }
+    else
+    {
+        <partial name="_StockMovements" model="new StockMovementsTable(Model.Recent.Rows, ShowProduct: false)" />
+    }
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/stock-form.js" asp-append-version="true"></script>
+}

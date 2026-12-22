@@ -17,7 +17,8 @@ window.t = function (key) {
 // 1. From markup: any form with data-confirm asks before submitting.
 //      <form data-confirm="Message"
 //            data-confirm-title="Delete product?"     (optional)
-//            data-confirm-button="Delete">            (optional)
+//            data-confirm-button="Delete"             (optional)
+//            data-confirm-plain>                       (optional: nothing is deleted, so no bin icon or red)
 //
 // 2. From JavaScript (e.g. the DataTables delete button):
 //      confirmDialog({ title, message, button }).then(function (ok) { ... });
@@ -46,6 +47,7 @@ window.t = function (key) {
         title.textContent = options.title || t('Are you sure?');
         message.textContent = options.message || '';
         okButton.textContent = options.button || t('Confirm');
+        dialog.classList.toggle('plain', !!options.plain);
         dialog.returnValue = '';
         dialog.showModal();
 
@@ -84,7 +86,8 @@ window.t = function (key) {
         window.confirmDialog({
             title: form.getAttribute('data-confirm-title'),
             message: form.getAttribute('data-confirm'),
-            button: form.getAttribute('data-confirm-button')
+            button: form.getAttribute('data-confirm-button'),
+            plain: form.hasAttribute('data-confirm-plain')
         }).then(function (ok) {
             if (ok) {
                 // form.submit() skips the submit event, so the popup doesn't open again.

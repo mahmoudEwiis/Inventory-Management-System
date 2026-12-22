@@ -217,7 +217,7 @@
                                 </div>
                             </td>
                             <td class="action-cell">
-                                <a class="btn-ghost btn-small" asp-page="/Products/Upsert" asp-route-id="@item.ProductId" aria-label="@L["Update stock for {0}", item.Name]">@L["Update stock"]</a>
+                                <a class="btn-ghost btn-small" asp-page="/Stock/Adjust" asp-route-id="@item.ProductId" aria-label="@L["Update stock for {0}", item.Name]">@L["Update stock"]</a>
                             </td>
                         </tr>
                     }

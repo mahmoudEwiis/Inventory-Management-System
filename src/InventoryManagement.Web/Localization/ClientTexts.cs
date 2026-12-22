@@ -19,6 +19,8 @@ public static class ClientTexts
         "Edit",
         "Delete",
         "Edit {0}",
+        "Adjust stock",
+        "Adjust stock for {0}",
         "Delete {0}",
 
         // products.js: DataTables texts (_START_ etc. are filled in by DataTables)
@@ -38,8 +40,14 @@ public static class ClientTexts
 
         // products.js: delete
         "Delete product?",
-        "\"{0}\" will be removed from the inventory. This can't be undone.",
+        "\"{0}\" will be removed from the inventory. This can't be undone. Its stock history stays.",
         "Could not delete the product. Please try again.",
+
+        // stock-form.js
+        "Quantity",
+        "Quantity you counted",
+        "New quantity: {0}",
+        "Only {0} in stock.",
 
         // validation-messages.js: jQuery Validation's own messages (from min, max and step on number inputs)
         "Please enter a valid number.",
