@@ -8,5 +8,8 @@ public enum SignInOutcome
     Failed,
 
     /// <summary>Too many wrong passwords; the account is locked for a while.</summary>
-    LockedOut
+    LockedOut,
+
+    /// <summary>The accounts couldn't be read (the database can't be reached or refused the app).</summary>
+    Unavailable
 }

@@ -33,6 +33,9 @@ public static class ClientTexts
         "Previous page",
         "Next page",
 
+        // products.js: the list could not be loaded
+        "Could not load the products. Please try again.",
+
         // products.js: delete
         "Delete product?",
         "\"{0}\" will be removed from the inventory. This can't be undone.",

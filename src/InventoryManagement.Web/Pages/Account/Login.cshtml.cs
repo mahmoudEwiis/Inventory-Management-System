@@ -56,9 +56,12 @@ public class LoginModel : PageModel
 
         // One message for an unknown email and a wrong password, so the form
         // doesn't tell anyone which emails have an account.
-        ModelState.AddModelError(string.Empty, outcome == SignInOutcome.LockedOut
-            ? L["Too many failed attempts. Try again in a few minutes."]
-            : L["The email or password is incorrect."]);
+        ModelState.AddModelError(string.Empty, outcome switch
+        {
+            SignInOutcome.LockedOut => L["Too many failed attempts. Try again in a few minutes."],
+            SignInOutcome.Unavailable => L["You can't sign in right now because of a problem on our side. Please try again in a few minutes."],
+            _ => L["The email or password is incorrect."]
+        });
         return Page();
     }
 

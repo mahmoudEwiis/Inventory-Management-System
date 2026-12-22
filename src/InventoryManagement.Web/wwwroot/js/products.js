@@ -108,6 +108,9 @@
     // ----- The table -----
     showTab(currentStatus);
 
+    // A failed load is shown by the xhr handler below, not by DataTables' own alert().
+    DataTable.ext.errMode = 'none';
+
     var table = new DataTable('#product-table', {
         ajax: '/api/product',
         order: [[0, 'asc']],
@@ -149,9 +152,23 @@
     });
 
     // Every (re)load from the API refreshes the cards and tab counts.
-    table.on('xhr', function (e, settings, json) {
+    table.on('xhr', function (e, settings, json, xhr) {
         if (json && json.data) {
             updateCounts(json.data);
+            return;
+        }
+
+        // Signed out in the meantime: sign in and come back here.
+        if (xhr && xhr.status === 401) {
+            location.href = '/Account/Login?ReturnUrl=' + encodeURIComponent(location.pathname + location.search);
+            return;
+        }
+
+        var message = t('Could not load the products. Please try again.');
+        toastr.error(message);
+        var loadingCell = document.querySelector('#product-table tbody td.dt-empty');
+        if (loadingCell) {
+            loadingCell.textContent = message;
         }
     });
 

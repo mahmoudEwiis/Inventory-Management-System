@@ -38,10 +38,10 @@
   <data name="All Categories ({0})" xml:space="preserve"><value>كل الأقسام ({0})</value></data>
   <data name="All Products" xml:space="preserve"><value>كل المنتجات</value></data>
   <data name="All Suppliers ({0})" xml:space="preserve"><value>كل الموردين ({0})</value></data>
-  <data name="An error occurred while processing your request." xml:space="preserve"><value>حدث خطأ أثناء تنفيذ طلبك.</value></data>
   <data name="An overview of your inventory today." xml:space="preserve"><value>نظرة عامة على مخزونك اليوم.</value></data>
   <data name="Are you sure?" xml:space="preserve"><value>هل أنت متأكد؟</value></data>
   <data name="Back to categories" xml:space="preserve"><value>رجوع إلى الأقسام</value></data>
+  <data name="Back to home" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
   <data name="Back to list" xml:space="preserve"><value>رجوع إلى القائمة</value></data>
   <data name="Back to suppliers" xml:space="preserve"><value>رجوع إلى الموردين</value></data>
   <data name="Below this the product shows as Low Stock." xml:space="preserve"><value>إذا قلّت الكمية عن هذا الحد يظهر المنتج كمخزون منخفض.</value></data>
@@ -66,6 +66,7 @@
   <data name="Contact" xml:space="preserve"><value>التواصل</value></data>
   <data name="Contact person" xml:space="preserve"><value>مسؤول التواصل</value></data>
   <data name="Could not delete the product. Please try again." xml:space="preserve"><value>تعذّر حذف المنتج. حاول مرة أخرى.</value></data>
+  <data name="Could not load the products. Please try again." xml:space="preserve"><value>تعذّر تحميل المنتجات. حاول مرة أخرى.</value></data>
   <data name="Create a category to group your products." xml:space="preserve"><value>أنشئ قسمًا لتجميع منتجاتك.</value></data>
   <data name="Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
   <data name="Default language" xml:space="preserve"><value>اللغة الافتراضية</value></data>
@@ -88,14 +89,13 @@
   <data name="Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
   <data name="Enter a valid email address." xml:space="preserve"><value>أدخل بريدًا إلكترونيًا صحيحًا.</value></data>
   <data name="Enter a valid phone number." xml:space="preserve"><value>أدخل رقم هاتف صحيحًا.</value></data>
-  <data name="Error" xml:space="preserve"><value>خطأ</value></data>
-  <data name="Error." xml:space="preserve"><value>خطأ.</value></data>
   <data name="Everything is in stock. Nothing to order right now." xml:space="preserve"><value>كل المنتجات متوفرة. لا يوجد ما يلزم طلبه الآن.</value></data>
   <data name="Export" xml:space="preserve"><value>تصدير</value></data>
   <data name="Filter by status" xml:space="preserve"><value>تصفية حسب الحالة</value></data>
   <data name="Group products so they&apos;re easier to find and count." xml:space="preserve"><value>جمّع المنتجات ليسهل الوصول إليها وعدّها.</value></data>
   <data name="Hide password" xml:space="preserve"><value>إخفاء كلمة المرور</value></data>
   <data name="https://… (optional)" xml:space="preserve"><value>https://… (اختياري)</value></data>
+  <data name="If this keeps happening, send this number to the person who runs the app:" xml:space="preserve"><value>إذا تكرر الخطأ، أرسل هذا الرقم إلى المسؤول عن التطبيق:</value></data>
   <data name="Image URL" xml:space="preserve"><value>رابط الصورة</value></data>
   <data name="In Stock" xml:space="preserve"><value>متوفر</value></data>
   <data name="Inventory" xml:space="preserve"><value>المخزون</value></data>
@@ -131,6 +131,7 @@
   <data name="Optional, e.g. Sara Ahmed" xml:space="preserve"><value>اختياري، مثال: سارة أحمد</value></data>
   <data name="Other" xml:space="preserve"><value>أخرى</value></data>
   <data name="Out of Stock" xml:space="preserve"><value>نفد من المخزون</value></data>
+  <data name="Page not found" xml:space="preserve"><value>الصفحة غير موجودة</value></data>
   <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
   <data name="Phone" xml:space="preserve"><value>الهاتف</value></data>
   <data name="Piece" xml:space="preserve"><value>قطعة</value></data>
@@ -175,6 +176,8 @@
   <data name="SKU can only contain letters, numbers and dashes." xml:space="preserve"><value>رمز المنتج يحتوي على حروف إنجليزية وأرقام وشرطات فقط.</value></data>
   <data name="SKU: {0}" xml:space="preserve"><value>الرمز: {0}</value></data>
   <data name="Sold by" xml:space="preserve"><value>وحدة البيع</value></data>
+  <data name="Something went wrong" xml:space="preserve"><value>حدث خطأ ما</value></data>
+  <data name="Something went wrong. Please try again in a few minutes." xml:space="preserve"><value>حدث خطأ ما. حاول مرة أخرى بعد بضع دقائق.</value></data>
   <data name="Status" xml:space="preserve"><value>الحالة</value></data>
   <data name="Stock Level" xml:space="preserve"><value>مستوى المخزون</value></data>
   <data name="Stock status" xml:space="preserve"><value>حالة المخزون</value></data>
@@ -208,15 +211,19 @@
   <data name="The value is not valid for {0}." xml:space="preserve"><value>القيمة غير صحيحة في {0}.</value></data>
   <data name="The value is not valid." xml:space="preserve"><value>القيمة غير صحيحة.</value></data>
   <data name="This category still has products. Move them to another category first." xml:space="preserve"><value>هذا القسم لا يزال فيه منتجات. انقلها إلى قسم آخر أولًا.</value></data>
+  <data name="This page doesn&apos;t exist, or it was moved." xml:space="preserve"><value>هذه الصفحة غير موجودة أو تم نقلها.</value></data>
   <data name="This supplier still has products. Move them to another supplier first." xml:space="preserve"><value>هذا المورّد لا يزال له منتجات. انقلها إلى مورّد آخر أولًا.</value></data>
   <data name="Too many failed attempts. Try again in a few minutes." xml:space="preserve"><value>محاولات خاطئة كثيرة. حاول مرة أخرى بعد بضع دقائق.</value></data>
   <data name="Total Products" xml:space="preserve"><value>إجمالي المنتجات</value></data>
   <data name="Total Stock Value" xml:space="preserve"><value>إجمالي قيمة المخزون</value></data>
+  <data name="Try again" xml:space="preserve"><value>حاول مرة أخرى</value></data>
   <data name="Update stock" xml:space="preserve"><value>تحديث المخزون</value></data>
   <data name="Update stock for {0}" xml:space="preserve"><value>تحديث مخزون {0}</value></data>
   <data name="Update the product&apos;s details and stock." xml:space="preserve"><value>حدّث بيانات المنتج ومخزونه.</value></data>
   <data name="Update the supplier&apos;s name or contact details. Its products move with it." xml:space="preserve"><value>حدّث اسم المورّد أو بيانات التواصل. منتجاته تبقى معه.</value></data>
   <data name="View products" xml:space="preserve"><value>عرض المنتجات</value></data>
+  <data name="We couldn&apos;t complete your request. Please try again in a few minutes." xml:space="preserve"><value>تعذّر تنفيذ طلبك. حاول مرة أخرى بعد بضع دقائق.</value></data>
   <data name="What your stock is worth, and what needs ordering." xml:space="preserve"><value>قيمة مخزونك، وما يحتاج إلى طلب.</value></data>
+  <data name="You can&apos;t sign in right now because of a problem on our side. Please try again in a few minutes." xml:space="preserve"><value>لا يمكن تسجيل الدخول الآن بسبب مشكلة لدينا. حاول مرة أخرى بعد بضع دقائق.</value></data>
   <data name="You have signed out." xml:space="preserve"><value>تم تسجيل الخروج.</value></data>
 </root>

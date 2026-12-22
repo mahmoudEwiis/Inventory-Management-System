@@ -1,8 +1,11 @@
+using System.Data.Common;
 using InventoryManagement.Infrastructure;
 using InventoryManagement.Infrastructure.Identity;
 using InventoryManagement.Web;
+using InventoryManagement.Web.Errors;
 using InventoryManagement.Web.Localization;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -24,6 +27,7 @@ builder.Services.AddRazorPages()
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
 builder.Services.AddControllers(); // for the JSON API in Controllers/
+builder.Services.AddExceptionHandler<ApiExceptionHandler>(); // its errors are JSON too
 
 // Every page and the API need a signed-in user, unless marked [AllowAnonymous]
 // (the login, language and error pages, and the static files).
@@ -39,7 +43,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     // The API answers 401 instead of sending its caller to the login page.
     options.Events.OnRedirectToLogin = context =>
     {
-        if (context.Request.Path.StartsWithSegments("/api"))
+        if (context.Request.IsApiCall())
         {
             context.Response.StatusCode = StatusCodes.Status401Unauthorized;
             return Task.CompletedTask;
@@ -47,6 +51,22 @@ builder.Services.ConfigureApplicationCookie(options =>
 
         context.Response.Redirect(context.RedirectUri);
         return Task.CompletedTask;
+    };
+
+    // Identity now and then checks the cookie against the database. If the database
+    // can't be used, keep the (signed, unexpired) cookie and check on the next request:
+    // failing here would also break the error page.
+    options.Events.OnValidatePrincipal = async context =>
+    {
+        try
+        {
+            await SecurityStampValidator.ValidatePrincipalAsync(context);
+        }
+        catch (Exception ex) when (ex is DbException || ex.InnerException is DbException)
+        {
+            context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>()
+                .LogWarning(ex, "Could not check the sign-in cookie; the database can't be used.");
+        }
     };
 });
 
@@ -75,6 +95,10 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+// An empty 404 or 400 answer gets the friendly page too; the API keeps its own answers.
+app.UseWhen(context => !context.Request.IsApiCall(),
+    branch => branch.UseStatusCodePagesWithReExecute("/Error", "?code={0}"));
 
 app.UseHttpsRedirection();
 

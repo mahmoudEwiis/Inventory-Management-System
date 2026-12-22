@@ -22,6 +22,7 @@ It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazo
   - delete through a confirmation popup, with a toast message for the result.
 - **Export** the product list to a CSV file that opens in Excel. It holds the same rows, in the same order, as the table on screen (status tab, search and sort), with column titles in the current language.
 - **Sign in** with ASP.NET Core Identity: every page and the API need a signed-in user. The sign-in page has a show/hide password button and a "Keep me signed in" option, the account locks for 15 minutes after 5 wrong passwords, and **Sign out** is at the bottom of the sidebar. The top bar shows the signed-in user's name and email.
+- **Friendly errors**: a failure shows a short message and a reference number, never technical details; those go to the log with the same number. If the database is down, signing in stays on the form and says so, and the API answers `500 { "success": false, "message": "..." }`.
 - **JSON API** for the table: `GET api/product`, `DELETE api/product/{id}`, and `GET api/product/export` for the CSV file.
 - **English and Arabic**: a language button in the top bar switches every page, message and validation error. Arabic uses a right-to-left layout. The choice is kept in a cookie, and prices and numbers stay in the same format in both languages.
 - **Settings**: choose the default language, used by anyone who hasn't picked one with the language button. Stored in the database.
