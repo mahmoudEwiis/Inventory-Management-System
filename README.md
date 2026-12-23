@@ -4,8 +4,6 @@
 
 A web app for tracking products and stock levels, built with **ASP.NET Core Razor Pages** on **.NET 10** using **Clean Architecture**.
 
-It started as a rework of [BookListRazor](https://github.com/mkassm/BookListRazor) (a small Razor Pages CRUD project): the same features, rebuilt around products and stock, split into layers, and given a full UI design.
-
 ## Features
 
 - **Dashboard** (the home page): totals, stock status split, the most urgent products to reorder, products per category and quick links to add a product, category or supplier.
